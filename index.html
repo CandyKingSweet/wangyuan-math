@@ -1,0 +1,4353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>王元數學大冒險</title>
+<style>
+:root{
+  --cream:#fdf9f1; --ink:#3b3550; --soft:#6f6885; --faint:#a49db6;
+  --grape:#7c5cff; --grape-deep:#5b3fd6; --grape-soft:#f2ecff;
+  --coral:#ff8a6b; --coral-soft:#fff0eb;
+  --mint:#37c98b; --mint-soft:#e8faf1;
+  --gold:#f5b93c; --gold-soft:#fff6e0;
+  --line:#efe6d8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  line-height:1.75;font-size:16px;padding-bottom:78px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(680px 420px at 85% -6%, #e6dcff 0%, transparent 62%),
+    radial-gradient(520px 360px at 4% 4%, #ffe9d9 0%, transparent 60%),
+    radial-gradient(560px 400px at 92% 88%, #d9f7e7 0%, transparent 62%)}
+h1,h2,h3{margin:0;line-height:1.35}
+p{margin:.5rem 0}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:800}
+
+.tb{position:sticky;top:0;z-index:30;background:rgba(253,249,241,.94);
+  backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.tb-in{max-width:900px;margin:0 auto;padding:.55rem .9rem;display:flex;align-items:center;gap:.5rem}
+.logo{display:flex;align-items:center;gap:.35rem;font-weight:900;font-size:1rem}
+.logo .dino{font-size:1.25rem}
+.logo small{font-weight:700;font-size:.62rem;color:var(--faint);letter-spacing:.04em}
+.starpill{margin-left:auto;background:#fff;border:2px solid #ffe6a8;border-radius:999px;
+  padding:.18rem .6rem;font-weight:900;font-size:.82rem;color:#9a6a00;white-space:nowrap}
+
+.wrap{max-width:900px;margin:0 auto;padding:1rem .9rem 5.4rem}
+
+.hero{text-align:center;padding:.4rem 0 1rem}
+.hero .dino{font-size:2.6rem;display:block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.hero h1{font-size:1.85rem;font-weight:900;letter-spacing:.03em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 78%,#ffe08a 78%,#ffe08a 96%,transparent 96%);padding:0 .1em;border-radius:3px}
+.hero p{color:var(--soft);font-size:.86rem;margin:.45rem 0 0}
+
+.pgbox{background:#fff;border:2px solid var(--line);border-radius:16px;padding:.7rem .85rem;margin:.9rem 0 1.1rem}
+.pgbox .lab{display:flex;justify-content:space-between;font-size:.75rem;font-weight:800;color:var(--soft);margin-bottom:.4rem}
+.track{height:10px;background:#f2ece1;border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#ffd166,#ff8a6b,#7c5cff);transition:width .5s ease}
+.sync-btn{display:block;width:100%;margin:.7rem auto 0;max-width:20rem;background:#fff;
+  border:2px dashed #d9cfee;border-radius:12px;padding:.45rem;font-size:.75rem;font-weight:800;
+  color:#6b5ba8;cursor:pointer}
+.sync-panel{margin:.55rem auto 0;max-width:20rem;background:#fff;border:2px solid #efe6fa;
+  border-radius:14px;padding:.75rem;text-align:left}
+.sync-lb{margin:0 0 .3rem;font-size:.72rem;color:var(--faint);font-weight:700}
+.sync-code{font-family:ui-monospace,monospace;font-size:1.05rem;font-weight:900;letter-spacing:.1em;
+  color:var(--grape-deep);background:#f7f3ff;border-radius:10px;padding:.4rem;text-align:center;
+  margin-bottom:.6rem;word-break:break-all}
+.sync-row{display:flex;gap:.4rem}
+.sync-row input{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;
+  padding:.4rem .55rem;font-size:.88rem;font-family:ui-monospace,monospace}
+.sync-row input:focus{outline:none;border-color:var(--grape)}
+.sync-row button{background:var(--grape);color:#fff;border:none;border-radius:10px;
+  padding:.4rem .85rem;font-size:.84rem;font-weight:800;cursor:pointer}
+.sync-hint{margin:.45rem 0 0;font-size:.72rem;font-weight:700;color:var(--mint);min-height:1em}
+
+.book{margin-bottom:.9rem}
+.book-h{display:flex;align-items:center;gap:.5rem;margin:.5rem 0 .5rem;padding:0 .15rem}
+.book-h b{font-size:.88rem;font-weight:900;color:var(--soft);letter-spacing:.04em}
+.book-h span{font-size:.68rem;font-weight:800;color:var(--faint);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.05rem .45rem}
+
+.isle{background:#fff;border:2px solid var(--line);border-radius:18px;padding:.8rem .9rem .7rem;
+  margin-bottom:.6rem;box-shadow:0 2px 0 rgba(180,168,205,.09)}
+.isle.on{border-color:#d9c9ff;box-shadow:0 4px 0 rgba(124,92,255,.12)}
+.isle-h{display:flex;align-items:center;gap:.45rem;font-size:.95rem;font-weight:900}
+.isle-h .f{font-size:1rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff1d6,#ffe3ef);flex:none}
+.isle-h b{flex:1;min-width:0}
+.bd{font-size:.62rem;font-weight:900;border-radius:999px;padding:.12rem .5rem;white-space:nowrap;
+  max-width:50%;overflow:hidden;text-overflow:ellipsis;flex:none}
+.bd.open{background:color-mix(in srgb, var(--c) 14%, #fff);color:color-mix(in srgb, var(--c) 78%, #333)}
+.path{position:relative;padding-left:2.2rem;margin-top:.5rem}
+.path:before{content:"";position:absolute;left:.72rem;top:.55rem;bottom:.5rem;border-left:2px dashed #e3d8f7}
+.node{position:relative;display:flex;align-items:center;gap:.55rem;background:#fbf9ff;
+  border:2px solid #efe6fa;border-radius:14px;padding:.55rem .7rem;margin-bottom:.5rem}
+.node .dot{position:absolute;left:-2.2rem;width:1.6rem;height:1.6rem;border-radius:50%;
+  background:linear-gradient(135deg,#9a7dff,#6b4ae8);color:#fff;font-size:.78rem;font-weight:900;display:grid;place-items:center;
+  box-shadow:0 0 0 4px #f6f1ff}
+.node .nm{flex:1;min-width:0;font-weight:800;font-size:.9rem;display:flex;flex-direction:column}
+.node .nm s{text-decoration:none;font-size:.72rem;font-weight:700;color:var(--faint);margin-top:.05rem}
+.node .stars{font-size:.72rem;color:var(--gold);letter-spacing:.05em;white-space:nowrap}
+.node .stars.dim{color:#dcd3c5}
+.node.quiet{background:#fbfaf7;border-color:#f1ece2}
+.node .dot.grey{background:#e4dfd6;color:#a89f92;box-shadow:0 0 0 4px #faf7f1}
+.node.quiet .nm{color:#a89f92}
+.node.quiet .nm s{color:#c3bcae}
+.soon{font-size:.72rem;color:#c3bcae}
+
+.crumb{font-size:.75rem;font-weight:700;color:var(--faint);margin-bottom:.6rem}
+.crumb a{color:var(--grape-deep)}
+.lv{background:linear-gradient(135deg,#f7f2ff,#fff);border:2px solid #e3d8f7;border-radius:18px;
+  padding:1rem;margin-bottom:.9rem;text-align:center}
+.lv .no{display:inline-block;font-size:.7rem;font-weight:900;color:var(--grape-deep);
+  background:#fff;border:1px solid #e3d8f7;border-radius:999px;padding:.12rem .6rem}
+.lv h1{font-size:1.5rem;font-weight:900;margin:.45rem 0 .2rem}
+.lv p{font-size:.84rem;color:var(--soft);margin:0}
+.lv .st{margin-top:.5rem;font-size:.78rem;font-weight:800;color:var(--gold)}
+
+.key{background:linear-gradient(180deg,#fffaf0,#fffdf7);border:2px solid #ffe0a3;
+  border-radius:18px;padding:.85rem .95rem;margin-bottom:.9rem}
+.key-h{display:flex;align-items:center;gap:.4rem;font-weight:900;font-size:.9rem;color:#9a6a00}
+.key-tip{font-size:.73rem;color:#b08d4a;font-weight:700;margin:.2rem 0 .55rem}
+.key ul{margin:0;padding:0;list-style:none}
+.key li{position:relative;padding:.45rem 0 .45rem 1.05rem;border-top:1px dashed #ffe6b8}
+.key li:first-child{border-top:none;padding-top:.1rem}
+.key li:before{content:"▸";position:absolute;left:0;top:.45rem;color:#f5b93c;font-weight:900}
+.key .t{display:block;font-size:.97rem;font-weight:900;line-height:1.55}
+.key .s{display:block;font-size:.75rem;font-weight:600;color:#a98f5e;margin-top:.15rem}
+
+.mis{background:#fff;border:2px solid var(--line);border-radius:16px;margin-bottom:.7rem;overflow:hidden}
+.mis-h{display:flex;align-items:center;gap:.45rem;width:100%;background:none;border:none;
+  padding:.7rem .85rem;font-size:.88rem;font-weight:900;color:var(--ink);cursor:pointer;text-align:left}
+.mis-h .ic{font-size:1rem}
+.mis-h .tx{flex:1;min-width:0}
+.mis-h .ar{width:.5rem;height:.5rem;border-right:2px solid var(--faint);
+  border-bottom:2px solid var(--faint);transform:rotate(45deg);transition:.25s;flex:none}
+.mis.open .mis-h .ar{transform:rotate(-135deg)}
+.mis-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.mis.open .mis-b{grid-template-rows:1fr}
+.mis-in{overflow:hidden}
+.mis.open .mis-in{padding:0 .9rem .95rem}
+.mis-c p{font-size:.93rem;color:#4b4560;margin:.45rem 0}
+.mis-c .small{font-size:.78rem;color:var(--faint);font-weight:600}
+.f{background:var(--grape-soft);border-radius:12px;padding:.7rem .8rem;margin:.6rem 0;
+  font-size:.98rem;font-weight:800;color:var(--grape-deep);text-align:center;line-height:1.9}
+pre.calc{background:#fbf9ff;border:1px solid #efe6fa;border-radius:12px;padding:.7rem .8rem;
+  margin:.5rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.85rem;line-height:1.85;overflow-x:auto;color:#4b4560}
+
+.tryit{background:linear-gradient(180deg,#eefaf3,#fbfffc);border:2px solid #b7ebcd;
+  border-radius:18px;padding:.85rem .95rem;margin-bottom:.9rem}
+.tryit-h{font-weight:900;font-size:.9rem;color:#17864f}
+.tryit-p{font-size:.82rem;color:#4b7a63;margin:.2rem 0 .6rem}
+.tryit-q{background:#fff;border:2px dashed #b7ebcd;border-radius:14px;padding:.7rem .8rem;
+  font-size:.95rem;font-weight:800;color:#2b6b4d;line-height:2}
+.tryit-btn{display:block;width:100%;margin-top:.6rem;background:var(--mint);color:#fff;border:none;
+  border-radius:12px;padding:.6rem;font-size:.88rem;font-weight:900;cursor:pointer}
+.reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.reveal.open{grid-template-rows:1fr}
+.reveal-in{overflow:hidden}
+.tryit-body{padding-top:.65rem}
+.tryit-a{font-size:1.1rem;font-weight:900;color:#17864f;margin:.1rem 0 .4rem}
+.tryit-body p{font-size:.89rem;color:#3f6b56;margin:.4rem 0}
+
+.steps{background:#fff;border:2px solid #efe6fa;border-radius:16px;padding:.8rem .9rem;margin:.6rem 0}
+.steps-t{font-size:.78rem;font-weight:800;color:var(--faint);margin-bottom:.4rem}
+.steps ol{margin:0;padding-left:1.2rem}
+.steps li{font-size:.93rem;font-weight:700;color:#4b4560;margin:.35rem 0;line-height:1.9}
+.steps li.hide{display:none}
+.steps li.hi{color:var(--grape-deep);font-weight:900}
+.steps-btn{margin-top:.5rem;background:#fff;border:2px solid var(--grape);color:var(--grape-deep);
+  border-radius:11px;padding:.45rem .9rem;font-size:.84rem;font-weight:900;cursor:pointer}
+
+.numline{background:#fff;border:2px solid #efe6fa;border-radius:16px;padding:.7rem .8rem .8rem;margin:.6rem 0}
+.numline-t{font-size:.78rem;font-weight:800;color:var(--faint);margin-bottom:.3rem}
+.numline svg{width:100%;height:auto;display:block}
+.nl-row{display:flex;align-items:center;gap:.5rem;margin-top:.35rem}
+.nl-row label{font-size:.78rem;font-weight:900;color:var(--grape-deep);width:4.6rem;flex:none}
+.nl-row input[type=range]{flex:1;min-width:0;accent-color:var(--grape);height:24px}
+.nl-out{margin:.45rem 0 0;font-size:.88rem;font-weight:800;color:var(--grape-deep)}
+.nl-out2{margin:.15rem 0 0;font-size:.77rem;color:var(--faint);font-weight:700}
+
+.dragwrap{background:#fff;border:2px solid #efe6fa;border-radius:16px;padding:.7rem .75rem .55rem;margin:.7rem 0 .3rem}
+.dragtip{margin:0 0 .45rem;font-size:.78rem;font-weight:700;color:#8b8398}
+.dragwrap svg{width:100%;height:auto;display:block}
+.dragwrap input[type=range]{width:100%;margin:.55rem 0 .35rem;accent-color:var(--grape);height:26px}
+.dragout{display:flex;flex-wrap:wrap;gap:.15rem 1rem;margin:0;font-size:.85rem;font-weight:800;color:var(--grape-deep)}
+.dragres{margin:.3rem 0 0;font-size:.77rem;font-weight:800;color:var(--mint)}
+.dragnote{margin:.3rem 0 0;font-size:.74rem;color:#8b8398}
+
+.ex{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.7rem .85rem;margin-bottom:.55rem}
+.ex-h{display:flex;align-items:baseline;gap:.45rem;font-weight:900;font-size:.89rem}
+.ex-h b{background:var(--gold-soft);color:#9a6a00;border-radius:8px;padding:.05rem .45rem;font-size:.7rem;flex:none}
+.ex-h span{flex:1;min-width:0;font-weight:800}
+.ex .step{font-size:.77rem;color:var(--faint);font-weight:700;margin:.35rem 0 0}
+
+.err{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.6rem .8rem;margin-bottom:.5rem}
+.err .x,.err .o{display:flex;gap:.4rem;font-size:.87rem;font-weight:800;align-items:flex-start}
+.err .x{color:#d1553a}
+.err .o{color:#17864f;margin-top:.25rem}
+.err .m{font-weight:600;color:#7d768e;font-size:.79rem;margin-top:.2rem}
+
+.tea{background:#fbf9ff;border:2px solid #efe6fa;border-radius:14px;padding:.7rem .85rem;margin-bottom:.5rem}
+.tea .k{font-size:.68rem;font-weight:900;color:var(--grape-deep);background:#fff;
+  border:1px solid #e3d8f7;border-radius:8px;padding:.05rem .4rem;margin-right:.35rem;white-space:nowrap}
+.tea .row{display:flex;gap:.2rem;font-size:.85rem;color:#4b4560;margin:.4rem 0;align-items:flex-start}
+
+.quiz{background:linear-gradient(180deg,#fff8ec,#fffdf8);border:2px dashed #ffd9a8;
+  border-radius:18px;padding:.85rem .9rem;margin-top:.9rem}
+.quiz-h{font-weight:900;font-size:.9rem;color:#b07600}
+.quiz-h em{font-style:normal;font-size:.72rem;font-weight:700;color:#c9a466}
+.q{margin:.7rem 0 0}
+.q .qh{font-size:.88rem;font-weight:800;margin-bottom:.4rem}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #f0e6d6;
+  border-radius:12px;padding:.5rem .7rem;margin-bottom:.35rem;font-size:.98rem;font-weight:800;line-height:1.55;
+  letter-spacing:.01em;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--mint-soft);border-color:#8fe0b4;color:#17864f;font-weight:900}
+.opt.no{background:var(--coral-soft);border-color:#ffb59f;color:#d1553a;font-weight:900}
+.opt.ok:after{content:" ✓";font-weight:900}
+.opt.no:after{content:" ✕";font-weight:900}
+.qdone .opt:not(.ok):not(.no){opacity:.5}
+.res{display:none;margin-top:.6rem;background:#fff;border:2px solid #ffd9a8;border-radius:14px;
+  padding:.7rem;text-align:center}
+.res.show{display:block}
+.res .big{font-size:1.45rem;letter-spacing:.1em;color:var(--gold);font-weight:900}
+.res .msg{font-weight:900;font-size:.93rem;margin-top:.15rem}
+.res .sub{font-size:.77rem;color:var(--faint);font-weight:700;margin-top:.15rem}
+.again{margin-top:.5rem;background:#fff;border:2px solid var(--gold);color:#9a6a00;
+  border-radius:11px;padding:.4rem .9rem;font-size:.82rem;font-weight:900;cursor:pointer}
+
+.exam{background:#fff;border:2px solid #d9e8ff;border-radius:18px;padding:.85rem .9rem;margin-top:.9rem}
+.exam-h{display:flex;align-items:center;gap:.4rem;font-weight:900;font-size:.9rem;color:#5b3fd6}
+.exam-h em{font-style:normal;font-size:.71rem;font-weight:700;color:#a49db6;margin-left:auto}
+.exam-btn{display:block;width:100%;margin-top:.5rem;background:linear-gradient(135deg,#8c6bff,#5b3fd6);box-shadow:0 3px 0 #4a32b8;color:#fff;border:none;
+  border-radius:12px;padding:.55rem;font-size:.87rem;font-weight:900;cursor:pointer}
+.exam-btn:active{transform:scale(.99)}
+.exam-btn.ghost{background:#fff;color:#5b3fd6;border:2px solid #ded2ff;margin-top:.45rem}
+.qbox{border-top:1px dashed #e6dcff;padding:.6rem 0 .2rem;margin-top:.55rem}
+.qbox .qq{font-size:.9rem;font-weight:800;line-height:1.85;color:#33415c}
+.qbox .qq i{font-style:normal;color:#9a7dff;font-weight:900;margin-right:.3rem}
+.ansbtn{background:#fff;border:1px solid #ded2ff;color:#5b3fd6;border-radius:9px;
+  padding:.2rem .6rem;font-size:.75rem;font-weight:800;cursor:pointer;margin-top:.3rem}
+.ansv{display:none;margin-top:.35rem;background:#f7f3ff;border-radius:10px;padding:.45rem .6rem;
+  font-size:.86rem;font-weight:800;color:#5b3fd6}
+.ansv.show{display:block}
+
+.loc{background:#f6f3ec;border:1px solid #ece4d6;border-radius:14px;margin-bottom:.8rem}
+.loc-h{display:flex;align-items:center;gap:.4rem;width:100%;background:none;border:none;
+  padding:.55rem .8rem;font-size:.78rem;font-weight:800;color:var(--soft);cursor:pointer;text-align:left}
+.loc-h b{flex:1}
+.loc-h .a{color:var(--faint);font-size:.7rem;transition:.25s}
+.loc.open .loc-h .a{transform:rotate(180deg)}
+.loc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.loc.open .loc-b{grid-template-rows:1fr}
+.loc-in{overflow:hidden}
+.loc.open .loc-in{padding:0 .8rem .7rem}
+.loc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem;font-size:.74rem}
+.loc dt{color:var(--faint);font-weight:700}
+.loc dd{margin:0;font-weight:700;color:#5b5470}
+.loc dd.miss{color:#c3a06a}
+
+.pager{display:flex;gap:.55rem;margin-top:1.1rem}
+.pager a{flex:1 1 0;min-width:0;background:#fff;border:2px solid var(--line);border-radius:14px;
+  padding:.55rem .7rem;font-size:.78rem;font-weight:800;color:var(--soft)}
+.pager a small{display:block;font-size:.66rem;color:var(--faint);font-weight:700;overflow-wrap:anywhere;line-height:1.35}
+.pager a.right{text-align:right}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar-in{max-width:900px;margin:0 auto;display:flex;justify-content:center}
+.tabbar a{flex:1;max-width:130px;text-align:center;padding:.45rem .15rem .5rem;font-size:.62rem;font-weight:800;
+  color:var(--faint);display:flex;flex-direction:column;gap:.1rem;line-height:1.3}
+.tabbar a .i{font-size:1.05rem;line-height:1.2}
+.tabbar a.act{color:var(--grape-deep)}
+
+footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padding:.8rem 0 1.4rem;line-height:1.9}
+
+@media(min-width:1000px){
+  .wrap{max-width:940px}
+  .mis-c p,.tryit-body p,.ex .step,.tea .row{font-size:.95rem;line-height:1.95}
+  .key .t{font-size:1rem}
+}
+@media(max-width:420px){
+  .hero h1{font-size:1.55rem}
+  .lv h1{font-size:1.32rem}
+}
+
+/* 冊摺疊 */
+.book-h{width:100%;background:none;border:none;padding:0;cursor:pointer;text-align:left}
+.book-top{display:flex;align-items:center;gap:.5rem;margin:.5rem 0 .5rem;width:100%;flex:1;min-width:0}
+.book-top b{font-size:.9rem;font-weight:900;color:var(--grape-deep);letter-spacing:.03em}
+.book-top span{font-size:.68rem;font-weight:800;color:var(--faint);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.05rem .45rem}
+.book-top .ar{display:block;flex:none;margin-left:auto;width:.5rem;height:.5rem;border-right:2px solid var(--faint);
+  border-bottom:2px solid var(--faint);transform:rotate(45deg);transition:.25s}
+.book.open .book-top .ar{transform:rotate(-135deg)}
+.book-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.book.open .book-b{grid-template-rows:1fr}
+.book-in{overflow:hidden}
+.beat{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+.mutebtn{background:#fff;border:2px solid var(--line);border-radius:999px;width:2rem;height:2rem;
+  display:grid;place-items:center;font-size:.9rem;cursor:pointer;padding:0}
+
+
+/* ===== 冒險感強化 ===== */
+.wrap>*{animation:up .45s cubic-bezier(.2,.75,.3,1) both}
+.wrap>*:nth-child(1){animation-delay:.02s}
+.wrap>*:nth-child(2){animation-delay:.05s}
+.wrap>*:nth-child(3){animation-delay:.08s}
+.wrap>*:nth-child(4){animation-delay:.11s}
+.wrap>*:nth-child(5){animation-delay:.14s}
+.wrap>*:nth-child(n+6){animation:none}
+.exm-q{animation:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.hero{position:relative}
+.hero:before{content:"";position:absolute;left:50%;top:-10px;width:230px;height:150px;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,214,102,.35),transparent 70%)}
+.hero .dino{position:relative;filter:drop-shadow(0 6px 10px rgba(124,92,255,.18))}
+.hero h1{position:relative}
+
+.book.c1{--c:#7c5cff}
+.book.c2{--c:#2fbf86}
+.book.c3{--c:#ff8a6b}
+.book.c4{--c:#4f9dff}
+.book.c5{--c:#f274ac}
+.book.c6{--c:#e0a018}
+.bkcard.c1,.exbk.c1{--c:#7c5cff}
+.bkcard.c1{--cbg:#f7f3ff}
+.bkcard.c2,.exbk.c2{--c:#2fbf86}
+.bkcard.c2{--cbg:#eefaf4}
+.bkcard.c3,.exbk.c3{--c:#ff8a6b}
+.bkcard.c3{--cbg:#fff4f0}
+.bkcard.c4,.exbk.c4{--c:#4f9dff}
+.bkcard.c4{--cbg:#eef6ff}
+.bkcard.c5,.exbk.c5{--c:#f274ac}
+.bkcard.c5{--cbg:#fff1f7}
+.bkcard.c6,.exbk.c6{--c:#e0a018}
+.bkcard.c6{--cbg:#fff8e6}
+.isle.on{border-color:color-mix(in srgb, var(--c) 32%, #fff)}
+.node .dot{background:linear-gradient(135deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c))}
+.node{border-color:color-mix(in srgb, var(--c) 18%, #f4f0fb)}
+.node:active{transform:scale(.985)}
+.book-top b{color:var(--c)}
+.book-top span{color:color-mix(in srgb, var(--c) 65%, #6f6885)}
+.isle-h .f{background:linear-gradient(135deg,
+  color-mix(in srgb, var(--c) 18%, #fff), color-mix(in srgb, var(--c) 6%, #fff))}
+.node{transition:transform .16s ease, box-shadow .16s ease}
+.node:hover{box-shadow:0 4px 12px rgba(120,100,180,.12)}
+
+.opt:active{transform:scale(.99)}
+.exam-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #4a32b8}
+.tryit-btn:active{transform:translateY(1px)}
+.steps-btn:active,.again:active,.ansbtn:active{transform:scale(.97)}
+.sync-btn:active{transform:scale(.99)}
+
+.lv{position:relative;overflow:hidden}
+.lv:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;
+  border-radius:50%;background:radial-gradient(closest-side,rgba(255,224,138,.5),transparent);pointer-events:none}
+
+
+/* ===== 分冊總覽 ===== */
+.findbox{position:relative;margin:.9rem 0 .2rem}
+.findbox input{width:100%;box-sizing:border-box;background:#fff;border:2px solid var(--line);border-radius:14px;
+  padding:.7rem .9rem;font-size:.86rem;font-weight:700;color:var(--ink);font-family:inherit;outline:none}
+.findbox input:focus{border-color:#c9b6ff;box-shadow:0 0 0 4px rgba(154,125,255,.12)}
+.findbox input::placeholder{color:#b9b1c9;font-weight:600}
+#findOut{margin-top:.4rem}
+#findOut a{display:block;background:#fff;border:2px solid #efe6fa;border-radius:12px;padding:.55rem .8rem;margin-bottom:.35rem;
+  text-decoration:none;color:var(--ink);font-size:.82rem;font-weight:800}
+#findOut a s{display:block;text-decoration:none;font-size:.7rem;color:var(--faint);font-weight:700;margin-top:.12rem}
+#findOut .none{font-size:.78rem;color:var(--faint);font-weight:700;padding:.4rem .2rem}
+.bkhead{display:flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:900;color:var(--soft);margin:1rem 0 .55rem}
+.bkhead em{font-style:normal;font-size:.68rem;font-weight:700;color:var(--faint);margin-left:auto}
+.bkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+@media(min-width:560px){.bkgrid{grid-template-columns:repeat(3,1fr)}}
+.bkcard{position:relative;background:var(--cbg,#fff);border:2px solid var(--line);border-radius:18px;
+  padding:.85rem .75rem .7rem;overflow:hidden;box-shadow:0 3px 0 rgba(180,168,205,.08);
+  transition:transform .16s ease,box-shadow .16s ease}
+.bkcard:active{transform:scale(.98)}
+.bkcard:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.bkcard .bn{font-size:.66rem;font-weight:900;color:var(--c);letter-spacing:.08em;margin-top:.2rem}
+.bkcard .bg{font-size:.63rem;font-weight:700;color:var(--faint);margin-top:.05rem}
+.bkcard .bt{font-size:.98rem;font-weight:900;line-height:1.32;margin:.35rem 0 .5rem;min-height:2.6em}
+.bkcard .bar{height:6px;background:#f3eee6;border-radius:999px;overflow:hidden}
+.bkcard .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:999px;transition:width .5s ease}
+.bkcard .bmeta{display:flex;justify-content:space-between;font-size:.63rem;font-weight:800;color:var(--faint);margin-top:.3rem}
+.bkcard .go{position:absolute;right:.6rem;top:.55rem;font-size:.85rem;color:var(--c);opacity:.55}
+.bkcard.fresh{opacity:.75}
+.bkcard.fresh .bt{color:#8b8398}
+
+.bknav{display:flex;gap:.5rem;margin:1rem 0 0}
+.bknav a{flex:1;text-align:center;background:#fff;border:2px solid var(--line);border-radius:14px;
+  padding:.5rem;font-size:.78rem;font-weight:800;color:var(--soft)}
+.bknav a.dis{opacity:.45}
+
+
+/* ===== 紀錄 / 輸入題 / 錯題本 / 段考 ===== */
+.pgh{font-size:1.15rem;font-weight:900;margin:.2rem 0 .8rem;display:flex;align-items:center;gap:.4rem}
+.pgh em{font-style:normal;font-size:.7rem;color:var(--faint);font-weight:700;margin-left:auto}
+.docard{background:linear-gradient(180deg,#f2fbf6,#fff);border:2px solid #b9e8cd;border-radius:18px;padding:.85rem .95rem;margin-bottom:.9rem}
+.do-h{font-weight:900;font-size:.9rem;color:#1c7a4d;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.do-h em{font-style:normal;font-size:.68rem;color:#7bb99a;font-weight:700;margin-left:auto}
+.do-q{font-size:.92rem;font-weight:800;margin:.5rem 0;line-height:1.6}
+.do-row{display:flex;gap:.45rem}
+.do-in{flex:1;min-width:0;border:2px solid #cfe9db;border-radius:12px;padding:.5rem .6rem;font-size:.9rem;font-weight:700;background:#fff;font-family:inherit}
+.do-in:focus{outline:none;border-color:#5cc08d}
+.do-btn{flex:none;background:linear-gradient(135deg,#5cc08d,#3ba36e);color:#fff;border:0;border-radius:12px;padding:.5rem .9rem;font-size:.85rem;font-weight:900;font-family:inherit}
+.do-fb{font-size:.8rem;font-weight:800;margin-top:.5rem;line-height:1.55}
+.do-fb.ok{color:#1c7a4d}.do-fb.no{color:#d4607a}.do-fb.warn{color:#b98a2e}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin:.2rem 0 1rem}
+.quick a{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.6rem .7rem;font-size:.8rem;font-weight:900;color:var(--soft);display:flex;align-items:center;gap:.4rem;text-decoration:none}
+.quick a b{margin-left:auto;font-size:.68rem;color:var(--faint)}
+.wr-item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.7rem .8rem;margin-bottom:.5rem}
+.wr-item .wq{font-size:.85rem;font-weight:800;line-height:1.5}
+.wr-item .wa{font-size:.78rem;font-weight:800;color:#1c7a4d;margin-top:.3rem}
+.wr-item .wm{display:flex;gap:.7rem;margin-top:.5rem;font-size:.72rem;font-weight:800;align-items:center}
+.wr-item .wm a{color:var(--grape-deep);text-decoration:none}
+.wr-item .wm button{background:none;border:0;color:#bb9;font-family:inherit;font-weight:800;font-size:.72rem;padding:0}
+.empty{text-align:center;color:var(--faint);font-weight:800;font-size:.85rem;padding:2rem 0;line-height:1.8}
+.exm-q{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.7rem .8rem;margin-bottom:.55rem}
+.exm-q .qh{font-size:.86rem;font-weight:900;line-height:1.55;margin-bottom:.45rem}
+.exm-q .opt{display:block;width:100%;text-align:left;margin-bottom:.35rem}
+.exm-q .opt.ok{border-color:#5cc08d;background:#f2fbf6}
+.exm-q .opt.no{border-color:#e9a7b8;background:#fdf4f6}
+.exm-q .opt.on{border-color:#9a7dff;background:#f6f1ff}
+.ex-timer{position:sticky;top:.3rem;z-index:5;background:#fff;border:2px solid #e3d8f7;border-radius:14px;padding:.5rem .8rem;display:flex;align-items:center;gap:.5rem;font-weight:900;font-size:.85rem;margin-bottom:.7rem}
+.kc{background:#fffaf0;border:2px solid #ffe0a3;border-radius:14px;padding:.65rem .8rem;margin-bottom:.5rem}
+.kc .kt{font-size:.85rem;font-weight:900;color:#8a5f00;line-height:1.5}
+.kc .kt.kitem{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed #ffe6bd}
+.kc .kt.kitem+.ks{margin-top:.2rem}
+.kc .ks{font-size:.75rem;font-weight:700;color:var(--soft);margin-top:.18rem;line-height:1.5}
+.wr-item .wm button.wrdel{margin-left:auto;background:#fff;border:1.5px solid #ffcdbb;color:#d1553a;font-size:.7rem;font-weight:900;
+  padding:.22rem .6rem;border-radius:999px;cursor:pointer}
+.wrdel:active{transform:scale(.95)}
+.lgrow{display:flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:800;padding:.4rem 0;border-bottom:1px dashed #efe6fa}
+.lgrow b{margin-left:auto;font-size:.8rem;color:var(--grape-deep)}
+.bigbtn{display:block;width:100%;background:linear-gradient(135deg,#9a7dff,#6b4ae8);color:#fff;border:0;border-radius:14px;padding:.7rem;font-size:.9rem;font-weight:900;font-family:inherit;margin:.6rem 0}
+.bigbtn.gray{background:#fff;color:var(--soft);border:2px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="tb"><div class="tb-in">
+  <div class="logo"><span class="dino">🦕</span><span>王元數學大冒險</span><small>108 課綱</small></div>
+  <span class="starpill">⭐ <span id="starTotal">0</span></span>
+</div></header>
+
+<main id="app"></main>
+<nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
+
+<script>
+/* ===== 冊 / 章 / 節 結構（108 課綱，翰林版） ===== */
+var BOOKS = [
+  { id:'b1', name:'第 1 冊', grade:'七年級上學期',
+    chs:[
+      { id:'1-1', name:'數與數線', sub:'負數、數線、絕對值',
+        secs:[{id:'1-1-1',name:'正數與負數',sub:'負號像欠錢'},
+              {id:'1-1-2',name:'正負數的加減',sub:'同號加、異號減'},
+              {id:'1-1-3',name:'正負數的乘除',sub:'負負得正'},
+              {id:'1-1-4',name:'指數記法與科學記號',sub:'指數是乘幾次'}]},
+      { id:'1-2', name:'標準分解式與分數運算', sub:'質因數、公因數、分數四則',
+        secs:[{id:'1-2-1',name:'質因數分解',sub:'短除法一直除'},
+              {id:'1-2-2',name:'最大公因數與最小公倍數',sub:'取小與取大'},
+              {id:'1-2-3',name:'分數的加減運算',sub:'先通分再加'},
+              {id:'1-2-4',name:'分數的乘除運算與指數律',sub:'除就乘倒數'}]},
+      { id:'1-3', name:'一元一次方程式', sub:'設 x、解 x',
+        secs:[{id:'1-3-1',name:'式子的運算',sub:'同類項才能合'},
+              {id:'1-3-2',name:'解一元一次方程式',sub:'移項要變號'},
+              {id:'1-3-3',name:'應用問題',sub:'照句子翻算式'}]}
+    ]},
+  { id:'b2', name:'第 2 冊', grade:'七年級下學期',
+    chs:[
+      { id:'2-1', name:'二元一次聯立方程式', sub:'兩個未知數、兩條線',
+        secs:[{id:'2-1-1',name:'二元一次方程式',sub:'兩條路都通'},
+              {id:'2-1-2',name:'解二元一次聯立方程式',sub:'代入與加減消去'},
+              {id:'2-1-3',name:'應用問題',sub:'設兩個 x、y'}]},
+      { id:'2-2', name:'直角坐標與二元一次方程式的圖形', sub:'把方程式畫成一條線',
+        secs:[{id:'2-2-1',name:'直角坐標平面',sub:'先左右再上下'},
+              {id:'2-2-2',name:'二元一次方程式的圖形',sub:'兩點連成一線'}]},
+      { id:'2-3', name:'比例', sub:'比與比值',
+        secs:[{id:'2-3-1',name:'比例式',sub:'交叉相乘'},
+              {id:'2-3-2',name:'正比與反比',sub:'一起大或一大一小'}]},
+      { id:'2-4', name:'一元一次不等式', sub:'範圍不是單一個數',
+        secs:[{id:'2-4-1',name:'一元一次不等式的解與圖示',sub:'空心圈與實心圈'},
+              {id:'2-4-2',name:'解一元一次不等式及其應用',sub:'乘除負數要翻向'}]},
+      { id:'2-5', name:'統計圖表與統計數據', sub:'看懂圖、找代表值',
+        secs:[{id:'2-5-1',name:'統計圖表',sub:'長條、圓餅、列聯表'},
+              {id:'2-5-2',name:'平均數、中位數與眾數',sub:'三個代表值'}]},
+      { id:'2-6', name:'生活中的幾何', sub:'線對稱與三視圖',
+        secs:[{id:'2-6-1',name:'垂直、線對稱與三視圖',sub:'對摺會重合'}]}
+    ]},
+  { id:'b3', name:'第 3 冊', grade:'八年級上學期',
+    chs:[
+      { id:'3-1', name:'乘法公式與多項式', sub:'分配律長出來的公式',
+        secs:[{id:'3-1-1',name:'乘法公式',sub:'先算再發現'},
+              {id:'3-1-2',name:'多項式的加減',sub:'先叫對名字'},
+              {id:'3-1-3',name:'多項式的乘除',sub:'握手與長除法'}]},
+      { id:'3-2', name:'二次方根與畢氏定理', sub:'√ 與直角三角形',
+        secs:[{id:'3-2-1',name:'二次方根的意義',sub:'平方還原'},
+              {id:'3-2-2',name:'根式的運算',sub:'同類根才能加'},
+              {id:'3-2-3',name:'畢氏定理',sub:'兩股平方和'}]},
+      { id:'3-3', name:'因式分解', sub:'把多項式拆回括號',
+        secs:[{id:'3-3-1',name:'提公因式與乘法公式作因式分解',sub:'先找共同的'},
+              {id:'3-3-2',name:'利用十字交乘法因式分解',sub:'湊出中間項'}]},
+      { id:'3-4', name:'一元二次方程式', sub:'x² 的方程式',
+        secs:[{id:'3-4-1',name:'因式分解法解一元二次方程式',sub:'兩括號相乘為 0'},
+              {id:'3-4-2',name:'配方法與公式解',sub:'配方三步驟'}]},
+      { id:'3-5', name:'統計資料處理', sub:'次數分配與累積次數',
+        secs:[{id:'3-5-1',name:'次數分配表與直方圖',sub:'分組畫記'},
+              {id:'3-5-2',name:'累積次數分配表與折線圖',sub:'一路加下去'}]}
+    ]},
+  { id:'b4', name:'第 4 冊', grade:'八年級下學期',
+    chs:[
+      { id:'4-1', name:'數列與級數', sub:'找規律、加起來',
+        secs:[{id:'4-1-1',name:'認識數列與等差數列',sub:'每次加同一個數'},
+              {id:'4-1-2',name:'等差級數',sub:'頭尾相加法'},
+              {id:'4-1-3',name:'等比數列',sub:'每次乘同一個數'}]},
+      { id:'4-2', name:'線型函數與其圖形', sub:'一次函數是一條線',
+        secs:[{id:'4-2-1',name:'線型函數與其圖形',sub:'y = ax + b'}]},
+      { id:'4-3', name:'三角形的基本性質', sub:'角、作圖、全等',
+        secs:[{id:'4-3-1',name:'內角與外角',sub:'外角等於兩內角和'},
+              {id:'4-3-2',name:'基本的尺規作圖',sub:'只能用圓規和直尺'},
+              {id:'4-3-3',name:'三角形的全等性質',sub:'SSS、SAS、ASA、AAS、RHS'},
+              {id:'4-3-4',name:'中垂線與角平分線性質',sub:'到兩端等距'},
+              {id:'4-3-5',name:'三角形的邊角關係',sub:'大角對大邊'}]},
+      { id:'4-4', name:'平行與四邊形', sub:'平行線與四邊形家族',
+        secs:[{id:'4-4-1',name:'平行線與截角性質',sub:'同位角相等'},
+              {id:'4-4-2',name:'平行四邊形',sub:'對邊相等且平行'},
+              {id:'4-4-3',name:'特殊四邊形',sub:'長方形、菱形、梯形'}]}
+    ]},
+  { id:'b5', name:'第 5 冊', grade:'九年級上學期',
+    chs:[
+      { id:'5-1', name:'相似形與三角比', sub:'形狀一樣、大小不同',
+        secs:[{id:'5-1-1',name:'連比',sub:'三個一起比'},
+              {id:'5-1-2',name:'比例線段',sub:'平行就等比例'},
+              {id:'5-1-3',name:'相似多邊形',sub:'放大縮小'},
+              {id:'5-1-4',name:'相似三角形的應用與三角比',sub:'sin、cos、tan'}]},
+      { id:'5-2', name:'圓形', sub:'圓心角與圓周角',
+        secs:[{id:'5-2-1',name:'點、線、圓',sub:'切線與弦'},
+              {id:'5-2-2',name:'圓心角與圓周角',sub:'圓周角是一半'}]},
+      { id:'5-3', name:'推理證明與三角形的心', sub:'證明與三心',
+        secs:[{id:'5-3-1',name:'推理證明',sub:'已知推到結論'},
+              {id:'5-3-2',name:'三角形的心',sub:'外心、內心、重心'}]}
+    ]},
+  { id:'b6', name:'第 6 冊', grade:'九年級下學期',
+    chs:[
+      { id:'6-1', name:'二次函數', sub:'拋物線',
+        secs:[{id:'6-1-1',name:'二次函數的圖形',sub:'a 決定開口'},
+              {id:'6-1-2',name:'配方法與二次函數',sub:'找頂點'},
+              {id:'6-1-3',name:'二次函數的應用問題',sub:'最大最小'}]},
+      { id:'6-2', name:'立體圖形', sub:'柱與錐',
+        secs:[{id:'6-2-1',name:'角柱與圓柱',sub:'體積與表面積'},
+              {id:'6-2-2',name:'角錐與圓錐',sub:'三分之一'}]},
+      { id:'6-3', name:'統計與機率', sub:'四分位數與機率',
+        secs:[{id:'6-3-1',name:'次數分配與資料展示',sub:'圖表說話'},
+              {id:'6-3-2',name:'資料的分析',sub:'四分位數與盒狀圖'},
+              {id:'6-3-3',name:'機率',sub:'可能性有多大'}]}
+    ]}
+];
+</script>
+
+<script id="data">
+
+var D = {};
+
+/* ================= 第 1 冊 ================= */
+D['1-1-1'] = {
+  book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'正數與負數', sub:'先看溫度計：0 不是最小的數',
+  key:[
+    {t:'比 0 大寫正、比 0 小寫負，0 不算正也不算負', s:'溫度 3 度、−2 度就是這樣來的。'},
+    {t:'負號像欠錢：數字越大，欠越多', s:'所以 −5 比 −3 還小。'},
+    {t:'絕對值就是「離 0 多遠」', s:'|−7| = 7，距離不會是負的。'}
+  ],
+  slide:{type:'numline', title:'拉兩個點，看誰在右邊',
+    left:{label:'A（紫）', v:-3}, right:{label:'B（橘）', v:2},
+    out2:'越右邊的數越大；兩點距離 = 大的減小的。'},
+  proof:{h:'數線就是一把尺，0 是原點',
+    p:['右邊是正、左邊是負，一格一格排好。要比較兩個數，就看誰在右邊。',
+       '−5 在 −3 的左邊，所以 −5 比較小。這跟「5 比 3 大」剛好相反，因為多了一個負號。'],
+    f:'−5 < −3　但　|−5| > |−3|',
+    ps:'記法：比大小看位置，比絕對值看距離。兩個不要混在一起。'},
+  ex:[
+    {h:'例 1', q:'比較 −7 與 −2 的大小', calc:'−7 在 −2 的左邊\n所以 −7 < −2', note:'負數比大小，離 0 越遠越小。'},
+    {h:'例 2', q:'求 |−9| 與 −|9|', calc:'|−9| = 9\n−|9| = −9', note:'先算絕對值，前面的負號最後才處理。'}
+  ],
+  err:[
+    {x:'−7 > −2，因為 7 比 2 大', o:'−7 < −2', m:'負數比大小看位置，不看數字大小。'},
+    {x:'|−9| = −9', o:'|−9| = 9', m:'絕對值是距離，一定大於或等於 0。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國中第一個抽象門檻，後面加減乘除、數線、坐標全靠它。'},
+    {k:'名詞', v:'negative 原意是「否定」，中文取「負」；absolute value 是「不帶正負的值」。'},
+    {k:'學生必學', v:'負數比大小、絕對值意義、相反數。'},
+    {k:'老師必知', v:'絕對值要用「距離」講，不要用「去掉負號」講，否則 |−a| 會卡住。'}
+  ],
+  do:{q:'|−9| 等於多少？', a:['9'], note:'絕對值就是離 0 多遠，不看正負。'},
+  quiz:[
+    {q:'−8 與 −3 哪個比較小？', o:['−8','−3','一樣大'], a:0},
+    {q:'|−6| 等於多少？', o:['−6','6','0'], a:1},
+    {q:'下列哪一個數最小？', o:['0','−1','−10'], a:2}
+  ],
+  exam:{type:'neg', n:5}
+};
+
+D['1-1-2'] = {
+  book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'正負數的加減', sub:'先想「往右走還是往左走」',
+  key:[
+    {t:'同號相加：數字相加，符號照抄', s:'(−3) + (−4) = −7。'},
+    {t:'異號相加：絕對值大的減小的，答案跟絕對值大的同號', s:'(−7) + 3：7 比 3 大又是負的，所以 7 − 3 = 4 取負 → −4。'},
+    {t:'減一個數，就是加它的相反數', s:'(−5) − (−3) = (−5) + 3 = −2。'}
+  ],
+  slide:{type:'numline', title:'從起點出發，往右是加、往左是減',
+    left:{label:'起點', v:-2}, right:{label:'移動量', v:5},
+    out2:'終點 = 起點 + 移動量。往左就把移動量拉成負的。'},
+  proof:{h:'為什麼「減負」會變「加正」',
+    p:['減一個數，等於加它的相反數。這是定義，不是硬背。',
+       '所以 (−5) − (−3) 就是 (−5) + 3：往左 5 格，再往右 3 格，最後停在 −2。'],
+    f:'a − b = a + (−b)',
+    ps:'括號前是減號，裡面每一項都要變號——這條到國二還會一直用。'},
+  ex:[
+    {h:'例 1', q:'計算 (−7) + 3', calc:'異號：7 − 3 = 4\n7 比較大，所以結果是負的\n(−7) + 3 = −4', note:'異號先相減，符號跟大的。'},
+    {h:'例 2', q:'計算 (−5) − (−8)', calc:'= (−5) + 8\n= 3', note:'減負變加正。'}
+  ],
+  err:[
+    {x:'(−7) + 3 = −10', o:'(−7) + 3 = −4', m:'異號要相減，不是相加。'},
+    {x:'(−5) − (−8) = −13', o:'= 3', m:'兩個負號碰在一起會變正。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國中四則運算的地基，這裡錯一題整題就沒了。'},
+    {k:'老師必知', v:'用「數線上走」講異號相加，比只背口訣更能防止符號亂掉。'},
+    {k:'學生必學', v:'同號加、異號減、減負變加。'},
+    {k:'課堂選講', v:'把加減統一寫成「(+3) + (−7)」的形式，之後學代數更順。'}
+  ],
+  do:{q:'(−8) + 5 = ?', a:['-3'], note:'8 比 5 大又是負的，8−5=3 取負。'},
+  quiz:[
+    {q:'(−9) + 4 = ?', o:['−5','−13','5'], a:0},
+    {q:'(−6) − (−2) = ?', o:['−8','−4','4'], a:1},
+    {q:'(−3) + (−5) = ?', o:['2','−2','−8'], a:2}
+  ],
+  exam:{type:'addsub', n:5}
+};
+
+D['1-1-3'] = {
+  book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'正負數的乘除', sub:'兩個負號會互相抵消',
+  key:[
+    {t:'同號得正、異號得負', s:'正正得正、負負得正、一正一負得負。'},
+    {t:'連乘看負號數量：奇數個得負、偶數個得正', s:'(−2)×(−3)×(−1) = −6。'},
+    {t:'除法跟乘法同一套符號規則', s:'(−12) ÷ (−4) = 3。'}
+  ],
+  try:{q:'(−2) × (−3) ＝ ?　　(−2) × 3 ＝ ?　　(−2) × (−3) × (−1) ＝ ?', btn:'我算完了，看規律 →',
+    a:'6　−6　−6', note:'兩個負號自己抵消，就變正的；再乘一個負的又翻回去。所以只要算「負號有幾個」，奇數個就是負的。'},
+  proof:{h:'為什麼負負會得正',
+    p:['先看情境：欠 3 元記成 −3。「少欠 3 元」就是 −(−3)，結果是多了 3 元，也就是 +3。',
+       '把乘法想成「重複」：(−2)×3 是往左跳 2 格跳 3 次，結果 −6；(−2)×(−3) 是反過來跳，最後落在 +6。'],
+    f:'(+)×(+)=+　(−)×(−)=+　(+)×(−)=−　(−)×(+)=−',
+    ps:'一句話：同號得正、異號得負。'},
+  ex:[
+    {h:'例 1', q:'計算 (−2) × (−3) × (−1)', calc:'三個負號 → 奇數個 → 結果為負\n2 × 3 × 1 = 6\n所以 = −6', note:'先數負號，再算數字。'},
+    {h:'例 2', q:'計算 (−48) ÷ 6 × (−2)', calc:'由左而右：(−8) × (−2)\n= 16', note:'乘除同級，從左往右算。'}
+  ],
+  err:[
+    {x:'(−2)×(−3) = −6', o:'= 6', m:'負負得正。'},
+    {x:'(−48)÷6×(−2) = −48÷(−12)', o:'由左而右 = 16', m:'不能先算後面的乘法。'}
+  ],
+  tea:[
+    {k:'為何學', v:'分數、指數、解方程式都會用到符號規則。'},
+    {k:'老師必知', v:'「負負得正」要給情境，不然學生只會背，遇到 −(−a) 就亂。'},
+    {k:'學生必學', v:'符號先決定、數字後計算。'},
+    {k:'課堂選講', v:'用「奇偶數個負號」一次處理連乘，比兩兩配對快。'}
+  ],
+  do:{q:'(−6) × (−7) = ?', a:['42'], note:'同號得正。'},
+  quiz:[
+    {q:'(−4) × (−5) = ?', o:['20','−20','−9'], a:0},
+    {q:'(−36) ÷ (−6) = ?', o:['−6','6','−30'], a:1},
+    {q:'(−1)×(−2)×(−3) = ?', o:['6','−6','−5'], a:1}
+  ],
+  exam:{type:'muldiv', n:5}
+};
+
+D['1-1-4'] = {
+  book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'指數記法與科學記號', sub:'指數是「乘幾次」，不是「乘幾」',
+  key:[
+    {t:'底數在下面，指數在上面；指數是連乘幾次', s:'2³ = 2×2×2 = 8。'},
+    {t:'科學記號：一個 1 到 10 的數 × 10 的次方', s:'5200 = 5.2 × 10³。'},
+    {t:'小數點往左移幾位，次方正幾；往右移幾位，次方負幾', s:'0.0036 → 3.6 是往右 3 位，所以 = 3.6 × 10⁻³。'}
+  ],
+  try:{q:'2³ ＝ ?　　2⁴ ＝ ?　　2⁵ ＝ ?', btn:'我算完了，看規律 →',
+    a:'8　16　32', note:'每多一個 2，就是上一個再乘 2。所以次方不是新東西，它只是在數「乘了幾次」。'},
+  proof:{h:'指數就是幫你省字',
+    p:['2×2×2×2 寫四次很麻煩，就寫成 2⁴。指數代表「有幾個 2 相乘」。',
+       '注意：2³ 是 8，不是 6。6 是 2×3，那是乘法不是次方。'],
+    f:'aⁿ = a × a × … × a（n 個 a）',
+    ps:'a 叫底數，n 叫指數，讀作「a 的 n 次方」。'},
+  ex:[
+    {h:'例 1', q:'計算 3⁴ 與 (−3)²', calc:'3⁴ = 3×3×3×3 = 81\n(−3)² = (−3)×(−3) = 9', note:'括號包住負號，負號也一起平方。'},
+    {h:'例 2', q:'把 0.00042 寫成科學記號', calc:'小數點往右移 4 位 → 4.2\n所以 = 4.2 × 10⁻⁴', note:'往右移 → 次方是負的。'}
+  ],
+  err:[
+    {x:'2³ = 6', o:'2³ = 8', m:'指數是連乘，不是相乘。'},
+    {x:'0.00042 = 4.2 × 10⁴', o:'4.2 × 10⁻⁴', m:'小數點往右移 → 次方為負。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國二科學記號運算、理化數量級都靠它。'},
+    {k:'名詞', v:'exponent 原意「放在外面」，中文叫「指數」。'},
+    {k:'學生必學', v:'指數意義、科學記號的移動方向。'},
+    {k:'老師必知', v:'−3² 與 (−3)² 的差別要提早講，國二多項式會用到。'}
+  ],
+  do:{q:'2⁵ = ?', a:['32'], note:'2 連乘 5 次。'},
+  quiz:[
+    {q:'2⁴ = ?', o:['8','16','6'], a:1},
+    {q:'72000 用科學記號怎麼寫？', o:['7.2 × 10⁴','72 × 10³','7.2 × 10⁻⁴'], a:0},
+    {q:'(−2)³ = ?', o:['8','−8','−6'], a:1}
+  ],
+  exam:{type:'power', n:5}
+};
+
+D['1-2-1'] = {
+  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'質因數分解', sub:'一直除質數，除到不能再除',
+  key:[
+    {t:'質數只被 1 和自己整除；1 不是質數', s:'2、3、5、7、11、13 都是質數。'},
+    {t:'短除法：用質數一直除，除到商也是質數', s:'從最小的 2 開始試。'},
+    {t:'標準分解式：質數由小到大排，重複的寫成次方', s:'84 = 2² × 3 × 7。'}
+  ],
+  try:{q:'把 60、84、90 都拆到只剩質數相乘。', btn:'我拆完了，看規律 →',
+    a:'60 = 2² × 3 × 5　　84 = 2² × 3 × 7　　90 = 2 × 3² × 5', note:'同一個質數出現幾次就寫幾次方。拆到不能再拆，答案只會有一種寫法，這就是標準分解式。'},
+  proof:{h:'為什麼一定要除到質數',
+    p:['如果停下來的地方還能再拆，就代表還沒拆完，寫出來的就不是「質」因數。',
+       '例如 84 先除 2 得 42，42 還能除 2 得 21，21 還能除 3 得 7，7 是質數，這才停。'],
+    f:'84 = 2 × 2 × 3 × 7 = 2² × 3 × 7',
+    ps:'每一條分解只會有一種結果（順序不算），所以可以和同學對答案。'},
+  ex:[
+    {h:'例 1', q:'把 120 做質因數分解', calc:'120 ÷ 2 = 60\n60 ÷ 2 = 30\n30 ÷ 2 = 15\n15 ÷ 3 = 5\n5 是質數，停\n→ 2³ × 3 × 5', note:'短除法由上往下寫，最後一排是質數。'},
+    {h:'例 2', q:'判斷 91 是不是質數', calc:'試到 7：91 = 7 × 13\n所以 91 不是質數', note:'只要試到「平方不超過它」的質數就夠。'}
+  ],
+  err:[
+    {x:'1 是質數', o:'1 不是質數', m:'質數必須剛好兩個因數，1 只有一個。'},
+    {x:'84 = 2 × 42', o:'84 = 2² × 3 × 7', m:'42 還能再拆，不算分解完。'}
+  ],
+  tea:[
+    {k:'為何學', v:'公因數、公倍數、分數約分通分、根式化簡全靠它。'},
+    {k:'名詞', v:'prime 來自拉丁文「第一的」，代表最基本的數。'},
+    {k:'學生必學', v:'短除法、標準分解式寫法。'},
+    {k:'老師必知', v:'提醒試除只需到 √n，否則學生會一路試到很崩潰。'}
+  ],
+  do:{q:'60 的相異質因數有幾個？', a:['3'], note:'60 = 2² × 3 × 5，相異的有 2、3、5。'},
+  quiz:[
+    {q:'下列哪一個是質數？', o:['21','29','39'], a:1},
+    {q:'72 的標準分解式是？', o:['2³ × 3²','2² × 3³','8 × 9'], a:0},
+    {q:'1 是質數嗎？', o:['是','不是','看情況'], a:1}
+  ],
+  exam:{type:'prime', n:5}
+};
+
+D['1-2-2'] = {
+  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'最大公因數與最小公倍數', sub:'公因數取小、公倍數取大',
+  key:[
+    {t:'最大公因數：只取「兩邊都有」的質因數，次方取小的', s:'像是兩人的共同點。'},
+    {t:'最小公倍數：每個質因數都拿，次方取大的', s:'像是要湊出兩邊都裝得下的箱子。'},
+    {t:'互質：公因數只有 1', s:'例如 8 和 9 互質。'}
+  ],
+  try:{q:'12 和 18 的公因數有哪些？最大的是多少？再找公倍數，最小的是多少？', btn:'我找完了，看規律 →',
+    a:'公因數 1、2、3、6；最大 6　公倍數最小 36', note:'公因數要「兩邊都有」，所以取小的；公倍數要「兩邊都裝得下」，所以取大的。'},
+  proof:{h:'為什麼「取小」和「取大」',
+    p:['公因數要能同時整除兩個數，所以只能拿兩邊都有的質因數；次方要小，才不會超過任一邊。',
+       '公倍數要能被兩個數同時整除，所以每個質因數都要有，而且次方要夠大。'],
+    f:'12 = 2²×3，18 = 2×3²\ngcd = 2×3 = 6　　lcm = 2²×3² = 36',
+    ps:'驗算小技巧：兩數相乘 = gcd × lcm。12×18 = 216 = 6×36 ✓'},
+  ex:[
+    {h:'例 1', q:'求 24 與 36 的最大公因數', calc:'24 = 2³ × 3\n36 = 2² × 3²\n取共同、次方小：2² × 3 = 12', note:'gcd = 12。'},
+    {h:'例 2', q:'求 24 與 36 的最小公倍數', calc:'每個都拿、次方大：2³ × 3² = 72', note:'lcm = 72。'}
+  ],
+  err:[
+    {x:'gcd 取次方大的 → 2³ × 3² = 72', o:'gcd = 12', m:'公因數要能整除兩邊，取大就超過了。'},
+    {x:'lcm 取次方小的 → 12', o:'lcm = 72', m:'公倍數要兩邊都整除得到。'}
+  ],
+  tea:[
+    {k:'為何學', v:'分數通分約分、速率問題、週期問題都會用。'},
+    {k:'學生必學', v:'用質因數分解求 gcd 與 lcm。'},
+    {k:'課堂選講', v:'短除法同時求 gcd 與 lcm（左邊乘起來是 gcd，L 形乘起來是 lcm）。'},
+    {k:'老師必知', v:'「取小取大」要配質因數分解講，只背口訣遇到三個數就不會。'}
+  ],
+  do:{q:'24 與 36 的最大公因數？', a:['12'], note:'共同的質因數取次方小的。'},
+  quiz:[
+    {q:'12 與 18 的最大公因數？', o:['6','36','3'], a:0},
+    {q:'12 與 18 的最小公倍數？', o:['6','36','216'], a:1},
+    {q:'8 與 9 的關係是？', o:['互質','倍數','相等'], a:0}
+  ],
+  exam:{type:'gcdlcm', n:5}
+};
+
+D['1-2-3'] = {
+  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'分數的加減運算', sub:'分母不同，先通分',
+  key:[
+    {t:'同分母：分子加減，分母不動', s:'分母是「單位」，不能跟著加。'},
+    {t:'不同分母：先通分，通分找最小公倍數', s:'這樣數字最小、最好算。'},
+    {t:'帶分數先換成假分數再算', s:'2½ = 5/2。'}
+  ],
+  try:{q:'1/2 + 1/3 ＝ ?　　3/4 − 1/6 ＝ ?', btn:'我算完了，看規律 →',
+    a:'5/6　7/12', note:'分母不一樣就不能直接加，要先換成同一個單位。分母是「單位」，加減時它不動。'},
+  proof:{h:'為什麼分母不能相加',
+    p:['1/2 是一片的一半，1/3 是一片的三分之一。兩塊加起來，不會變成任何一種「切成五份」的東西。',
+       '所以要先切成同樣大小：1/2 = 3/6，1/3 = 2/6，加起來是 5/6。'],
+    f:'1/2 + 1/3 = 3/6 + 2/6 = 5/6',
+    ps:'分母代表「切成幾份」，分子代表「拿了幾份」。份的大小一樣才能直接數。'},
+  ex:[
+    {h:'例 1', q:'計算 3/4 − 1/6', calc:'4 與 6 的 lcm 是 12\n3/4 = 9/12，1/6 = 2/12\n9/12 − 2/12 = 7/12', note:'通分後只減分子。'},
+    {h:'例 2', q:'計算 2½ + 1⅓', calc:'= 5/2 + 4/3\n= 15/6 + 8/6 = 23/6 = 3⅚', note:'換假分數比較不會亂。'}
+  ],
+  err:[
+    {x:'1/2 + 1/3 = 2/5', o:'= 5/6', m:'分母不能相加。'},
+    {x:'3/4 − 1/6 = 2/2', o:'= 7/12', m:'要先通分，不能分子分母各自減。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國二根式加減、國三分式運算都是同一套邏輯。'},
+    {k:'老師必知', v:'用「切披薩」講通分，比直接教最小公倍數有感。'},
+    {k:'學生必學', v:'通分、約分、帶分數換假分數。'},
+    {k:'課堂選講', v:'直接分母相乘也可以通分，只是數字比較大。'}
+  ],
+  do:{q:'1/2 + 1/3 = ?（寫成分數）', a:['5/6'], note:'通分成 3/6 + 2/6。'},
+  quiz:[
+    {q:'1/3 + 1/4 = ?', o:['2/7','7/12','1/12'], a:1},
+    {q:'5/6 − 1/3 = ?', o:['1/2','4/3','1/3'], a:0},
+    {q:'通分時，通常取兩個分母的？', o:['乘積','最小公倍數','最大公因數'], a:1}
+  ],
+  exam:{type:'fracadd', n:5}
+};
+
+D['1-2-4'] = {
+  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'分數的乘除運算與指數律', sub:'除法就是乘上倒數',
+  key:[
+    {t:'分數相乘：分子乘分子、分母乘分母', s:'可以先約分再乘，數字比較小。'},
+    {t:'分數相除：把後面的分數顛倒，變成乘法', s:'除以 2/3 就是乘以 3/2。'},
+    {t:'指數律：同底相乘次方相加、相除相減、次方再乘次方', s:'2³×2⁴ = 2⁷。'}
+  ],
+  try:{q:'(2/3) × (3/4) ＝ ?　　(2/3) ÷ (3/4) ＝ ?', btn:'我算完了，看規律 →',
+    a:'1/2　8/9', note:'乘法直接分子乘分子；除法把後面那個顛倒再乘。除越大，結果越小；除比 1 小的，結果反而變大。'},
+  proof:{h:'為什麼除以分數要乘倒數',
+    p:['除以 2 就是「切成 2 份」，乘以 1/2 也是切成 2 份，所以 ÷2 = ×(1/2)。',
+       '同樣道理，÷(2/3) 就等於 ×(3/2)。倒數只是把「切」換成「乘」的另一種寫法。'],
+    f:'(a/b) ÷ (c/d) = (a/b) × (d/c)',
+    ps:'指數律：aᵐ × aⁿ = aᵐ⁺ⁿ，aᵐ ÷ aⁿ = aᵐ⁻ⁿ，(aᵐ)ⁿ = aᵐⁿ'},
+  ex:[
+    {h:'例 1', q:'計算 (2/3) ÷ (4/9)', calc:'= (2/3) × (9/4)\n= 18/12 = 3/2', note:'顛倒相乘，最後約分。'},
+    {h:'例 2', q:'計算 2³ × 2⁴ ÷ 2⁵', calc:'= 2^(3+4−5)\n= 2² = 4', note:'同底數才能直接加減次方。'}
+  ],
+  err:[
+    {x:'(2/3) ÷ (4/9) = 8/27', o:'= 3/2', m:'除法要乘倒數，不是直接乘。'},
+    {x:'2³ × 2⁴ = 2¹²', o:'= 2⁷', m:'相乘是次方相加，不是相乘。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國二根式、國三指數概念的基礎。'},
+    {k:'老師必知', v:'指數律一定要限制「同底數」，否則 2³×3⁴ 會亂合。'},
+    {k:'學生必學', v:'乘倒數、三條指數律。'},
+    {k:'課堂選講', v:'a⁰ = 1 的由來（a³ ÷ a³ = a⁰ = 1）。'}
+  ],
+  do:{q:'(2/3) × (9/4) = ?（寫成分數）', a:['3/2','1.5'], note:'分子乘分子、分母乘分母，再約分。'},
+  quiz:[
+    {q:'(3/4) ÷ (9/8) = ?', o:['2/3','27/32','3/2'], a:0},
+    {q:'5⁶ ÷ 5² = ?', o:['5³','5⁴','5¹²'], a:1},
+    {q:'(2³)² = ?', o:['2⁵','2⁶','2⁹'], a:1}
+  ],
+  exam:{type:'fracmul', n:5}
+};
+
+D['1-3-1'] = {
+  book:'第 1 冊', ch:'第 3 章 一元一次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'式子的運算', sub:'同類項才能合併',
+  key:[
+    {t:'同類項：字母一樣、次數一樣，才能合', s:'3x 跟 5x 可以，3x 跟 3x² 不行。'},
+    {t:'括號前是減號，裡面每一項都要變號', s:'不是只有第一項。'},
+    {t:'係數含負號：−5x 的係數是 −5，不是 5', s:'負號是長在係數上的。'}
+  ],
+  try:{q:'x = 2 的時候，3x + 2 等於多少？那 5x 呢？', btn:'我算完了 →',
+    a:'3x + 2 = 8　5x = 10', note:'兩個答案不一樣，所以 3x + 2 不能合成 5x。'},
+  proof:{h:'為什麼 3x 跟 3x² 不能合',
+    p:['x 是一個數，x² 是「x 乘 x」，兩者大小完全不同。',
+       '代 x = 2 進去看：3x = 6，3x² = 12。硬合成 6x² 會變 24，答案就錯了。'],
+    f:'3x + 3x² 不能再合，答案就是 3x + 3x²',
+    ps:'能不能合的條件只有一個：字母一樣、次數一樣。'},
+  ex:[
+    {h:'例 1', q:'化簡 5x − 3 + 2x + 7', calc:'同類項放一起：5x + 2x = 7x\n常數：−3 + 7 = 4\n= 7x + 4', note:'先分堆，再合。'},
+    {h:'例 2', q:'化簡 4x − (2x − 3)', calc:'= 4x − 2x + 3\n= 2x + 3', note:'括號前減號，兩項都變。'}
+  ],
+  err:[
+    {x:'3x + 2 = 5x', o:'3x + 2 不能合', m:'一個有 x、一個沒有，不同類。'},
+    {x:'5x − (2x − 3) = 5x − 2x − 3', o:'= 3x + 3', m:'括號前減號，−3 要變 +3。'}
+  ],
+  tea:[
+    {k:'為何學', v:'多項式加減、解方程式的第一步。'},
+    {k:'學生必學', v:'判斷同類項、整包變號。'},
+    {k:'老師必知', v:'用「代數字驗算」證明不能合，比講定義有效。'},
+    {k:'課堂選講', v:'降冪排列（次方由大到小），後面直式除法會用到。'}
+  ],
+  do:{q:'7x − 3x = ?', a:['4x'], note:'同類項係數相減。'},
+  quiz:[
+    {q:'3x + 5x = ?', o:['8x','8x²','15x'], a:0},
+    {q:'−(2x − 5) = ?', o:['−2x − 5','−2x + 5','2x − 5'], a:1},
+    {q:'下列哪一組是同類項？', o:['3x² 與 3x','2x 與 −7x','5 與 5x'], a:1}
+  ],
+  exam:{type:'like', n:5}
+};
+
+D['1-3-2'] = {
+  book:'第 1 冊', ch:'第 3 章 一元一次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'解一元一次方程式', sub:'移項要變號，兩邊同時做',
+  key:[
+    {t:'移項要變號：加變減、減變加、乘變除', s:'搬過等號另一邊就換身分。'},
+    {t:'兩邊同時做一樣的事，等式還是成立', s:'這是所有解法的根據。'},
+    {t:'最後把答案代回去檢查', s:'代進去左右相等才算對。'}
+  ],
+  steps:{title:'解 3x − 5 = 10',
+    list:['3x − 5 = 10','兩邊同時加 5：3x = 15','兩邊同時除以 3：x = 5','驗算：3×5 − 5 = 10 ✓']},
+  proof:{h:'為什麼可以移項',
+    p:['等式的兩邊就像天平的兩邊，同時加、同時減，還是一樣重。',
+       '「移項」其實是「兩邊同時加減」的簡寫，所以搬過去要變號。'],
+    f:'3x − 5 = 10\n3x = 10 + 5 = 15\nx = 5',
+    ps:'目標只有一個：把 x 單獨留在等號一邊。'},
+  ex:[
+    {h:'例 1', q:'解 5x + 7 = 2x − 8', calc:'x 搬到左、數字搬到右\n5x − 2x = −8 − 7\n3x = −15\nx = −5', note:'兩邊都有 x 時，先把 x 集中。'},
+    {h:'例 2', q:'解 2(x + 3) = 14', calc:'先拆括號：2x + 6 = 14\n2x = 8\nx = 4', note:'有括號先展開。'}
+  ],
+  err:[
+    {x:'3x − 5 = 10 → 3x = 10 − 5', o:'3x = 15', m:'移項要變號，−5 搬過去變 +5。'},
+    {x:'3x = 15 → x = 15 − 3', o:'x = 5', m:'係數是乘，搬過去要用除。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國二一元二次、國三函數求值都以解方程式為核心。'},
+    {k:'學生必學', v:'移項變號、係數除法、驗算。'},
+    {k:'老師必知', v:'一定要要求驗算，這是學生唯一能自己抓錯的機制。'},
+    {k:'課堂選講', v:'兩邊都有分母時，先同乘分母的最小公倍數。'}
+  ],
+  do:{q:'解 3x − 5 = 10，x = ?', a:['5'], note:'兩邊加 5 得 3x=15。'},
+  quiz:[
+    {q:'解 2x + 3 = 11，x = ?', o:['4','7','5.5'], a:0},
+    {q:'解 4x − 2 = 2x + 6，x = ?', o:['2','4','8'], a:1},
+    {q:'移項時，+5 搬到另一邊會變成？', o:['+5','−5','×5'], a:1}
+  ],
+  exam:{type:'lineq', n:5}
+};
+
+D['1-3-3'] = {
+  book:'第 1 冊', ch:'第 3 章 一元一次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'應用問題', sub:'問什麼就設什麼',
+  key:[
+    {t:'先設未知數 x，再把句子一句一句翻成算式', s:'「是」翻成等號。'},
+    {t:'問什麼就設什麼，設完檢查單位', s:'錢用元、時間用分鐘，不要混。'},
+    {t:'年齡問題：過幾年，每個人都要加', s:'不是只有一個人長大。'}
+  ],
+  steps:{title:'某數的 3 倍加 5 等於 20',
+    list:['設某數為 x','3 倍就是 3x','加 5 等於 20 → 3x + 5 = 20','3x = 15，x = 5','驗算：3×5 + 5 = 20 ✓']},
+  proof:{h:'怎麼把中文翻成算式',
+    p:['「的」通常是乘，「是」是等號，「多、少」是加減。',
+       '慢一點：先寫出「誰等於誰」，再去算。'],
+    f:'某數的 3 倍加 5 等於 20\n→ 3x + 5 = 20',
+    ps:'寫完算式先讀一次，看有沒有跟題目說的一樣。'},
+  ex:[
+    {h:'例 1', q:'小美現在 12 歲，幾年後她的年齡會是現在的 2 倍？', calc:'設 x 年後\n12 + x = 12 × 2\n12 + x = 24\nx = 12', note:'答案 12 年後。'},
+    {h:'例 2', q:'買 3 支筆和 1 本 50 元筆記本共 140 元，一支筆多少元？', calc:'設筆 x 元\n3x + 50 = 140\n3x = 90\nx = 30', note:'一支 30 元。'}
+  ],
+  err:[
+    {x:'年齡問題：12 + x = 24 + x', o:'只加要算的那個人', m:'「現在是 2 倍」要對同一年比。'},
+    {x:'算完不驗算', o:'代回題目確認', m:'應用題最常錯在列式，不驗算抓不到。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考幾乎每年都有一題，也是「數學能不能用」的門檻。'},
+    {k:'學生必學', v:'設未知數、列式、驗算。'},
+    {k:'老師必知', v:'要求學生寫出「設 x 代表什麼」，不要只寫算式。'},
+    {k:'課堂選講', v:'濃度、速率、分配問題都是同一套列式流程。'}
+  ],
+  do:{q:'某數的 3 倍加 2 等於 20，某數 = ?', a:['6'], note:'3x + 2 = 20。'},
+  quiz:[
+    {q:'某數的 2 倍減 4 等於 10，某數是？', o:['7','5','3'], a:0},
+    {q:'小明 10 歲，幾年後是 15 歲？', o:['3','5','25'], a:1},
+    {q:'買 4 杯飲料花 200 元，一杯多少？', o:['40','45','50'], a:2}
+  ],
+  exam:{type:'word', n:5}
+};
+
+/* ================= 第 3 冊 第 1 章（已完成章節，搬進新架構） ================= */
+D['3-1-1'] = {
+  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式', ver:'翰林（主）｜康軒、南一同名',
+  name:'乘法公式', sub:'先算三題，公式你自己就發明得出來',
+  key:[
+    {t:'頭乘頭放前面，尾乘尾放後面，內內外外相加放中間', s:'分配律，最根本的一條。內內是 b×c、外外是 a×d。'},
+    {t:'頭照抄平方，尾照抄平方，中間擺減號', s:'平方差。前提：頭一樣、尾一個加一個減。(3x+2)(3x−2) → (3x)² − (2)²。'},
+    {t:'頭平方、尾平方，二倍頭尾站中間', s:'和的平方、差的平方。中間是加是減，照括號走。'}
+  ],
+  try:{q:'21 × 19 ＝ ?　31 × 29 ＝ ?　41 × 39 ＝ ?', btn:'我算完了，看規律 →',
+    a:'399　899　1599', note:'每個都剛好是「中間那個數的平方減 1」。中間的 +20 和 −20 打架抵消了。'},
+  drag:{},
+  proof:{h:'你發現的規律，面積上就是這樣',
+    p:['大正方形挖掉 b²，剩的 L 形補一刀，剛好拼成寬 a+b、高 a−b 的長方形。',
+       '所以 (a+b)(a−b) = a²−b² 不是背的，是剪拼出來的。'],
+    f:'(a+b)(a−b) = a² − b²',
+    ps:'這條叫平方差：「平方」是兩個平方相減，「差」就是減。'},
+  ex:[
+    {h:'例 1', q:'展開 (2x+3)²', calc:'(2x)² + 2·(2x)·3 + 3²\n= 4x² + 12x + 9', note:'2x 整塊平方，中間是 12x 不是 6x。'},
+    {h:'例 2', q:'計算 103²', calc:'= (100+3)²\n= 10000 + 600 + 9 = 10609', note:'大數字先湊 100±小，再套公式。'}
+  ],
+  err:[
+    {x:'(a+b)² = a² + b²', o:'= a² + 2ab + b²', m:'漏了 2ab。代 a=3、b=4：49 對 25，差一倍。'},
+    {x:'(2x+3)² = 2x² + 9', o:'= 4x² + 12x + 9', m:'係數也要平方。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國二代數地基。第 3 章反著用、第 4 章從它長出來。'},
+    {k:'名詞', v:'「公式」是常用結果先算好，直接套。它是恆等式，代什麼都成立。'},
+    {k:'學生必學', v:'和的平方、平方差。'},
+    {k:'課堂選講', v:'(a+b+c)² = a²+b²+c²+2ab+2bc+2ca。'}
+  ],
+  do:{q:'(x+5)(x−5) = x² − 多少？', a:['25'], note:'平方差，尾平方。'},
+  quiz:[
+    {q:'(x+4)² = ?', o:['x² + 16','x² + 8x + 16','x² + 4x + 16'], a:1},
+    {q:'(x+7)(x−7) = ?', o:['x² − 49','x² + 49','x² − 14x + 49'], a:0},
+    {q:'99² = ?', o:['9801','9981','9601'], a:0}
+  ],
+  exam:{type:'formula', n:5}
+};
+
+D['3-1-2'] = {
+  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式', ver:'翰林（主）｜康軒、南一同名',
+  name:'多項式的加減', sub:'先叫對名字，才有辦法合併',
+  key:[
+    {t:'數字看係數、右上角看次數、沒有 x 的叫常數', s:'3x²：係數 3、次數 2。'},
+    {t:'負號黏著係數跑', s:'−5x 的係數是 −5，不是 5。'},
+    {t:'字母一樣、次數一樣，才能合', s:'3x² 跟 2x 不同類，硬合一定錯。'},
+    {t:'減一個括號，裡面每個都變號', s:'不是只變第一個，是每一個都要變。'}
+  ],
+  try:{q:'x = 2 的時候，3x² + 2x 等於多少？', btn:'我算完了 →',
+    a:'12 + 4 = 16', note:'硬把 3x² + 2x 併成 5x²，代 x=2 會變 20 —— 差很多，所以不能合。'},
+  proof:{h:'為什麼減一個括號，裡面全變號',
+    p:['減就是加相反數。所以減一個括號，等於把 −1 乘進去：'],
+    f:'a − (b + c) = a + (−1)(b + c) = a − b − c',
+    ps:'−1 要乘進去括號裡每一項，不是只有第一項。'},
+  ex:[
+    {h:'例 1', q:'A = 3x²−2x+1，B = x²+5x−4，求 A+B', calc:'A + B = 4x² + 3x − 3', note:'同類項各自相加。'},
+    {h:'例 2', q:'同上，求 A−B', calc:'A − B = 3x²−2x+1 − x² −5x +4\n= 2x² − 7x + 5', note:'B 整包變號再加。'}
+  ],
+  err:[
+    {x:'3x² + 2x = 5x²', o:'不能再合', m:'不同類硬合。'},
+    {x:'−(2x²+x−6) = −2x² + x − 6', o:'= −2x² − x + 6', m:'只翻了第一項。'}
+  ],
+  tea:[
+    {k:'為何學', v:'代數的讀寫。讀不懂多項式，後面乘除與移項都卡。'},
+    {k:'名詞', v:'polynomial = poly（多）＋ nomial（項）。'},
+    {k:'學生必學', v:'係數含負號、認次數、整包變號。'},
+    {k:'老師必知', v:'直式對齊是後面長除法的前提，現在要埋伏筆。'}
+  ],
+  do:{q:'3x² − 5x + 2 的二次項係數？', a:['3'], note:'x² 前面那個數。'},
+  quiz:[
+    {q:'3 − 5x + 2x² 的二次項係數是？', o:['3','2','−5'], a:1},
+    {q:'哪一組是同類項？', o:['3x² 與 3x','2x² 與 −5x²','5x 與 5'], a:1},
+    {q:'−(x² − 4x + 3) = ?', o:['−x² − 4x + 3','−x² + 4x − 3','−x² + 4x + 3'], a:1}
+  ],
+  exam:{type:'polyadd', n:5}
+};
+
+D['3-1-3'] = {
+  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式', ver:'翰林（主）｜康軒、南一同名',
+  name:'多項式的乘除', sub:'乘是每個都碰到，除是小學長除法換個字',
+  key:[
+    {t:'頭乘頭放前面，尾乘尾放後面，內內外外相加放中間', s:'兩項乘兩項直接用這句。(3x+2)(2x−5) → 6x² 在前、−10 在後、中間 −15x 加 4x。'},
+    {t:'前面每個都要跟後面每個握手', s:'三項以上就一個一個來，漏一項馬上抓到。'},
+    {t:'缺項補零、同次對齊、餘式次數要比除式小', s:'除式是一次，餘式就只能是常數。'},
+    {t:'商 × 除式 + 餘式 = 被除式', s:'算完代回去驗一行。'}
+  ],
+  try:{q:'小學算過 23 × 14 的直式。先算一次。', btn:'我算完了，看關係 →',
+    a:'322', note:'拆開：(20+3)(10+4) = 200+80+30+12 = 322，把 20 換成 2x 就是多項式乘法。'},
+  steps:{title:'(3x+2)(2x−5) 用口訣走一遍',
+    list:['頭乘頭：3x × 2x = 6x²，放前面','尾乘尾：2 × (−5) = −10，放後面',
+          '內內：3x × (−5) = −15x','外外：2 × 2x = 4x',
+          '中間相加：−15x + 4x = −11x','合起來：6x² − 11x − 10']},
+  proof:{h:'乘跟除為什麼長這樣',
+    p:['乘法就是分配律用兩次：先拆一個括號，再各自乘進去。',
+       '除法跟小學同一個道理：17 = 5×3 + 2，被除式 = 商 × 除式 + 餘式。'],
+    f:'(a+b)(c+d) = ac + ad + bc + bd',
+    ps:'多項式只是把數字換成 x，規則完全沒變。'},
+  ex:[
+    {h:'例 1', q:'展開 (2x+3)(x²−4x+1)', calc:'= 2x³−8x²+2x + 3x²−12x+3\n= 2x³ − 5x² − 10x + 3', note:'兩項乘三項，該有 6 個乘積。'},
+    {h:'例 2', q:'計算 (2x²−5x+1) ÷ (x−2)', calc:'商 = 2x − 1，餘式 = −1\n驗算：(x−2)(2x−1) − 1 = 2x²−5x+1 ✓', note:'除到餘式次數比除式小就停。'}
+  ],
+  err:[
+    {x:'只乘頭跟尾', o:'每項都要碰每項', m:'中間整片漏掉。'},
+    {x:'缺項不補 0', o:'補成 x³+0x²+0x−1 再除', m:'(x³−1)÷(x−1) 會直接錯位。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國三餘式定理、因式定理的前身；「餘 0 就是因式」支撐第 3 章。'},
+    {k:'學生必學', v:'雙向分配不漏、長除法對齊、驗算式。'},
+    {k:'老師必知', v:'分離係數法要等直式穩了再教，否則位子對不齊。'},
+    {k:'課堂選講', v:'用 被除=商×除+餘 反推，解釋為什麼要一直除下去。'}
+  ],
+  do:{q:'(x+7)(x−2) 展開後的一次項係數？', a:['5'], note:'內內外外：−2x + 7x。'},
+  quiz:[
+    {q:'(x+2)(x+3) = ?', o:['x² + 5x + 6','x² + 6x + 5','x² + 5x + 5'], a:0},
+    {q:'(x²+5x+6) ÷ (x+2) 的商是？', o:['x + 3','x + 2','x + 4'], a:0},
+    {q:'(2x²−3x+1) ÷ (x−1) 的餘式是？', o:['0','1','−1'], a:0}
+  ],
+  exam:{type:'polymul', n:5}
+};
+
+</script>
+
+<script>
+/* =========================================================
+   引擎
+   ========================================================= */
+/* ================= 第 2 冊 ================= */
+D['2-1-1'] = {
+  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'二元一次方程式', sub:'兩個未知數，一個式子管不完',
+  key:[
+    {t:'兩個未知數、次數都一次，就叫二元一次', s:'3x + 2y = 12 是；x² + y = 5 不是。'},
+    {t:'一組解要「兩個數配對」，不是一個數', s:'x = 2、y = 3 要一起講，寫成 (2, 3)。'},
+    {t:'一個方程式，解有無限多組', s:'少一個條件，就少一個限制。'}
+  ],
+  try:{q:'x + y = 5，如果 x = 2，y 是多少？如果 x = 0 呢？', btn:'我算完了 →',
+    a:'y = 3；y = 5', note:'每換一個 x，就有一個 y 配它，所以解有無限多組。'},
+  proof:{h:'為什麼叫「二元一次」',
+    p:['「元」指未知數的個數，「次」指最高次方。',
+       'x 和 y 的次數都是一次，兩個未知數，所以叫二元一次方程式。'],
+    f:'ax + by = c（a、b 不同時為 0）',
+    ps:'檢驗一組解，就把兩個數代進去，看等號兩邊一不一樣。'},
+  ex:[
+    {h:'例 1', q:'判斷 (2, 1) 是不是 3x + 2y = 8 的解', calc:'左邊 = 3×2 + 2×1 = 8\n右邊 = 8\n左 = 右 → 是解', note:'代進去比兩邊。'},
+    {h:'例 2', q:'2x + y = 7，寫出三組解', calc:'x = 0 → y = 7　(0,7)\nx = 1 → y = 5　(1,5)\nx = 3 → y = 1　(3,1)', note:'隨便挑 x，算出 y 就好。'}
+  ],
+  err:[
+    {x:'解只寫 x = 2', o:'要寫 (2, 3) 一整組', m:'二元方程式的解是「配對」。'},
+    {x:'x + y = 5 只有一組解', o:'有無限多組', m:'一個式子只能給一個限制。'}
+  ],
+  tea:[
+    {k:'為何學', v:'聯立方程式、坐標圖形、後面的函數都從這裡長出來。'},
+    {k:'名詞', v:'「元」是未知數，「次」是最高次方，是中文教材自己的說法。'},
+    {k:'學生必學', v:'判斷是否為解、由一個未知數求另一個。'},
+    {k:'老師必知', v:'先讓學生體會「解是一組配對」，後面點斜式才不會亂。'}
+  ],
+  do:{q:'2x + y = 11，x = 3 時 y = ?', a:['5'], note:'代進去：6 + y = 11。'},
+  quiz:[
+    {q:'下列何者是二元一次方程式？', o:['x² + y = 3','2x + 3y = 6','xy = 4'], a:1},
+    {q:'(1, 2) 是 x + y = 3 的解嗎？', o:['是','不是','無法判斷'], a:0},
+    {q:'3x + y = 10，x = 2 時 y = ?', o:['4','6','8'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'(3, 1) 是 2x + y = 7 的解嗎？（是／不是）', a:'是'},
+    {q:'(4, 2) 是 x + 2y = 10 的解嗎？（是／不是）', a:'不是（4 + 4 = 8）'},
+    {q:'x + y = 8，x = 5，y = ?', a:'3'},
+    {q:'2x + y = 11，x = 4，y = ?', a:'3'},
+    {q:'3x − y = 5，x = 2，y = ?', a:'1'},
+    {q:'x + 3y = 10，y = 2，x = ?', a:'4'}
+  ]}
+};
+
+D['2-1-2'] = {
+  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'解二元一次聯立方程式', sub:'想辦法先消掉一個未知數',
+  key:[
+    {t:'代入消去：一個式子解出 x，丟進另一式', s:'適合有「x = …」或係數是 1 的時候。'},
+    {t:'加減消去：係數相同就相減，係數相反就相加', s:'目的是讓一個未知數消失。'},
+    {t:'解完一定要代回其中一式檢查', s:'兩個式子都要成立才算解。'}
+  ],
+  steps:{title:'解 x + y = 7、x − y = 3',
+    list:['兩式相加：(x+y)+(x−y) = 7+3','左邊 y 抵消 → 2x = 10','x = 5',
+          '代回 x + y = 7 → y = 2','驗算：5 − 2 = 3 ✓','答案 (5, 2)']},
+  proof:{h:'為什麼相加可以消掉 y',
+    p:['一個是 +y，一個是 −y，加起來剛好是 0。',
+       '等號兩邊同時相加，等式還是成立，所以可以這樣做。'],
+    f:'(x+y) + (x−y) = 7 + 3 → 2x = 10',
+    ps:'口訣：同號相減、異號相加，就是為了讓係數變 0。'},
+  ex:[
+    {h:'例 1', q:'解 2x + y = 11、x − y = 1', calc:'兩式相加：3x = 12 → x = 4\n代回 x − y = 1 → y = 3\n答案 (4, 3)', note:'y 一正一負，直接加。'},
+    {h:'例 2', q:'解 y = x + 2、3x + y = 14', calc:'代入：3x + (x+2) = 14\n4x = 12 → x = 3\ny = 5\n答案 (3, 5)', note:'有現成的 y = … 就用代入。'}
+  ],
+  err:[
+    {x:'係數相同時還相加', o:'係數相同要相減', m:'相加會變 2 倍，消不掉。'},
+    {x:'算出 x 就交卷', o:'還要代回求 y', m:'答案要一組，不是一個。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也是國二線型函數、國三兩直線交點的核心。'},
+    {k:'學生必學', v:'加減消去的判斷、代入法、驗算。'},
+    {k:'老師必知', v:'先教「什麼時候用哪一種」，再練計算，否則學生只會硬套。'},
+    {k:'課堂選講', v:'係數都不是 1 時，先同乘一個數把係數弄一樣。'}
+  ],
+  do:{q:'解 x+y=9、x−y=1，x = ?', a:['5'], note:'兩式相加得 2x = 10。'},
+  quiz:[
+    {q:'解 x+y=6、x−y=2', o:['(4,2)','(2,4)','(3,3)'], a:0},
+    {q:'係數一正一負時，兩式要？', o:['相加','相減','相乘'], a:0},
+    {q:'解 y=2x、x+y=9', o:['(3,6)','(6,3)','(4,5)'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'解 x+y=10、x−y=4，求 (x, y)', a:'(7, 3)'},
+    {q:'解 x+y=5、x−y=1，求 (x, y)', a:'(3, 2)'},
+    {q:'解 2x+y=9、y=x，求 (x, y)', a:'(3, 3)'},
+    {q:'解 x+2y=8、x=2，求 y', a:'3'},
+    {q:'解 3x+y=10、x−y=2，求 (x, y)', a:'(3, 1)'},
+    {q:'解 x+y=7、2x−y=5，求 (x, y)', a:'(4, 3)'}
+  ]}
+};
+
+D['2-1-3'] = {
+  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'應用問題', sub:'有兩個不知道的，就設兩個 x、y',
+  key:[
+    {t:'兩個未知量，就設 x 和 y，別硬塞成一個', s:'設越多越清楚，列式反而簡單。'},
+    {t:'一句話換一個式子，兩句話就有兩式', s:'「共」通常是加，「相差」是減。'},
+    {t:'答案要回到題目的單位與情境', s:'人數不能是負的，也不能是半個人。'}
+  ],
+  steps:{title:'雞兔同籠：頭 10 個、腳 28 隻',
+    list:['設雞 x 隻、兔 y 隻','頭：x + y = 10','腳：2x + 4y = 28','第一式乘 2：2x + 2y = 20',
+          '相減：2y = 8 → y = 4','x = 6','答：雞 6 隻、兔 4 隻']},
+  proof:{h:'為什麼「腳」那條要乘 2',
+    p:['雞 2 隻腳、兔 4 隻腳，這是兩個不同的係數，不能直接加。',
+       '先把第一式整理成同一個係數，才能相減消去。'],
+    f:'x + y = 10\n2x + 4y = 28',
+    ps:'列式比計算重要。式子列對，答案就只剩算數。'},
+  ex:[
+    {h:'例 1', q:'兩數和 15，差 3，求兩數', calc:'x + y = 15\nx − y = 3\n相加：2x = 18 → x = 9，y = 6', note:'和與差是最基本的兩式。'},
+    {h:'例 2', q:'買 3 支筆、2 本筆記本共 130 元；2 支筆、1 本筆記本共 80 元', calc:'3x + 2y = 130\n2x + y = 80 → y = 80 − 2x\n代入：3x + 160 − 4x = 130 → x = 30，y = 20', note:'筆 30 元、筆記本 20 元。'}
+  ],
+  err:[
+    {x:'只設一個未知數，硬用分數表示另一個', o:'設 x、y 兩個', m:'兩個未知量就用兩式，別繞路。'},
+    {x:'算出負數還照寫', o:'檢查情境是否合理', m:'人數、價錢不會是負的。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考固定題型，也是「數學能不能用」的指標。'},
+    {k:'學生必學', v:'設未知數、列兩式、驗算。'},
+    {k:'老師必知', v:'要求寫「設 x 代表…、y 代表…」，這是學生最常跳過的一行。'},
+    {k:'課堂選講', v:'濃度、速率、年齡問題都是同一套流程。'}
+  ],
+  do:{q:'兩數和 15、差 3，比較大的數 = ?', a:['9'], note:'相加除以 2。'},
+  quiz:[
+    {q:'兩數和 20、差 4，兩數是？', o:['12 與 8','10 與 10','14 與 6'], a:0},
+    {q:'雞兔共 8 隻、腳 22 隻，兔幾隻？', o:['3','4','5'], a:0},
+    {q:'列式時「共」通常對應？', o:['加法','減法','乘法'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'兩數和 18、差 2，求兩數（大, 小）', a:'(10, 8)'},
+    {q:'雞兔共 12 隻、腳 32 隻，兔幾隻？', a:'4 隻'},
+    {q:'雞兔共 10 隻、腳 28 隻，雞幾隻？', a:'6 隻'},
+    {q:'兩數和 25、差 5，求兩數（大, 小）', a:'(15, 10)'},
+    {q:'5 支筆 3 本筆記共 190 元，1 支筆比 1 本筆記便宜 10 元，筆多少元？', a:'20 元'},
+    {q:'兩數和 30，大數是小數的 2 倍，小數是多少？', a:'10'}
+  ]}
+};
+
+D['2-2-1'] = {
+  book:'第 2 冊', ch:'第 2 章 直角坐標與二元一次方程式的圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'直角坐標平面', sub:'先左右、再上下',
+  key:[
+    {t:'寫法是 (x, y)：先水平、再垂直', s:'x 是橫的，y 是縱的，順序不能顛倒。'},
+    {t:'原點是 (0, 0)，往右 x 正、往左 x 負', s:'往上是 y 正、往下 y 負。'},
+    {t:'四個象限從右上開始逆時針編號', s:'第一象限 (+,+)、第二 (−,+)、第三 (−,−)、第四 (+,−)。'}
+  ],
+  try:{q:'點 (3, −2) 要往右幾格、往下幾格？', btn:'我算完了 →',
+    a:'右 3 格、下 2 格', note:'x 管左右、y 管上下，順序反了會跑到別的地方。'},
+  proof:{h:'為什麼要規定順序',
+    p:['如果沒有規定，寫 (3, 2) 就不知道是右 3 上 2，還是右 2 上 3。',
+       '數學家統一規定：先寫 x（水平），再寫 y（垂直）。'],
+    f:'P(x, y)　x：水平位移　y：垂直位移',
+    ps:'口訣：先左右、後上下。'},
+  ex:[
+    {h:'例 1', q:'寫出點 A 在第二象限，且到 y 軸 2 單位、到 x 軸 3 單位', calc:'第二象限 x 負、y 正\nx = −2，y = 3\nA(−2, 3)', note:'到 y 軸的距離就是 |x|。'},
+    {h:'例 2', q:'點 (−4, 0) 在哪裡？', calc:'y = 0 → 在 x 軸上\n不是任何象限', note:'軸上的點不屬於象限。'}
+  ],
+  err:[
+    {x:'(2, 5) 和 (5, 2) 是同一點', o:'不同點', m:'順序不能換。'},
+    {x:'(−3, 4) 在第三象限', o:'在第二象限', m:'x 負、y 正 → 左上 → 第二。'}
+  ],
+  tea:[
+    {k:'為何學', v:'函數圖形、直線方程式、國三拋物線全在坐標平面上。'},
+    {k:'名詞', v:'coordinate 是「共同安排」，兩個數一起決定一個位置。'},
+    {k:'學生必學', v:'讀點、畫點、判斷象限。'},
+    {k:'老師必知', v:'提醒「軸上不算象限」，這個細節很常考。'}
+  ],
+  do:{q:'點 (−3, 4) 在第幾象限？（寫數字）', a:['2','二','第二'], note:'左邊、上面 → 第二象限。'},
+  quiz:[
+    {q:'點 (−2, 3) 在第幾象限？', o:['第一','第二','第三'], a:1},
+    {q:'點 (0, −5) 在哪裡？', o:['y 軸上','x 軸上','原點'], a:0},
+    {q:'(4, −1) 要怎麼走？', o:['右 4 下 1','右 1 下 4','左 4 上 1'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'點 (5, −3) 在第幾象限？', a:'第四象限'},
+    {q:'點 (−4, −2) 在第幾象限？', a:'第三象限'},
+    {q:'點 (0, 6) 在哪個軸上？', a:'y 軸'},
+    {q:'點 (3, 0) 在哪個軸上？', a:'x 軸'},
+    {q:'第二象限的點，x、y 的正負是？', a:'x 負、y 正'},
+    {q:'點 (−1, 4) 在第幾象限？', a:'第二象限'}
+  ]}
+};
+
+D['2-2-2'] = {
+  book:'第 2 冊', ch:'第 2 章 直角坐標與二元一次方程式的圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'二元一次方程式的圖形', sub:'所有解排起來，剛好是一條直線',
+  key:[
+    {t:'二元一次方程式的圖形是一條直線', s:'因為每一組解都是一個點，排起來就成線。'},
+    {t:'找兩點就能畫：x = 0 找一點、y = 0 找一點', s:'這兩點叫截距，最好算。'},
+    {t:'第三點檢查：多算一組解看有沒有在線上', s:'三點不共線就是算錯了。'}
+  ],
+  steps:{title:'畫 2x + y = 6',
+    list:['x = 0 → y = 6，得 (0, 6)','y = 0 → 2x = 6，x = 3，得 (3, 0)',
+          '再挑 x = 1 → y = 4，得 (1, 4)','三點連成一條直線','檢查：(1,4) 有沒有在 (0,6) 和 (3,0) 的線上 → 有 ✓']},
+  proof:{h:'為什麼一定是直線',
+    p:['把 y 表示成 x：y = −2x + 6。x 每增加 1，y 就固定減少 2。',
+       '每次的改變都一樣，所以點會排成一條筆直的線，不會彎。'],
+    f:'2x + y = 6 → y = −2x + 6',
+    ps:'「x 每次加 1，y 固定變多少」就是斜率的概念，國三會正式學。'},
+  ex:[
+    {h:'例 1', q:'求 3x − y = 6 與兩軸的交點', calc:'x = 0 → y = −6　(0, −6)\ny = 0 → x = 2　(2, 0)', note:'截距有正有負，別漏負號。'},
+    {h:'例 2', q:'判斷 (2, 1) 是否在 x + 2y = 4 的圖形上', calc:'2 + 2×1 = 4 ✓\n在圖形上', note:'代進去就是判斷方法。'}
+  ],
+  err:[
+    {x:'只算一點就畫線', o:'至少要兩點', m:'一點只能定位置，定不了方向。'},
+    {x:'(0, −6) 寫成 (0, 6)', o:'注意 y 的負號', m:'x = 0 代入要算對。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國二下線型函數、國三兩直線交點與不等式圖解都靠它。'},
+    {k:'學生必學', v:'截距法、三點檢查法。'},
+    {k:'老師必知', v:'先讓學生「算出很多點再連」，體會為什麼是直線，不要一開始就給公式。'},
+    {k:'課堂選講', v:'x = 3 這種只有一個未知數的圖形是垂直線。'}
+  ],
+  do:{q:'3x + y = 12 和 y 軸交點的 y 坐標？', a:['12'], note:'x 代 0。'},
+  quiz:[
+    {q:'2x + y = 6 與 y 軸交於？', o:['(0,6)','(3,0)','(0,3)'], a:0},
+    {q:'x − y = 4 與 x 軸交於？', o:['(4,0)','(0,−4)','(0,4)'], a:0},
+    {q:'二元一次方程式的圖形是？', o:['直線','圓','拋物線'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'x + y = 5 與 y 軸的交點？', a:'(0, 5)'},
+    {q:'x + y = 5 與 x 軸的交點？', a:'(5, 0)'},
+    {q:'2x − y = 4 與 y 軸的交點？', a:'(0, −4)'},
+    {q:'3x + y = 9 與 x 軸的交點？', a:'(3, 0)'},
+    {q:'(1, 2) 在 x + y = 3 的圖形上嗎？（是／不是）', a:'是'},
+    {q:'x = 2 的圖形是什麼樣子？', a:'一條垂直線（過 x = 2）'}
+  ]}
+};
+
+D['2-3-1'] = {
+  book:'第 2 冊', ch:'第 3 章 比例', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'比例式', sub:'交叉相乘，一次解決',
+  key:[
+    {t:'a : b = c : d 就是 a/b = c/d', s:'比寫成斜線，比較好算。'},
+    {t:'交叉相乘：a × d = b × c', s:'口訣：對角相乘，兩邊相等。'},
+    {t:'同乘、同除同一個不為 0 的數，比值不變', s:'2:3 = 4:6 = 10:15。'}
+  ],
+  try:{q:'3 : 4 = x : 20，x 是多少？', btn:'我算完了 →',
+    a:'x = 15', note:'交叉相乘：3×20 = 4x → 60 = 4x → x = 15。'},
+  proof:{h:'為什麼可以交叉相乘',
+    p:['a : b = c : d 意思是 a/b = c/d。',
+       '兩邊同乘 bd，分母就消掉，得到 ad = bc。'],
+    f:'a/b = c/d　→　ad = bc（b、d 不為 0）',
+    ps:'交叉相乘不是魔法，是兩邊同乘分母的結果。'},
+  ex:[
+    {h:'例 1', q:'解 x : 6 = 5 : 3', calc:'3x = 30\nx = 10', note:'交叉相乘後解一元一次。'},
+    {h:'例 2', q:'一杯奶茶 3 份紅茶配 2 份牛奶，要做 15 份飲料，各要幾份？', calc:'紅茶 : 牛奶 = 3 : 2\n總 5 份 → 15 份是 3 倍\n紅茶 9 份、牛奶 6 份', note:'先看總份數，再看倍數。'}
+  ],
+  err:[
+    {x:'3:4 = x:20 → 3×4 = 20x', o:'3×20 = 4x', m:'要對角乘，不是同邊乘。'},
+    {x:'比例式交叉相乘後忘記解方程式', o:'乘完還要解', m:'ad = bc 只是第一步。'}
+  ],
+  tea:[
+    {k:'為何學', v:'相似形、比例線段、濃度、縮放圖都是比例。'},
+    {k:'名詞', v:'proportion 是「對應」，兩組比對應相等。'},
+    {k:'學生必學', v:'交叉相乘、比值不變。'},
+    {k:'老師必知', v:'分母不為 0 的條件要提，這是後面分式的地雷。'}
+  ],
+  do:{q:'3 : 4 = x : 12，x = ?', a:['9'], note:'交叉相乘 4x = 36。'},
+  quiz:[
+    {q:'2:5 = 6:x，x = ?', o:['15','12','10'], a:0},
+    {q:'交叉相乘 3:4 = 9:x 得？', o:['3x = 36','4x = 27','3x = 27'], a:0},
+    {q:'1:2 與下列哪個相等？', o:['3:6','2:3','1:3'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'解 2:3 = 8:x', a:'x = 12'},
+    {q:'解 5:x = 10:14', a:'x = 7'},
+    {q:'解 x:4 = 9:6', a:'x = 6'},
+    {q:'解 3:7 = x:21', a:'x = 9'},
+    {q:'甲:乙 = 4:5，甲 20，乙是多少？', a:'25'},
+    {q:'糖水 2 份糖配 7 份水，做 36 份要幾份糖？', a:'8 份'}
+  ]}
+};
+
+D['2-3-2'] = {
+  book:'第 2 冊', ch:'第 3 章 比例', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'正比與反比', sub:'一起大，還是你大我小',
+  key:[
+    {t:'正比：y = kx，一個變大另一個跟著大', s:'y ÷ x 固定，圖形是過原點的直線。'},
+    {t:'反比：xy = k，一個變大另一個就變小', s:'x × y 固定，圖形是彎的。'},
+    {t:'判斷就看「乘起來固定」還是「除起來固定」', s:'固定的是乘積 → 反比；固定的比值 → 正比。'}
+  ],
+  try:{q:'買 1 支筆 15 元。買 4 支多少？買 8 支呢？', btn:'我算完了 →',
+    a:'60 元、120 元', note:'數量變 2 倍、錢也變 2 倍，這種「一起大」就是正比。'},
+  proof:{h:'怎麼分辨正比和反比',
+    p:['正比：單價固定，數量越多錢越多。y/x = 15 固定。',
+       '反比：總錢固定，單價越高能買的越少。x × y = 600 固定。'],
+    f:'正比 y = kx　反比 y = k/x',
+    ps:'口訣：正比一起大，反比你大我小。'},
+  ex:[
+    {h:'例 1', q:'y 與 x 成正比，x = 3 時 y = 12，求 x = 5 時的 y', calc:'y = kx → 12 = 3k → k = 4\ny = 4×5 = 20', note:'先求 k，再代。'},
+    {h:'例 2', q:'6 個人 12 天做完，4 個人要幾天？', calc:'人數 × 天數 = 定值\n6×12 = 72\n4×t = 72 → t = 18 天', note:'人變少、天變多 → 反比。'}
+  ],
+  err:[
+    {x:'正比卻用相乘求 k', o:'正比用相除', m:'先判斷關係，再決定乘或除。'},
+    {x:'反比算出人越多天越多', o:'人要變少', m:'答案要回去看情境合不合理。'}
+  ],
+  tea:[
+    {k:'為何學', v:'國三函數、速率、工程問題都用這兩種關係。'},
+    {k:'學生必學', v:'判斷正比反比、求比例常數 k。'},
+    {k:'老師必知', v:'用生活例子（買東西、做工）講，比直接給式子有感。'},
+    {k:'課堂選講', v:'正比圖形必過原點；不過原點的叫線型函數，不是正比。'}
+  ],
+  do:{q:'y 與 x 成正比，x=4 時 y=12。x=7 時 y = ?', a:['21'], note:'k = 3。'},
+  quiz:[
+    {q:'y 與 x 成正比，x=2 時 y=8，x=5 時 y=?', o:['20','10','40'], a:0},
+    {q:'4 人 9 天完工，6 人要幾天？', o:['6 天','13.5 天','4 天'], a:0},
+    {q:'正比時，y ÷ x 會？', o:['固定','變大','變小'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'y 與 x 成正比，x=4 時 y=12，x=7 時 y=?', a:'21'},
+    {q:'y 與 x 成反比，x=3 時 y=8，x=6 時 y=?', a:'4'},
+    {q:'5 人 12 天完工，6 人要幾天？', a:'10 天'},
+    {q:'正比關係中，x 變 2 倍，y 會？', a:'也變 2 倍'},
+    {q:'反比關係中，x 變 3 倍，y 會？', a:'變成 1/3'},
+    {q:'y=5x 是正比還是反比？', a:'正比'}
+  ]}
+};
+
+D['2-4-1'] = {
+  book:'第 2 冊', ch:'第 4 章 一元一次不等式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'一元一次不等式的解與圖示', sub:'答案是一個範圍，不是一個數',
+  key:[
+    {t:'不等式用 >、<、≥、≤ 表示大小關係', s:'≥ 是「大於或等於」，含等號。'},
+    {t:'有等號畫實心圈，沒等號畫空心圈', s:'空心代表「那個點不算」。'},
+    {t:'大於往右畫，小於往左畫', s:'箭頭指的方向就是答案的方向。'}
+  ],
+  try:{q:'x > 2，x 可以是 2 嗎？可以是 2.5 嗎？', btn:'我算完了 →',
+    a:'2 不行、2.5 可以', note:'「大於」不含等於，所以 2 不算，畫空心圈。'},
+  proof:{h:'為什麼要畫在數線上',
+    p:['不等式的解有無限多個，一個一個寫寫不完。',
+       '畫在數線上，一段範圍就全部表示完。'],
+    f:'x ≥ 1：從 1 開始往右，含 1（實心）\nx < 3：從 3 往左，不含 3（空心）',
+    ps:'先判斷含不含等號，再判斷方向。'},
+  ex:[
+    {h:'例 1', q:'x ≤ −1 怎麼畫？', calc:'在 −1 畫實心圈\n往左畫箭頭', note:'含等號 → 實心。'},
+    {h:'例 2', q:'−2 < x ≤ 3 是什麼範圍？', calc:'−2 空心、3 實心\n中間那段就是答案', note:'兩邊都要判斷。'}
+  ],
+  err:[
+    {x:'x > 2 在 2 畫實心', o:'要空心', m:'「大於」不含等於。'},
+    {x:'x < 3 往右畫', o:'往左畫', m:'小於在左邊。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考常考圖示判斷，也是國三不等式應用的基礎。'},
+    {k:'學生必學', v:'空心實心、左右方向。'},
+    {k:'老師必知', v:'讓學生自己講「哪個點不算」，比老師說三次有效。'},
+    {k:'課堂選講', v:'2 < x < 5 這種雙重條件的畫法。'}
+  ],
+  do:{q:'x ≤ 3 在 3 這個點要畫實心還是空心？', a:['實心'], note:'有等號就是實心。'},
+  quiz:[
+    {q:'x ≥ 2 在 2 要畫？', o:['空心圈','實心圈','不用畫'], a:1},
+    {q:'x < −1 的箭頭往哪？', o:['右','左','都可以'], a:1},
+    {q:'x > 5，下列哪個是解？', o:['5','4','6'], a:2}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'x > 3 時，4 是解嗎？（是／不是）', a:'是'},
+    {q:'x ≥ 3 時，3 是解嗎？（是／不是）', a:'是'},
+    {q:'x < 2 時，2 是解嗎？（是／不是）', a:'不是'},
+    {q:'x ≤ −1 的圖示，圈是空心還是實心？', a:'實心'},
+    {q:'x > 5 的箭頭往哪一邊？', a:'右邊'},
+    {q:'−1 < x ≤ 2 中，x = 2 是解嗎？', a:'是'}
+  ]}
+};
+
+D['2-4-2'] = {
+  book:'第 2 冊', ch:'第 4 章 一元一次不等式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'解一元一次不等式及其應用', sub:'跟方程式一樣解，只有一個例外',
+  key:[
+    {t:'移項、加減，跟解方程式完全一樣', s:'不等式兩邊同時加減，方向不變。'},
+    {t:'乘或除「負數」時，不等號要反過來', s:'這是最容易忘的一條。'},
+    {t:'答案是範圍，要寫成 x > … 或 x ≤ …', s:'不是一個數字。'}
+  ],
+  steps:{title:'解 −2x + 1 > 7',
+    list:['兩邊減 1：−2x > 6','兩邊同除以 −2 → 不等號要翻','x < −3','檢查：x = −4 代入，−2(−4)+1 = 9 > 7 ✓']},
+  proof:{h:'為什麼乘除負數要翻向',
+    p:['2 < 3 是對的。兩邊同乘 −1，變成 −2 和 −3。',
+       '但 −2 > −3，順序反過來了。所以乘除負數時，不等號一定要翻。'],
+    f:'a < b　且　c < 0　→　ac > bc',
+    ps:'口訣：乘除負數，不等號翻面。'},
+  ex:[
+    {h:'例 1', q:'解 3x − 5 ≤ 10', calc:'3x ≤ 15\nx ≤ 5', note:'除以正數，方向不變。'},
+    {h:'例 2', q:'解 5 − 2x > 11', calc:'−2x > 6\nx < −3', note:'除以 −2，方向翻轉。'}
+  ],
+  err:[
+    {x:'−2x > 6 → x > −3', o:'x < −3', m:'除以負數要翻向。'},
+    {x:'答案只寫 −3', o:'要寫 x < −3', m:'不等式解是範圍。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也用在「至少、最多」這類生活問題。'},
+    {k:'學生必學', v:'移項、乘除負數翻向、範圍表示。'},
+    {k:'老師必知', v:'用「2 < 3 同乘 −1」示範翻向，學生才會信。'},
+    {k:'課堂選講', v:'「至少」對應 ≥，「最多」對應 ≤，是應用題關鍵。'}
+  ],
+  do:{q:'解 5x − 3 > 12，x 大於多少？', a:['3'], note:'5x > 15。'},
+  quiz:[
+    {q:'解 2x + 1 > 7', o:['x > 3','x < 3','x > 4'], a:0},
+    {q:'解 −3x ≥ 9', o:['x ≤ −3','x ≥ −3','x ≤ 3'], a:0},
+    {q:'除以負數時，不等號要？', o:['不變','翻向','變等號'], a:1}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'解 3x − 2 > 7', a:'x > 3'},
+    {q:'解 −2x < 8', a:'x > −4'},
+    {q:'解 5x + 1 ≤ 16', a:'x ≤ 3'},
+    {q:'解 −x ≥ 4', a:'x ≤ −4'},
+    {q:'解 2x − 3 ≤ x + 4', a:'x ≤ 7'},
+    {q:'「至少 5 人」用不等號怎麼寫（以 x 表人數）？', a:'x ≥ 5'}
+  ]}
+};
+
+D['2-5-1'] = {
+  book:'第 2 冊', ch:'第 5 章 統計圖表與統計數據', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'統計圖表', sub:'圖會說話，但要看得懂它在說什麼',
+  key:[
+    {t:'長條圖比大小，圓餅圖看比例', s:'圓餅圖每塊的角度 = 百分比 × 360°。'},
+    {t:'列聯表：兩個分類交叉看', s:'橫的是列、直的是欄，加總要對得上。'},
+    {t:'縱軸不一定從 0 開始，看圖要先看刻度', s:'刻度被截斷時，差距會被放大。'}
+  ],
+  try:{q:'全班 40 人，喜歡數學的占 25%，圓餅圖那塊幾度？', btn:'我算完了 →',
+    a:'90 度', note:'25% × 360° = 90°，剛好四分之一。'},
+  proof:{h:'為什麼圓餅圖要用 360 度',
+    p:['一個圓是 360 度，整塊代表全部的資料。',
+       '某類占 20%，它在圓裡就占 20% 的角度，也就是 72 度。'],
+    f:'角度 = 百分比 × 360°',
+    ps:'反過來，知道角度也能回推百分比：角度 ÷ 360°。'},
+  ex:[
+    {h:'例 1', q:'某班 50 人，搭乘方式：走路 20 人、公車 15 人、腳踏車 10 人、其他 5 人。走路的圓餅角度？', calc:'20 ÷ 50 = 40%\n40% × 360° = 144°', note:'先算比例，再乘 360。'},
+    {h:'例 2', q:'長條圖縱軸從 90 開始，甲 95、乙 100，看起來差很多嗎？', calc:'實際只差 5\n但圖上看起來像差一倍', note:'縱軸截斷會誇大差距。'}
+  ],
+  err:[
+    {x:'圓餅圖角度用百分比直接當度數', o:'要乘 360°', m:'40% 是 144°，不是 40°。'},
+    {x:'看圖不看刻度就下結論', o:'先看縱軸起點', m:'截斷的軸會騙人。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考閱讀題常出，也是媒體識讀的基本能力。'},
+    {k:'學生必學', v:'圓餅角度換算、列聯表讀法。'},
+    {k:'老師必知', v:'帶學生看「被誇大的圖」，比課本習題更有感。'},
+    {k:'課堂選講', v:'折線圖適合看趨勢，長條圖適合比大小。'}
+  ],
+  do:{q:'圓餅圖中占 40% 的那一塊，圓心角幾度？', a:['144'], note:'360 × 40%。'},
+  quiz:[
+    {q:'占 25% 的圓餅角度是？', o:['25°','90°','180°'], a:1},
+    {q:'比較各類數量大小，最適合用？', o:['長條圖','圓餅圖','折線圖'], a:0},
+    {q:'縱軸從 90 開始的長條圖，容易？', o:['誇大差距','看不出差距','完全正確'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'占 50% 的圓餅角度是幾度？', a:'180°'},
+    {q:'占 10% 的圓餅角度是幾度？', a:'36°'},
+    {q:'圓餅圖某塊 72°，占幾 %？', a:'20%'},
+    {q:'全班 40 人，30% 是多少人？', a:'12 人'},
+    {q:'看趨勢變化最適合用哪種圖？', a:'折線圖'},
+    {q:'圓餅圖某塊 90°，占幾 %？', a:'25%'}
+  ]}
+};
+
+D['2-5-2'] = {
+  book:'第 2 冊', ch:'第 5 章 統計圖表與統計數據', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'平均數、中位數與眾數', sub:'三個代表值，各有各的用途',
+  key:[
+    {t:'平均數 = 總和 ÷ 個數', s:'最常用，但容易被極端值拉走。'},
+    {t:'中位數：排序後最中間那個', s:'偶數個就取中間兩個的平均。'},
+    {t:'眾數：出現最多次的那個數', s:'可能不只一個，也可能沒有。'}
+  ],
+  try:{q:'1、2、3、4、100 的平均數和中位數各是多少？', btn:'我算完了 →',
+    a:'平均 22、中位數 3', note:'一個 100 就把平均拉高了，中位數比較不受影響。'},
+  proof:{h:'為什麼需要三種',
+    p:['平均數看整體，但極端值會把它拉歪。',
+       '中位數看位置，不受極端值影響。眾數看哪個最常出現。'],
+    f:'平均 = 總和 ÷ 個數\n中位數 = 排序後第 (n+1)/2 個',
+    ps:'題目問「哪個較能代表」，通常要考慮有沒有極端值。'},
+  ex:[
+    {h:'例 1', q:'求 4、7、7、9、13 的三個代表值', calc:'平均 = 40 ÷ 5 = 8\n中位數 = 7（第 3 個）\n眾數 = 7', note:'恰好都在 7、8 附近。'},
+    {h:'例 2', q:'求 2、4、6、8 的中位數', calc:'中間是 4 和 6\n(4+6) ÷ 2 = 5', note:'偶數個要取平均。'}
+  ],
+  err:[
+    {x:'中位數沒排序就直接取中間', o:'一定要先排序', m:'順序亂了會抓錯。'},
+    {x:'眾數取最大的數', o:'眾數是出現次數最多的', m:'眾數不是最大值。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考統計題基本分，國三盒狀圖也從這裡延伸。'},
+    {k:'學生必學', v:'三種代表值的算法與適用時機。'},
+    {k:'老師必知', v:'用「班上有個富翁」的例子講平均數的弱點，很有感。'},
+    {k:'課堂選講', v:'平均數的加權版本，段考很愛考。'}
+  ],
+  do:{q:'4、7、9、12、18 的中位數？', a:['9'], note:'排好後正中間。'},
+  quiz:[
+    {q:'3、5、7、9 的平均數？', o:['6','7','5'], a:0},
+    {q:'1、3、3、5、9 的眾數？', o:['3','5','9'], a:0},
+    {q:'2、4、6、8 的中位數？', o:['5','4','6'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'求 2、4、6、8、10 的平均數', a:'6'},
+    {q:'求 1、2、2、5、10 的眾數', a:'2'},
+    {q:'求 3、7、9、11 的中位數', a:'8'},
+    {q:'求 5、5、6、8、11 的中位數', a:'6'},
+    {q:'求 10、20、30 的平均數', a:'20'},
+    {q:'資料 1、1、2、3 的眾數', a:'1'}
+  ]}
+};
+
+D['2-6-1'] = {
+  book:'第 2 冊', ch:'第 6 章 生活中的幾何', ver:'翰林（主）｜114 學年度自七上移入',
+  name:'垂直、線對稱與三視圖', sub:'對摺會重合，就是線對稱',
+  key:[
+    {t:'對稱軸是摺線：對摺後兩邊完全重合', s:'對稱點的連線會被對稱軸垂直平分。'},
+    {t:'對稱點到對稱軸的距離相等，且在另一側', s:'像照鏡子，距離一樣但方向相反。'},
+    {t:'三視圖：前視、上視、右視，三個方向各看一次', s:'前視看高與寬，上視看長與寬。'}
+  ],
+  try:{q:'一張紙對摺一次，剪一個圖案打開，會有幾個？', btn:'我算完了 →',
+    a:'兩個，而且左右對稱', note:'對摺剪紙就是線對稱最好玩的例子。'},
+  proof:{h:'為什麼對稱點連線會被垂直平分',
+    p:['對摺時，A 點和它的對稱點 A′ 會疊在一起。',
+       '摺線到兩點的距離一樣，而且摺線和 AA′ 垂直，所以是垂直平分。'],
+    f:'對稱軸 ⊥ AA′，且平分 AA′',
+    ps:'判斷線對稱圖形：找一條線，對摺能重合就是。'},
+  ex:[
+    {h:'例 1', q:'A(2, 3) 對 y 軸的對稱點？', calc:'對 y 軸對稱 → x 變號\ny 不變：A′(−2, 3)', note:'對哪個軸，另一個坐標就不動。'},
+    {h:'例 2', q:'一個圓柱從上面看是什麼形狀？', calc:'上視 → 圓形\n前視 → 長方形', note:'同一個物體，不同方向看到的不同。'}
+  ],
+  err:[
+    {x:'對 x 軸對稱時把 y 變號、x 也變號', o:'只變一個', m:'對哪個軸，就只變垂直那個坐標。'},
+    {x:'三視圖只畫一個方向', o:'要三個方向', m:'前、上、右各一張。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考圖形題常見，也是國三立體圖形的基礎。'},
+    {k:'學生必學', v:'對稱點坐標、三視圖判斷。'},
+    {k:'老師必知', v:'用剪紙與積木操作，比只看圖有效很多。'},
+    {k:'課堂選講', v:'對稱軸可能不只一條，正多邊形有幾條可以討論。'}
+  ],
+  do:{q:'A(5, −2) 對 x 軸的對稱點，y 坐標是多少？', a:['2'], note:'對 x 軸對稱，y 變號。'},
+  quiz:[
+    {q:'A(3, 2) 對 x 軸的對稱點？', o:['(3,−2)','(−3,2)','(−3,−2)'], a:0},
+    {q:'對 y 軸對稱，哪個坐標變號？', o:['x','y','都變'], a:0},
+    {q:'圓柱的上視圖是？', o:['圓形','長方形','三角形'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'A(4, 5) 對 x 軸的對稱點？', a:'(4, −5)'},
+    {q:'A(4, 5) 對 y 軸的對稱點？', a:'(−4, 5)'},
+    {q:'A(−2, 3) 對原點的對稱點？', a:'(2, −3)'},
+    {q:'正方形有幾條對稱軸？', a:'4 條'},
+    {q:'圓形有幾條對稱軸？', a:'無限多條'},
+    {q:'長方形的上視圖通常是什麼形狀？', a:'長方形'}
+  ]}
+};
+
+/* ================= 第 3 冊（續） ================= */
+D['3-2-1'] = {
+  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'二次方根的意義', sub:'平方還原：什麼數平方會變它',
+  key:[
+    {t:'√a 就是「平方等於 a 的正數」', s:'√9 = 3，因為 3² = 9。'},
+    {t:'√ 前面有負號才是負的', s:'−√9 = −3，但 √9 永遠是正。'},
+    {t:'√(a²) = |a|，不是 a', s:'√((−3)²) = 3，不是 −3。'}
+  ],
+  try:{q:'面積 25 的正方形，邊長多少？面積 2 的呢？', btn:'我算完了 →',
+    a:'5；√2（約 1.414）', note:'邊長平方等於面積，所以邊長是面積的平方根。'},
+  proof:{h:'為什麼 √9 不是 ±3',
+    p:['√ 這個符號的定義就是「取正的」，這是規定。',
+       '如果要寫兩個答案，要自己加 ± 號，寫成 ±3。'],
+    f:'√a ≥ 0（a ≥ 0）　　√(a²) = |a|',
+    ps:'口訣：根號出來一定是正的，要負的自己加。'},
+  ex:[
+    {h:'例 1', q:'求 √144 與 −√144', calc:'√144 = 12\n−√144 = −12', note:'負號在外面才變負。'},
+    {h:'例 2', q:'化簡 √50', calc:'50 = 25 × 2\n√50 = 5√2', note:'找出最大的平方因數。'}
+  ],
+  err:[
+    {x:'√9 = ±3', o:'√9 = 3', m:'根號只取正。'},
+    {x:'√(a²) = a', o:'= |a|', m:'a 是負的時候會錯。'}
+  ],
+  tea:[
+    {k:'為何學', v:'畢氏定理求斜邊、國三公式解的判別式都用根號。'},
+    {k:'名詞', v:'square root 是「平方的來源」，中文叫方根。'},
+    {k:'學生必學', v:'根號意義、簡單化簡、√(a²)=|a|。'},
+    {k:'老師必知', v:'√2 的近似值要提，學生才知道它是一個具體的數。'}
+  ],
+  do:{q:'√144 = ?', a:['12'], note:'12² = 144。'},
+  quiz:[
+    {q:'√81 = ?', o:['9','±9','−9'], a:0},
+    {q:'√(49) 化簡後？', o:['7','±7','49'], a:0},
+    {q:'√12 = ?', o:['2√3','3√2','6'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'求 √64', a:'8'},
+    {q:'求 √121', a:'11'},
+    {q:'求 −√25', a:'−5'},
+    {q:'化簡 √18', a:'3√2'},
+    {q:'化簡 √32', a:'4√2'},
+    {q:'化簡 √75', a:'5√3'}
+  ]}
+};
+
+D['3-2-2'] = {
+  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'根式的運算', sub:'同類的根才能加，乘除就整包放進去',
+  key:[
+    {t:'加減：根號裡一樣才能合，像同類項', s:'3√2 + 5√2 = 8√2；√2 + √3 不能合。'},
+    {t:'乘除：整包放進同一個根號', s:'√a × √b = √(ab)，√a ÷ √b = √(a/b)。'},
+    {t:'分母有根號要「有理化」：上下同乘那個根號', s:'1/√2 = √2/2。'}
+  ],
+  steps:{title:'化簡 3√2 + 5√2 − √8',
+    list:['先把 √8 化簡：√8 = 2√2','現在都是 √2：3√2 + 5√2 − 2√2',
+          '係數相加：3 + 5 − 2 = 6','答案 6√2']},
+  proof:{h:'為什麼 √2 + √3 不能合',
+    p:['√2 約 1.414、√3 約 1.732，加起來約 3.146。',
+       '但 √5 約 2.236，完全不同。所以 √2 + √3 不等於 √5。'],
+    f:'√a + √b ≠ √(a+b)',
+    ps:'這是最常見的錯，看到就直接打叉。'},
+  ex:[
+    {h:'例 1', q:'計算 √3 × √12', calc:'= √36\n= 6', note:'整包乘進去。'},
+    {h:'例 2', q:'有理化 2/√5', calc:'= 2√5 / 5', note:'上下同乘 √5。'}
+  ],
+  err:[
+    {x:'√2 + √3 = √5', o:'不能合', m:'根號不能這樣加。'},
+    {x:'分母留著根號', o:'要乘上去有理化', m:'標準答案分母不帶根號。'}
+  ],
+  tea:[
+    {k:'為何學', v:'畢氏定理求邊長、國三三角比都會出現根式。'},
+    {k:'學生必學', v:'化簡、同類根合併、有理化。'},
+    {k:'老師必知', v:'把根式當「同類項」講，學生接受度最高。'},
+    {k:'課堂選講', v:'√a × √a = a 的用法，後面配方常用。'}
+  ],
+  do:{q:'√3 × √12 = ?', a:['6'], note:'整包放進同一個根號：√36。'},
+  quiz:[
+    {q:'2√3 + 4√3 = ?', o:['6√3','6√6','8√3'], a:0},
+    {q:'√2 × √8 = ?', o:['4','√10','16'], a:0},
+    {q:'√2 + √3 = ?', o:['√5','不能合併','√6'], a:1}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'化簡 3√2 + 2√2', a:'5√2'},
+    {q:'化簡 √50 − √8', a:'3√2'},
+    {q:'計算 √6 × √6', a:'6'},
+    {q:'計算 √3 × √27', a:'9'},
+    {q:'有理化 1/√3', a:'√3/3'},
+    {q:'化簡 √20 + √5', a:'3√5'}
+  ]}
+};
+
+D['3-2-3'] = {
+  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'畢氏定理', sub:'兩股平方和等於斜邊平方',
+  key:[
+    {t:'直角三角形：兩股平方和 = 斜邊平方', s:'a² + b² = c²，c 一定是最長邊。'},
+    {t:'斜邊就是直角對面那條', s:'不是最長的那條先別急著套。'},
+    {t:'常見整數組合：3-4-5、5-12-13、8-15-17', s:'看到就秒答，省時間。'}
+  ],
+  try:{q:'兩股 3 和 4，斜邊多少？兩股 6 和 8 呢？', btn:'我算完了 →',
+    a:'5；10', note:'3-4-5 的 2 倍就是 6-8-10，比例放大還是成立。'},
+  proof:{h:'為什麼 a² + b² = c²',
+    p:['用四個相同的直角三角形，圍成一個大正方形。',
+       '大正方形邊長是 a+b，中間空出的小正方形邊長是 c。面積算兩次就會得到這個關係。'],
+    f:'a² + b² = c²',
+    ps:'反過來也成立：三邊符合這個關係，就是直角三角形。'},
+  ex:[
+    {h:'例 1', q:'兩股 5、12，求斜邊', calc:'5² + 12² = 25 + 144 = 169\n√169 = 13', note:'5-12-13。'},
+    {h:'例 2', q:'斜邊 10、一股 6，求另一股', calc:'另一股² = 100 − 36 = 64\n= 8', note:'求股要用減的。'}
+  ],
+  err:[
+    {x:'a² + b² = c² 卻把斜邊當股代入', o:'最長邊才是 c', m:'先確認哪條是斜邊。'},
+    {x:'求股時也用加的', o:'求股要用減', m:'斜邊平方減另一股平方。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，國三三角比、立體圖形對角線都用。'},
+    {k:'名詞', v:'Pythagoras 是古希臘數學家，但巴比倫人更早就在用。'},
+    {k:'學生必學', v:'判斷斜邊、求邊長、常見組合。'},
+    {k:'老師必知', v:'面積拼圖的證明要讓學生自己拼一次，公式才不會忘。'}
+  ],
+  do:{q:'兩股 9、12，斜邊 = ?', a:['15'], note:'9-12-15 是 3-4-5 的 3 倍。'},
+  quiz:[
+    {q:'兩股 6、8，斜邊？', o:['10','12','14'], a:0},
+    {q:'斜邊 13、一股 5，另一股？', o:['12','8','10'], a:0},
+    {q:'下列哪組可為直角三角形三邊？', o:['3,4,5','2,3,4','4,5,6'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'兩股 3、4，斜邊 = ?', a:'5'},
+    {q:'兩股 9、12，斜邊 = ?', a:'15'},
+    {q:'斜邊 13、一股 12，另一股 = ?', a:'5'},
+    {q:'兩股 8、15，斜邊 = ?', a:'17'},
+    {q:'斜邊 10、一股 8，另一股 = ?', a:'6'},
+    {q:'兩股 7、24，斜邊 = ?', a:'25'}
+  ]}
+};
+
+D['3-3-1'] = {
+  book:'第 3 冊', ch:'第 3 章 因式分解', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'提公因式與乘法公式作因式分解', sub:'把展開反過來，變回括號',
+  key:[
+    {t:'先找「大家都有」的，整包提出來', s:'6x² + 9x = 3x(2x + 3)。'},
+    {t:'平方差：a² − b² = (a+b)(a−b)', s:'看到「兩個平方相減」就拆。'},
+    {t:'完全平方：a² ± 2ab + b² = (a ± b)²', s:'頭尾都是平方、中間剛好兩倍，才成立。'}
+  ],
+  try:{q:'展開 (x+3)(x−3) 是多少？那 x² − 9 可以拆成什麼？', btn:'我算完了 →',
+    a:'x² − 9；(x+3)(x−3)', note:'展開和因式分解是同一件事的兩個方向。'},
+  proof:{h:'因式分解就是「還原」',
+    p:['展開是把括號乘開，因式分解是把多項式收回括號。',
+       '所以檢查方法很簡單：把答案展開，看有沒有變回原式。'],
+    f:'x² − 16 = (x+4)(x−4)　（展開驗算會回到 x² − 16）',
+    ps:'口訣：先提公因式，再看平方差，最後看完全平方。'},
+  ex:[
+    {h:'例 1', q:'因式分解 4x² − 25', calc:'= (2x)² − 5²\n= (2x+5)(2x−5)', note:'係數也要開平方。'},
+    {h:'例 2', q:'因式分解 x² + 6x + 9', calc:'= (x+3)²', note:'9 是 3²，6x 剛好是 2·x·3。'}
+  ],
+  err:[
+    {x:'x² + 9 拆成 (x+3)(x+3)', o:'x²+9 不能這樣拆', m:'中間沒有 6x，不是完全平方。'},
+    {x:'4x² − 25 寫成 (4x+25)(4x−25)', o:'(2x+5)(2x−5)', m:'係數也要開根號。'}
+  ],
+  tea:[
+    {k:'為何學', v:'解一元二次方程式的第一招，也是國三分式的基礎。'},
+    {k:'學生必學', v:'提公因式、平方差、完全平方。'},
+    {k:'老師必知', v:'要求學生「分解完展開驗算」，錯誤率會大幅下降。'},
+    {k:'課堂選講', v:'先提係數再提字母，順序對了比較不會漏。'}
+  ],
+  do:{q:'x² + 12x + 36 = (x + a)²，a = ?', a:['6'], note:'完全平方，一半的平方。'},
+  quiz:[
+    {q:'x² − 36 = ?', o:['(x+6)(x−6)','(x−6)²','(x+36)(x−1)'], a:0},
+    {q:'x² + 10x + 25 = ?', o:['(x+5)²','(x+25)(x+1)','(x−5)²'], a:0},
+    {q:'6x² + 9x 提公因式後？', o:['3x(2x+3)','3(2x²+3x)','x(6x+9)'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'因式分解 x² − 49', a:'(x+7)(x−7)'},
+    {q:'因式分解 x² + 8x + 16', a:'(x+4)²'},
+    {q:'因式分解 9x² − 16', a:'(3x+4)(3x−4)'},
+    {q:'因式分解 5x² + 10x', a:'5x(x+2)'},
+    {q:'因式分解 x² − 6x + 9', a:'(x−3)²'},
+    {q:'因式分解 2x² − 8', a:'2(x+2)(x−2)'}
+  ]}
+};
+
+D['3-3-2'] = {
+  book:'第 3 冊', ch:'第 3 章 因式分解', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'利用十字交乘法因式分解', sub:'湊出中間那一項',
+  key:[
+    {t:'找兩個數：相乘等於常數項、相加等於一次項係數', s:'x² + 5x + 6 → 2 和 3。'},
+    {t:'常數項是負的，兩個數一正一負', s:'相加要對，正負別弄反。'},
+    {t:'分解完展開驗算，一秒抓錯', s:'這是唯一能自己檢查的方法。'}
+  ],
+  steps:{title:'分解 x² + 5x + 6',
+    list:['看常數項 6：找相乘等於 6 的兩數','可能組合：(1,6)、(2,3)、(−1,−6)、(−2,−3)',
+          '看一次項 +5：哪一組相加是 5','2 + 3 = 5 ✓','答案 (x+2)(x+3)']},
+  proof:{h:'為什麼「相乘等於常數、相加等於一次項」',
+    p:['(x+a)(x+b) 展開是 x² + (a+b)x + ab。',
+       '對照原式，ab 就是常數項、(a+b) 就是一次項係數。'],
+    f:'(x+a)(x+b) = x² + (a+b)x + ab',
+    ps:'口訣：乘積看尾巴、和看中間。'},
+  ex:[
+    {h:'例 1', q:'分解 x² − 7x + 12', calc:'乘積 12、和 −7\n→ −3 和 −4\n= (x−3)(x−4)', note:'都是負的。'},
+    {h:'例 2', q:'分解 x² + x − 6', calc:'乘積 −6、和 +1\n→ 3 和 −2\n= (x+3)(x−2)', note:'一正一負，正的大。'}
+  ],
+  err:[
+    {x:'不檢查正負就寫答案', o:'展開驗算', m:'符號錯最常見。'},
+    {x:'係數不是 1 也硬套', o:'2x²+7x+3 要用十字交乘', m:'首項係數不是 1 時要另外處理。'}
+  ],
+  tea:[
+    {k:'為何學', v:'解一元二次方程式最常用的一招。'},
+    {k:'學生必學', v:'湊兩數、正負判斷、驗算。'},
+    {k:'老師必知', v:'讓學生把「乘積、和」寫在題目旁邊，比心算可靠。'},
+    {k:'課堂選講', v:'首項係數不為 1 的十字交乘，用 2x²+7x+3 示範。'}
+  ],
+  do:{q:'x² − 3x − 10 = (x−5)(x+a)，a = ?', a:['2'], note:'相乘 −10、相加 −3。'},
+  quiz:[
+    {q:'x² + 7x + 12 = ?', o:['(x+3)(x+4)','(x+2)(x+6)','(x−3)(x−4)'], a:0},
+    {q:'x² − 5x + 6 = ?', o:['(x−2)(x−3)','(x+2)(x+3)','(x−1)(x−6)'], a:0},
+    {q:'x² + 2x − 15 = ?', o:['(x+5)(x−3)','(x−5)(x+3)','(x+15)(x−1)'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'因式分解 x² + 6x + 8', a:'(x+2)(x+4)'},
+    {q:'因式分解 x² − 3x − 10', a:'(x−5)(x+2)'},
+    {q:'因式分解 x² + 3x − 18', a:'(x+6)(x−3)'},
+    {q:'因式分解 x² − 8x + 15', a:'(x−3)(x−5)'},
+    {q:'因式分解 x² + 9x + 20', a:'(x+4)(x+5)'},
+    {q:'因式分解 x² − x − 12', a:'(x−4)(x+3)'}
+  ]}
+};
+
+D['3-4-1'] = {
+  book:'第 3 冊', ch:'第 4 章 一元二次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'因式分解法解一元二次方程式', sub:'兩個括號相乘等於 0',
+  key:[
+    {t:'先整理成「一邊是 0」，再因式分解', s:'沒整理就分解，一定漏解。'},
+    {t:'A × B = 0，代表 A = 0 或 B = 0', s:'這是整章最關鍵的一句話。'},
+    {t:'兩邊都有 x 時，不能直接約掉', s:'約掉會少一個解。'}
+  ],
+  steps:{title:'解 x² − 5x + 6 = 0',
+    list:['已經一邊是 0，可以直接分解','(x−2)(x−3) = 0',
+          'x − 2 = 0 或 x − 3 = 0','x = 2 或 x = 3','驗算：代回都成立 ✓']},
+  proof:{h:'為什麼可以「各等於 0」',
+    p:['兩個數相乘等於 0，那至少有一個是 0。',
+       '因為只要有一個是 0，乘起來就是 0，不可能兩個都不是 0。'],
+    f:'AB = 0　→　A = 0 或 B = 0',
+    ps:'注意：只有「等於 0」才行。等於 6 就不能這樣拆。'},
+  ex:[
+    {h:'例 1', q:'解 x² = 4x', calc:'x² − 4x = 0\nx(x − 4) = 0\nx = 0 或 x = 4', note:'不能兩邊除以 x，會少 x = 0。'},
+    {h:'例 2', q:'解 (x+3)(x−5) = 0', calc:'x + 3 = 0 或 x − 5 = 0\nx = −3 或 x = 5', note:'已經是乘積形式，直接拆。'}
+  ],
+  err:[
+    {x:'x² = 4x 兩邊除 x 得 x = 4', o:'x = 0 或 4', m:'除以 x 會漏掉 0。'},
+    {x:'沒整理成 0 就分解', o:'先移項成 0', m:'等於 6 不能拆。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也是國三拋物線與 x 軸交點的核心。'},
+    {k:'學生必學', v:'整理成 0、因式分解、各為 0。'},
+    {k:'老師必知', v:'「不能約掉 x」要用例子示範，講三次都值得。'},
+    {k:'課堂選講', v:'因式分解做不出來時，就用公式解。'}
+  ],
+  do:{q:'解 x² − 5x + 6 = 0，比較大的根 = ?', a:['3'], note:'因式分解 (x−2)(x−3)。'},
+  quiz:[
+    {q:'解 (x−1)(x+4)=0', o:['1 或 −4','−1 或 4','1 或 4'], a:0},
+    {q:'解 x² = 9', o:['3 或 −3','3','−3'], a:0},
+    {q:'x² = 5x 的解是？', o:['0 或 5','5','0'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'解 x² − 9 = 0', a:'x = 3 或 −3'},
+    {q:'解 x² − 7x = 0', a:'x = 0 或 7'},
+    {q:'解 (x−2)(x+5) = 0', a:'x = 2 或 −5'},
+    {q:'解 x² + 5x + 6 = 0', a:'x = −2 或 −3'},
+    {q:'解 x² − x − 6 = 0', a:'x = 3 或 −2'},
+    {q:'解 x² = 16', a:'x = 4 或 −4'}
+  ]}
+};
+
+D['3-4-2'] = {
+  book:'第 3 冊', ch:'第 4 章 一元二次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'配方法與公式解', sub:'分解不出來，就把它配成完全平方',
+  key:[
+    {t:'配方三步：係數化 1、加一半平方、寫成平方', s:'x² + 6x → (x+3)² − 9。'},
+    {t:'加的數是「一次項係數一半的平方」', s:'6 的一半是 3，平方是 9。'},
+    {t:'公式解：x = (−b ± √(b²−4ac)) / 2a', s:'背不起來就先配方，結果一樣。'}
+  ],
+  steps:{title:'配方解 x² + 6x − 7 = 0',
+    list:['移常數：x² + 6x = 7','加 (6/2)² = 9：x² + 6x + 9 = 16',
+          '左邊寫成平方：(x+3)² = 16','兩邊開根號：x + 3 = ±4',
+          'x = 1 或 x = −7','驗算：1 + 6 − 7 = 0 ✓']},
+  proof:{h:'為什麼加「一半的平方」就變完全平方',
+    p:['(x+k)² = x² + 2kx + k²。要讓它對上 x² + bx，就需要 2k = b。',
+       '所以 k = b/2，要補的常數就是 k² = (b/2)²。'],
+    f:'x² + bx = (x + b/2)² − (b/2)²',
+    ps:'口訣：加一半的平方，補完要減回去。'},
+  ex:[
+    {h:'例 1', q:'用公式解 2x² − 3x − 2 = 0', calc:'a=2, b=−3, c=−2\nD = 9 + 16 = 25\nx = (3 ± 5)/4\nx = 2 或 −1/2', note:'先算判別式，再開根號。'},
+    {h:'例 2', q:'判斷 x² + x + 1 = 0 有沒有解', calc:'D = 1 − 4 = −3 < 0\n沒有實數解', note:'判別式負的就無解。'}
+  ],
+  err:[
+    {x:'配方時加了一邊沒加另一邊', o:'兩邊都要加', m:'等式要平衡。'},
+    {x:'公式解分母寫成 2', o:'要寫 2a', m:'分母是 2 乘 a。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，國三二次函數求頂點就是配方。'},
+    {k:'學生必學', v:'配方三步、公式解、判別式。'},
+    {k:'老師必知', v:'先讓學生用配方解一次，公式解才有來源。'},
+    {k:'課堂選講', v:'判別式三種情況對應圖形與 x 軸的交點數。'}
+  ],
+  do:{q:'x² − 6x + 9 = 0 的判別式 b²−4ac = ?', a:['0'], note:'36 − 36。'},
+  quiz:[
+    {q:'x² + 8x 配方後是？', o:['(x+4)² − 16','(x+8)² − 64','(x+4)² + 16'], a:0},
+    {q:'判別式 b²−4ac = 0 時，解有幾個？', o:['1 個（重根）','2 個','0 個'], a:0},
+    {q:'公式解的分母是？', o:['2a','a','2'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'x² + 10x 要補多少才能配方？', a:'25'},
+    {q:'x² − 6x 配方後是？', a:'(x−3)² − 9'},
+    {q:'解 x² + 4x + 4 = 0', a:'x = −2（重根）'},
+    {q:'2x² − 4x + 2 = 0 的判別式？', a:'0'},
+    {q:'x² + 2x + 5 = 0 有幾個實數解？', a:'0 個（D = −16 < 0）'},
+    {q:'公式解中 b²−4ac < 0 代表？', a:'沒有實數解'}
+  ]}
+};
+
+D['3-5-1'] = {
+  book:'第 3 冊', ch:'第 5 章 統計資料處理', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'次數分配表與直方圖', sub:'把一堆數字分成幾組來看',
+  key:[
+    {t:'組距 = 每組的寬度，組距要一樣才好比較', s:'例如 10 分一組。'},
+    {t:'次數 = 落在那一組的資料有幾個', s:'用畫記一個一個數最不會錯。'},
+    {t:'直方圖的長條要相連，長條圖不用', s:'因為資料是連續的。'}
+  ],
+  try:{q:'分數 55、62、68、71、75、83、91，用 10 分一組，第 60 到 70 那組有幾個？', btn:'我算完了 →',
+    a:'2 個（62、68）', note:'「60 到 70」通常含 60 不含 70，邊界要講清楚。'},
+  proof:{h:'為什麼直方圖要連在一起',
+    p:['身高、分數是連續的，160 和 161 之間還有 160.5。',
+       '所以每一組是「一段區間」，區間之間沒有空隙，長條自然要相連。'],
+    f:'組距 = (最大值 − 最小值) ÷ 組數',
+    ps:'分組時每一組的範圍不能重疊，否則會被算兩次。'},
+  ex:[
+    {h:'例 1', q:'資料 12、15、18、21、25、28，用 5 一組，第一組幾次？', calc:'10–15：12、15 → 2 個\n（若定義為 10 ≤ x < 15，則只有 12）', note:'邊界定義要先說清楚。'},
+    {h:'例 2', q:'全班 30 人，某組次數 6，占多少百分比？', calc:'6 ÷ 30 = 20%', note:'次數 ÷ 總數。'}
+  ],
+  err:[
+    {x:'組距每組不一樣', o:'全部要一樣', m:'不一樣就無法比較。'},
+    {x:'直方圖長條分開畫', o:'要相連', m:'連續資料的慣例。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考閱讀題，國三盒狀圖也從次數分配開始。'},
+    {k:'學生必學', v:'分組、畫記、算次數與百分比。'},
+    {k:'老師必知', v:'邊界含不含要先講，學生最常卡在這。'},
+    {k:'課堂選講', v:'組數太多或太少都會看不出趨勢。'}
+  ],
+  do:{q:'某三組次數分別是 4、7、9，總人數？', a:['20'], note:'全部加起來。'},
+  quiz:[
+    {q:'直方圖的長條要？', o:['相連','分開','斜的'], a:0},
+    {q:'全班 40 人，某組 8 人，占幾 %？', o:['20%','8%','25%'], a:0},
+    {q:'組距是指？', o:['每組的寬度','最大値','總人數'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'全班 50 人，某組 10 人，占幾 %？', a:'20%'},
+    {q:'全班 25 人，某組 5 人，占幾 %？', a:'20%'},
+    {q:'資料 5、12、18、23，用 5 一組，15–20 這組有幾個？', a:'1 個（18）'},
+    {q:'直方圖適合表示什麼資料？', a:'連續的數量資料'},
+    {q:'全班 40 人，占 25% 的組有幾人？', a:'10 人'},
+    {q:'組距 10，最小值 50，第二組的範圍是？', a:'60–70'}
+  ]}
+};
+
+D['3-5-2'] = {
+  book:'第 3 冊', ch:'第 5 章 統計資料處理', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'累積次數分配表與折線圖', sub:'一路加上去，看「到這裡為止有多少」',
+  key:[
+    {t:'累積次數 = 把前面每一組的次數一直加起來', s:'像存錢筒，越存越多。'},
+    {t:'累積次數折線圖一定往上（或持平），不會下降', s:'因為只會加，不會減。'},
+    {t:'「以下累積」問的是「不超過某個值的有幾個」', s:'查表時看那一列就好。'}
+  ],
+  try:{q:'三組次數分別是 4、6、10，累積次數依序是多少？', btn:'我算完了 →',
+    a:'4、10、20', note:'第二組是 4+6，第三組是 4+6+10。'},
+  proof:{h:'為什麼累積次數不會下降',
+    p:['每一組的次數都不可能是負的，所以加起來只會增加或持平。',
+       '如果圖上出現下降，一定是算錯了。'],
+    f:'累積次數 = 前一組累積次數 + 本組次數',
+    ps:'最後一組的累積次數一定等於總人數，可以用來檢查。'},
+  ex:[
+    {h:'例 1', q:'次數 5、8、12、5，求累積次數', calc:'5, 13, 25, 30\n總數 30', note:'最後一個就是總和。'},
+    {h:'例 2', q:'累積表顯示 70 分以下有 18 人，全班 40 人，70 分以上幾人？', calc:'40 − 18 = 22 人', note:'用總數反推。'}
+  ],
+  err:[
+    {x:'累積次數只加相鄰兩組', o:'要從頭一路加', m:'是「到目前為止的總和」。'},
+    {x:'最後一組累積次數不等於總人數', o:'一定有算錯', m:'這是最好的檢查點。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考常考百分比與累積判讀，國三盒狀圖也用。'},
+    {k:'學生必學', v:'累積相加、查表回答「幾個以下」。'},
+    {k:'老師必知', v:'用「存錢」比喻最有效。'},
+    {k:'課堂選講', v:'相對累積次數（百分比版本）。'}
+  ],
+  do:{q:'次數 5、8、7，最後一組的累積次數？', a:['20'], note:'5+8+7。'},
+  quiz:[
+    {q:'次數 3、7、10 的累積次數是？', o:['3,10,20','3,7,10','10,7,3'], a:0},
+    {q:'累積次數折線圖會？', o:['一直上升','一直下降','上下跳'], a:0},
+    {q:'最後一組的累積次數等於？', o:['總人數','平均數','最大値'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'次數 4、6、10 的累積次數依序是？', a:'4, 10, 20'},
+    {q:'次數 2、5、8、5 的累積次數最後一個是？', a:'20'},
+    {q:'全班 40 人，60 分以下 12 人，60 分以上幾人？', a:'28 人'},
+    {q:'累積次數可能下降嗎？', a:'不可能'},
+    {q:'次數 10、20 的累積次數是？', a:'10, 30'},
+    {q:'全班 30 人，80 分以下 21 人，80 分以上幾人？', a:'9 人'}
+  ]}
+};
+
+/* ================= 第 4 冊 ================= */
+D['4-1-1'] = {
+  book:'第 4 冊', ch:'第 1 章 數列與級數', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'認識數列與等差數列', sub:'每次加同一個數，就是等差',
+  key:[
+    {t:'數列就是排成一列的數，第 n 個叫 aₙ', s:'a₁ 是第一項，aₙ 是第 n 項。'},
+    {t:'等差：每一項減前一項都一樣，那個差叫公差 d', s:'2, 5, 8, 11 → d = 3。'},
+    {t:'aₙ = a₁ + (n − 1)d', s:'第 100 項不用一項一項加，直接代。'}
+  ],
+  try:{q:'3、7、11、15，下一個是多少？第 10 項呢？', btn:'我算完了 →',
+    a:'19；39', note:'d = 4。第 10 項 = 3 + 9×4 = 39。'},
+  proof:{h:'為什麼是 (n − 1) 不是 n',
+    p:['從第一項走到第二項，只加了 1 次 d。',
+       '走到第 n 項，中間只跨了 n − 1 步，所以加 (n − 1) 次。'],
+    f:'aₙ = a₁ + (n − 1)d',
+    ps:'口訣：先走一步才到第二項，所以是 n − 1。'},
+  ex:[
+    {h:'例 1', q:'等差數列首項 5、公差 −3，求第 8 項', calc:'a₈ = 5 + 7×(−3)\n= 5 − 21 = −16', note:'公差可以是負的。'},
+    {h:'例 2', q:'數列 4、7、10、…，105 是第幾項？', calc:'105 = 4 + (n−1)×3\n101 = 3(n−1)\nn − 1 = 33.67 → 不是整數，105 不在數列中', note:'解出 n 一定要是正整數。'}
+  ],
+  err:[
+    {x:'aₙ = a₁ + nd', o:'要 n − 1', m:'多算一步。'},
+    {x:'算出 n 是小數還當答案', o:'n 必須是正整數', m:'不是整數就代表不在數列。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考常考，也是高中數列與函數概念的起點。'},
+    {k:'名詞', v:'arithmetic 原意「算術的」，指固定差距的規律。'},
+    {k:'學生必學', v:'找公差、求第 n 項、反求項數。'},
+    {k:'老師必知', v:'用「爬樓梯」講 n−1，學生比較不會錯。'}
+  ],
+  do:{q:'首項 4、公差 3，第 6 項 = ?', a:['19'], note:'4 + 5×3。'},
+  quiz:[
+    {q:'2、5、8、11 的公差？', o:['3','2','4'], a:0},
+    {q:'首項 1、公差 4，第 5 項？', o:['17','21','16'], a:0},
+    {q:'aₙ = a₁ + ?', o:['(n−1)d','nd','(n+1)d'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'首項 3、公差 5，第 10 項？', a:'48'},
+    {q:'首項 10、公差 −2，第 6 項？', a:'0'},
+    {q:'1、4、7、…，第 20 項？', a:'58'},
+    {q:'首項 2、公差 3，第 15 項？', a:'44'},
+    {q:'5、9、13、…的公差？', a:'4'},
+    {q:'首項 100、公差 −7，第 10 項？', a:'37'}
+  ]}
+};
+
+D['4-1-2'] = {
+  book:'第 4 冊', ch:'第 1 章 數列與級數', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'等差級數', sub:'頭尾配對，一次加完',
+  key:[
+    {t:'級數就是「把數列加起來」', s:'Sₙ = a₁ + a₂ + … + aₙ。'},
+    {t:'頭尾相加都一樣，所以 Sₙ = n(a₁ + aₙ) ÷ 2', s:'像梯形面積：(上底＋下底)×高÷2。'},
+    {t:'不知道末項時，先算 aₙ 再代公式', s:'兩步驟，別跳。'}
+  ],
+  steps:{title:'1 + 2 + 3 + … + 100',
+    list:['頭尾配對：1+100 = 101','2+99 = 101，3+98 = 101 …',
+          '一共有 100 項，配成 50 對','50 × 101 = 5050','公式：(100 × 101) ÷ 2 = 5050 ✓']},
+  proof:{h:'為什麼要除以 2',
+    p:['把數列正著寫一遍、倒著寫一遍，兩行相加，每一對都相同。',
+       '這樣算出來是「兩倍的總和」，所以要除以 2。'],
+    f:'Sₙ = n(a₁ + aₙ) / 2',
+    ps:'口訣：項數乘頭尾和，再除以 2。'},
+  ex:[
+    {h:'例 1', q:'等差 3、7、11、…，前 10 項和？', calc:'a₁₀ = 3 + 9×4 = 39\nS₁₀ = 10×(3+39)/2 = 210', note:'先求末項。'},
+    {h:'例 2', q:'2 + 4 + 6 + … + 40', calc:'共 20 項\nS = 20×(2+40)/2 = 420', note:'項數 = (末−首)÷d + 1。'}
+  ],
+  err:[
+    {x:'忘記求末項就代公式', o:'先算 aₙ', m:'公式需要末項。'},
+    {x:'項數算成 (末−首)÷d', o:'要再加 1', m:'別忘了第一項。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考常見，也是高中級數的基礎。'},
+    {k:'名詞', v:'series 是「一連串」，和 sequence（數列）不同。'},
+    {k:'學生必學', v:'求和公式、項數算法。'},
+    {k:'老師必知', v:'高斯的故事講一次就好，重點是讓學生自己配對。'}
+  ],
+  do:{q:'1+3+5+…+19（共 10 項）的和 = ?', a:['100'], note:'10 個奇數相加，是 10²。'},
+  quiz:[
+    {q:'1+2+…+10 = ?', o:['55','50','100'], a:0},
+    {q:'等差 2、4、6、8、10 的和？', o:['30','28','32'], a:0},
+    {q:'Sₙ = ?', o:['n(a₁+aₙ)/2','n(a₁+aₙ)','(a₁+aₙ)/2'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'1+2+…+20 = ?', a:'210'},
+    {q:'1+2+…+50 = ?', a:'1275'},
+    {q:'2+4+6+…+20 = ?', a:'110'},
+    {q:'首項 1、末項 19、共 10 項的等差和？', a:'100'},
+    {q:'3+6+9+…+30 = ?', a:'165'},
+    {q:'1+3+5+…+19 = ?', a:'100'}
+  ]}
+};
+
+D['4-1-3'] = {
+  book:'第 4 冊', ch:'第 1 章 數列與級數', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'等比數列', sub:'每次乘同一個數，越乘越誇張',
+  key:[
+    {t:'等比：後項除以前項都一樣，叫公比 r（前項不能是 0）', s:'2, 6, 18, 54 → r = 3。'},
+    {t:'aₙ = a₁ × r^(n−1)', s:'乘 n − 1 次。'},
+    {t:'r 可能是分數或負數', s:'r = 1/2 會越來越小；r = −2 會正負跳。'}
+  ],
+  try:{q:'1、2、4、8、…，第 10 項大約多少？', btn:'我算完了 →',
+    a:'512', note:'每次乘 2，第 10 項是 2⁹ = 512，長得很快。'},
+  proof:{h:'為什麼指數是 n − 1',
+    p:['從第一項到第二項，乘了 1 次 r。',
+       '到第 n 項，總共乘了 n − 1 次。'],
+    f:'aₙ = a₁ · r^(n−1)',
+    ps:'跟等差的 (n−1) 是同一個道理。'},
+  ex:[
+    {h:'例 1', q:'首項 3、公比 2，求第 6 項', calc:'a₆ = 3 × 2⁵\n= 3 × 32 = 96', note:'指數是 5，不是 6。'},
+    {h:'例 2', q:'數列 81、27、9、…，公比？', calc:'27 ÷ 81 = 1/3', note:'後項除前項。'}
+  ],
+  err:[
+    {x:'指數用 n', o:'要用 n − 1', m:'跟等差同一個錯。'},
+    {x:'公比用相減求', o:'要相除', m:'等比看倍數，不是差距。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考會出現，也是高中等比級數、複利的基礎。'},
+    {k:'學生必學', v:'求公比、求第 n 項。'},
+    {k:'老師必知', v:'用「對摺紙張」講等比成長，很有感。'},
+    {k:'課堂選講', v:'r 為負時數列會正負交替。'}
+  ],
+  do:{q:'首項 2、公比 3，第 4 項 = ?', a:['54'], note:'2 × 3³。'},
+  quiz:[
+    {q:'2、6、18、54 的公比？', o:['3','4','2'], a:0},
+    {q:'首項 1、公比 3，第 4 項？', o:['27','81','9'], a:0},
+    {q:'公比 1/2 的數列會？', o:['越來越小','越來越大','不變'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'首項 2、公比 3，第 4 項？', a:'54'},
+    {q:'首項 1、公比 2，第 6 項？', a:'32'},
+    {q:'3、9、27、…的公比？', a:'3'},
+    {q:'首項 16、公比 1/2，第 3 項？', a:'4'},
+    {q:'首項 5、公比 2，第 3 項？', a:'20'},
+    {q:'100、50、25、…的公比？', a:'1/2'}
+  ]}
+};
+
+D['4-2-1'] = {
+  book:'第 4 冊', ch:'第 2 章 線型函數與其圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'線型函數與其圖形', sub:'y = ax + b，畫出來是一條直線',
+  key:[
+    {t:'函數就是「給他一個 x，他回你一個 y」', s:'一個 x 只能對到一個 y。'},
+    {t:'線型函數 y = ax + b，圖形是直線', s:'a 是斜率，b 是與 y 軸交點。'},
+    {t:'a > 0 往右上、a < 0 往右下、a = 0 水平', s:'看 a 的正負就知道方向。'}
+  ],
+  try:{q:'y = 2x + 1，x = 0、1、2 時 y 各是多少？', btn:'我算完了 →',
+    a:'1、3、5', note:'x 每加 1，y 就固定加 2，所以點會排成直線。'},
+  proof:{h:'為什麼是直線',
+    p:['x 每增加 1，y 就固定增加 a。每次的改變都一樣。',
+       '改變量固定，點就會排在一條筆直的線上。'],
+    f:'f(x) = ax + b',
+    ps:'a 叫斜率，代表「每往右 1，上升多少」。'},
+  ex:[
+    {h:'例 1', q:'f(x) = −3x + 5，求 f(2)', calc:'f(2) = −6 + 5 = −1', note:'把 x 換成 2。'},
+    {h:'例 2', q:'y = −2x + 4 與兩軸交點', calc:'x = 0 → y = 4　(0,4)\ny = 0 → x = 2　(2,0)', note:'截距法畫圖。'}
+  ],
+  err:[
+    {x:'f(2) 寫成 f(x) = 2', o:'要代入算', m:'f(2) 是「x = 2 時的 y」。'},
+    {x:'a = −2 說圖形往右上', o:'往右下', m:'負斜率是下降的。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，國三二次函數也是同一套「看圖」能力。'},
+    {k:'名詞', v:'function 是「作用」，中文「函數」取自「含數」。'},
+    {k:'學生必學', v:'求函數值、畫圖、看斜率正負。'},
+    {k:'老師必知', v:'先畫很多點再連線，學生才會相信它是直線。'}
+  ],
+  do:{q:'f(x) = 4x − 3，f(5) = ?', a:['17'], note:'4×5−3。'},
+  quiz:[
+    {q:'f(x)=3x−1，f(2)=?', o:['5','6','4'], a:0},
+    {q:'y=−x+3 的圖形方向？', o:['往右下','往右上','水平'], a:0},
+    {q:'y=5 的圖形是？', o:['水平線','垂直線','斜線'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'f(x)=2x+3，求 f(4)', a:'11'},
+    {q:'f(x)=−x+7，求 f(3)', a:'4'},
+    {q:'y=3x−6 與 x 軸交點？', a:'(2, 0)'},
+    {q:'y=3x−6 與 y 軸交點？', a:'(0, −6)'},
+    {q:'y=−2x+1 的斜率是？', a:'−2'},
+    {q:'f(x)=5 是什麼圖形？', a:'水平線'}
+  ]}
+};
+
+D['4-3-1'] = {
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'內角與外角', sub:'三角形裡面 180，外面接起來 360',
+  key:[
+    {t:'三角形內角和 180°', s:'n 邊形內角和 = (n − 2) × 180°。'},
+    {t:'一個外角 = 兩個不相鄰內角的和', s:'這條最好用，省一步計算。'},
+    {t:'多邊形外角和永遠 360°', s:'不管幾邊都一樣。'}
+  ],
+  try:{q:'三角形兩個角是 50° 和 60°，第三個角多少？', btn:'我算完了 →',
+    a:'70°', note:'180 − 50 − 60 = 70。'},
+  proof:{h:'為什麼外角等於兩個內角和',
+    p:['內角 + 相鄰外角 = 180°（平角）。',
+       '三個內角和也是 180°，兩個式子相減就得到外角的關係。'],
+    f:'外角 = 不相鄰的兩內角和',
+    ps:'口訣：外角等於「對面兩個加起來」。'},
+  ex:[
+    {h:'例 1', q:'三角形兩內角 40°、75°，求第三個外角', calc:'第三內角 = 65°\n外角 = 180 − 65 = 115°（或 40 + 75）', note:'兩條路都通。'},
+    {h:'例 2', q:'正六邊形一個內角幾度？', calc:'(6−2)×180 = 720\n720 ÷ 6 = 120°', note:'正多邊形要再除以邊數。'}
+  ],
+  err:[
+    {x:'四邊形內角和 360 卻套 (n−2)×180 算錯', o:'(4−2)×180 = 360 ✓', m:'公式是對的，錯在計算。'},
+    {x:'外角和算成 180', o:'360°', m:'不管幾邊都是 360。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考幾何基本分，全等與相似證明的常用工具。'},
+    {k:'學生必學', v:'內角和、外角定理、外角和。'},
+    {k:'老師必知', v:'讓學生自己撕下三個角拼成一直線，比背公式有效。'},
+    {k:'課堂選講', v:'凹多邊形的內角和算法。'}
+  ],
+  do:{q:'五邊形的內角和是幾度？', a:['540'], note:'(5−2)×180。'},
+  quiz:[
+    {q:'三角形內角和？', o:['180°','360°','90°'], a:0},
+    {q:'四邊形內角和？', o:['360°','180°','540°'], a:0},
+    {q:'三角形兩內角 30°、80°，外角最大是？', o:['110°','70°','150°'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'三角形兩角 45°、65°，第三角？', a:'70°'},
+    {q:'三角形兩角 30°、80°，第三角的外角？', a:'110°'},
+    {q:'正五邊形一個內角幾度？', a:'108°'},
+    {q:'六邊形內角和？', a:'720°'},
+    {q:'三角形兩角 50°、50°，第三角？', a:'80°'},
+    {q:'八邊形內角和？', a:'1080°'}
+  ]}
+};
+
+D['4-3-2'] = {
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'基本的尺規作圖', sub:'只有圓規和直尺，也能畫得很準',
+  key:[
+    {t:'尺規作圖只能用「沒有刻度的直尺」和圓規', s:'不能用尺量長度。'},
+    {t:'作中垂線：以兩端點為圓心，同半徑畫弧交兩點，連線', s:'半徑要大於一半，否則弧不會交。'},
+    {t:'作角平分線：以頂點畫弧，再從兩交點各畫弧，連頂點', s:'兩段弧的半徑要一樣。'}
+  ],
+  steps:{title:'作 AB 的中垂線',
+    list:['以 A 為圓心，取大於 AB 一半的半徑畫弧','以 B 為圓心，用同樣半徑畫弧，兩弧交於 P、Q',
+          '連接 P、Q','PQ 就是 AB 的中垂線，且平分 AB']},
+  proof:{h:'為什麼這樣畫出來就是中垂線',
+    p:['P 到 A、B 的距離都等於同一個半徑，所以 PA = PB。',
+       'Q 也一樣。到兩端點等距的點，一定在兩端點連線的中垂線上。'],
+    f:'PA = PB　且　QA = QB　→　PQ 是中垂線',
+    ps:'這就是中垂線的性質，反過來也能用來作圖。'},
+  ex:[
+    {h:'例 1', q:'怎麼作一個 60° 角？', calc:'畫一射線，以頂點為圓心取一段弧\n用同半徑在弧上截一點，連頂點', note:'正三角形的一個角就是 60°。'},
+    {h:'例 2', q:'怎麼過直線外一點作垂線？', calc:'以該點為圓心畫弧交直線兩點\n再作這兩點的中垂線', note:'轉個彎，用中垂線解決。'}
+  ],
+  err:[
+    {x:'用有刻度的尺量長度', o:'只能用圓規截取', m:'尺規作圖的規定。'},
+    {x:'畫弧半徑太小，兩弧不相交', o:'半徑要大於一半', m:'太小就交不到。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考會考作圖步驟，也是理解中垂線、角平分線性質的來源。'},
+    {k:'學生必學', v:'中垂線、角平分線、過點作垂線。'},
+    {k:'老師必知', v:'一定要讓學生實際動手畫，看影片不算。'},
+    {k:'課堂選講', v:'為什麼尺規作圖不能三等分任意角（歷史故事）。'}
+  ],
+  do:{q:'作中垂線時，兩邊畫的弧半徑要一樣還是不一樣？', a:['一樣'], note:'半徑不一樣，弧不會交在對稱位置。'},
+  quiz:[
+    {q:'尺規作圖的直尺可以？', o:['沒有刻度','有刻度','量角度'], a:0},
+    {q:'作中垂線時，兩弧的半徑要？', o:['一樣','不一樣','越小越好'], a:0},
+    {q:'中垂線上的點到兩端點？', o:['等距','不等距','垂直'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'中垂線上的點到線段兩端點距離？', a:'相等'},
+    {q:'作中垂線時兩弧半徑必須？', a:'相同且大於線段一半'},
+    {q:'角平分線上的點到角的兩邊距離？', a:'相等'},
+    {q:'尺規作圖的直尺可以有刻度嗎？', a:'不可以'},
+    {q:'正三角形的每個內角是幾度？', a:'60°'},
+    {q:'過直線外一點作垂線，常用哪種作圖？', a:'中垂線作圖'}
+  ]}
+};
+
+D['4-3-3'] = {
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'三角形的全等性質', sub:'五種能證明全等的方法',
+  key:[
+    {t:'全等就是「完全重合」，對應邊、對應角都相等', s:'寫全等時字母要對應。'},
+    {t:'五種：SSS、SAS、ASA、AAS、RHS', s:'背口訣：三邊、兩邊夾角、兩角夾邊、兩角一邊、直角斜邊股。'},
+    {t:'AAA 和 SSA 不能證明全等', s:'形狀一樣但大小可能不同。'}
+  ],
+  try:{q:'兩個三角形三個角都相等，一定全等嗎？', btn:'我算完了 →',
+    a:'不一定', note:'角度一樣只代表形狀像，大小可以放大縮小（這叫相似）。'},
+  proof:{h:'為什麼 SSA 不行',
+    p:['給你兩邊和一個「不是夾角」的角，可能畫出兩個不同的三角形。',
+       '所以條件不足，不能保證全等。'],
+    f:'可：SSS、SAS、ASA、AAS、RHS\n不可：AAA、SSA',
+    ps:'SAS 的 A 一定要在兩邊「中間」。'},
+  ex:[
+    {h:'例 1', q:'兩三角形：AB = DE、∠B = ∠E、BC = EF，用哪個性質？', calc:'兩邊加夾角 → SAS', note:'角在兩邊中間。'},
+    {h:'例 2', q:'兩直角三角形斜邊相等、一股相等', calc:'RHS', note:'直角三角形的專用性質。'}
+  ],
+  err:[
+    {x:'用 AAA 說全等', o:'只能說相似', m:'大小可能不同。'},
+    {x:'SAS 的角不是夾角', o:'那是 SSA，不能證全等', m:'角一定要在兩邊之間。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考證明題的核心，也是國三相似形的對照組。'},
+    {k:'學生必學', v:'五種判定、對應寫法。'},
+    {k:'老師必知', v:'用「給條件畫三角形」讓學生體會為什麼 SSA 不唯一。'},
+    {k:'課堂選講', v:'全等與相似的差別，先埋伏筆。'}
+  ],
+  do:{q:'兩邊及夾角對應相等的全等性質是哪一個？', a:['SAS'], note:'S=邊、A=角、S=邊，夾角在中間。'},
+  quiz:[
+    {q:'下列何者不能證全等？', o:['SSS','AAA','SAS'], a:1},
+    {q:'兩邊及夾角對應相等是？', o:['SAS','SSA','ASA'], a:0},
+    {q:'直角三角形的全等性質是？', o:['RHS','AAA','SSA'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'三邊對應相等是哪個性質？', a:'SSS'},
+    {q:'兩角及夾邊對應相等？', a:'ASA'},
+    {q:'兩角及一邊（非夾邊）？', a:'AAS'},
+    {q:'AAA 能證全等嗎？', a:'不能，只能說相似'},
+    {q:'SSA 能證全等嗎？', a:'不能'},
+    {q:'直角三角形斜邊與一股相等？', a:'RHS'}
+  ]}
+};
+
+D['4-3-4'] = {
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'中垂線與角平分線性質', sub:'一個管距離、一個管等距',
+  key:[
+    {t:'中垂線上的點，到線段兩端點等距離', s:'反過來也成立：等距就在中垂線上。'},
+    {t:'角平分線上的點，到角的兩邊等距離', s:'同樣反過來也成立。'},
+    {t:'三角形三邊中垂線交於一點，叫外心', s:'外心到三個頂點等距。'}
+  ],
+  try:{q:'P 在 AB 的中垂線上，PA = 7，PB 是多少？', btn:'我算完了 →',
+    a:'7', note:'中垂線上的點到兩端等距，這是定義級的性質。'},
+  proof:{h:'為什麼中垂線上的點會等距',
+    p:['設 M 是 AB 中點，PM ⊥ AB。',
+       '三角形 PMA 和 PMB 有 PM 共用、AM = BM、∠PMA = ∠PMB = 90°，所以全等（SAS）。',
+       '因此 PA = PB。'],
+    f:'P 在 AB 中垂線上　⇔　PA = PB',
+    ps:'「⇔」代表兩邊都能互推，作圖和解題都用得到。'},
+  ex:[
+    {h:'例 1', q:'三角形三邊中垂線交於 O，OA = 5，OB = ?', calc:'外心到三頂點等距\nOB = 5', note:'外心是外接圓圓心。'},
+    {h:'例 2', q:'角平分線上一點到一邊距離 4，到另一邊？', calc:'4', note:'角平分線到兩邊等距。'}
+  ],
+  err:[
+    {x:'把中垂線和角平分線的性質搞混', o:'中垂線管兩點、角平分線管兩邊', m:'一個是點對點，一個是點對線。'},
+    {x:'以為只有一個方向成立', o:'雙向都成立', m:'等距 → 也在線上。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考常考，也是國三外心、內心的定義來源。'},
+    {k:'學生必學', v:'兩個性質與逆敘述。'},
+    {k:'老師必知', v:'用全等證明一次，學生才知道不是硬背。'},
+    {k:'課堂選講', v:'外心可能在三角形外部（鈍角三角形）。'}
+  ],
+  do:{q:'三角形三邊中垂線的交點叫什麼？', a:['外心'], note:'到三個頂點等距。'},
+  quiz:[
+    {q:'中垂線上的點到兩端點？', o:['等距','不等距','垂直'], a:0},
+    {q:'角平分線上的點到兩邊？', o:['等距','不等距','平行'], a:0},
+    {q:'三邊中垂線交點叫？', o:['外心','內心','重心'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'P 在 AB 中垂線上，PA=9，PB=?', a:'9'},
+    {q:'角平分線上一點到一邊距離 6，到另一邊？', a:'6'},
+    {q:'三角形三邊中垂線交於一點叫？', a:'外心'},
+    {q:'外心到三頂點的距離？', a:'相等'},
+    {q:'若 PA=PB，P 在哪條線上？', a:'AB 的中垂線'},
+    {q:'內心是哪三條線的交點？', a:'三內角平分線'}
+  ]}
+};
+
+D['4-3-5'] = {
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'三角形的邊角關係', sub:'大邊對大角，兩邊和大於第三邊',
+  key:[
+    {t:'同一個三角形裡，大邊對大角、大角對大邊', s:'邊和角是「綁在一起」的。'},
+    {t:'任兩邊之和大於第三邊', s:'不然圍不起來。'},
+    {t:'任兩邊之差小於第三邊', s:'這條是上一條的變形。'}
+  ],
+  try:{q:'三根竹籤 3、4、8 公分，能圍成三角形嗎？', btn:'我算完了 →',
+    a:'不能', note:'3 + 4 = 7 < 8，兩邊和小於第三邊，圍不起來。'},
+  proof:{h:'為什麼兩邊和一定要大於第三邊',
+    p:['兩點之間直線最短。',
+       '如果 A 到 B 再走到 C 比直接 A 到 C 還短，那就不合理了。'],
+    f:'|b − c| < a < b + c',
+    ps:'檢查時只要看「最小的兩邊和」有沒有大於最大邊。'},
+  ex:[
+    {h:'例 1', q:'三角形兩邊 5、9，第三邊 x 的範圍？', calc:'9 − 5 < x < 9 + 5\n4 < x < 14', note:'兩邊都要檢查。'},
+    {h:'例 2', q:'三角形 ∠A = 80°、∠B = 50°，哪邊最長？', calc:'∠C = 50°\n最大角 ∠A 對的 BC 最長', note:'大角對大邊。'}
+  ],
+  err:[
+    {x:'只看一邊就判斷能圍成三角形', o:'要看最短兩邊和', m:'有些組合會失敗。'},
+    {x:'大角對應小邊', o:'大角對大邊', m:'記反了就全錯。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考常考範圍判斷，也是國三三角形不等關係的基礎。'},
+    {k:'學生必學', v:'邊角對應、第三邊範圍。'},
+    {k:'老師必知', v:'用竹籤或吸管實際擺一次，比講十分鐘有效。'},
+    {k:'課堂選講', v:'鈍角三角形最長邊的平方大於另兩邊平方和（畢氏定理的推廣）。'}
+  ],
+  do:{q:'長度 3、5、9 能圍成三角形嗎？', a:['不能'], note:'3+5=8 < 9。'},
+  quiz:[
+    {q:'3、4、5 能圍成三角形嗎？', o:['能','不能','不確定'], a:0},
+    {q:'2、3、6 能圍成三角形嗎？', o:['能','不能','不確定'], a:1},
+    {q:'三角形中最大的角對應？', o:['最長的邊','最短的邊','不一定'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'三邊 4、5、9 能圍成三角形嗎？', a:'不能（4+5=9，要大於）'},
+    {q:'三邊 6、8、10 能圍成嗎？', a:'能'},
+    {q:'兩邊 4、7，第三邊 x 的範圍？', a:'3 < x < 11'},
+    {q:'兩邊 5、12，第三邊最小可以是多少（整數）？', a:'8'},
+    {q:'大角對應的邊是？', a:'較長的邊'},
+    {q:'三邊 2、2、5 能圍成嗎？', a:'不能'}
+  ]}
+};
+
+D['4-4-1'] = {
+  book:'第 4 冊', ch:'第 4 章 平行與四邊形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'平行線與截角性質', sub:'一條線切過去，角度就固定了',
+  key:[
+    {t:'同位角相等、內錯角相等、同側內角互補', s:'三句話解決大部分題目。'},
+    {t:'兩直線平行的判定：內錯角相等或同位角相等', s:'反過來也能證明平行。'},
+    {t:'「互補」是加起來 180°，不是相等', s:'這是最容易混的。'}
+  ],
+  try:{q:'兩平行線被截，一個角 70°，它的內錯角幾度？同側內角幾度？', btn:'我算完了 →',
+    a:'70°；110°', note:'內錯角相等，同側內角加起來 180°。'},
+  proof:{h:'為什麼同側內角互補',
+    p:['同側內角加上同位角，剛好是一條直線（180°）。',
+       '而同位角等於另一個內角，所以就得到兩個內角相加 180°。'],
+    f:'同位角相等　內錯角相等　同側內角相加 180°',
+    ps:'畫圖標角度，比背文字可靠。'},
+  ex:[
+    {h:'例 1', q:'L₁ ∥ L₂，∠1 = 115°，求 ∠2（同位角）', calc:'∠2 = 115°', note:'同位角直接相等。'},
+    {h:'例 2', q:'同上，求 ∠3（同側內角）', calc:'∠3 = 180 − 115 = 65°', note:'互補。'}
+  ],
+  err:[
+    {x:'內錯角當成互補', o:'內錯角相等', m:'同位、內錯都是相等。'},
+    {x:'沒標平行就用性質', o:'要先有平行條件', m:'題目沒說平行就不能用。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考幾何高頻，平行四邊形與相似形都用。'},
+    {k:'學生必學', v:'三種角關係、判斷平行。'},
+    {k:'老師必知', v:'要求學生在圖上標角度，錯誤率立刻下降。'},
+    {k:'課堂選講', v:'平行線間距離處處相等。'}
+  ],
+  do:{q:'兩平行線被一條截線所截，同側內角相加是幾度？', a:['180'], note:'互補。'},
+  quiz:[
+    {q:'兩平行線被截，同位角？', o:['相等','互補','無關'], a:0},
+    {q:'同側內角？', o:['相加 180°','相等','相加 90°'], a:0},
+    {q:'內錯角？', o:['相等','互補','相加 90°'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'兩平行線被截，一角 65°，同位角幾度？', a:'65°'},
+    {q:'同上，同側內角幾度？', a:'115°'},
+    {q:'兩平行線被截，內錯角 40°，另一個內錯角？', a:'40°'},
+    {q:'同側內角一個 120°，另一個？', a:'60°'},
+    {q:'內錯角相等可以證明什麼？', a:'兩直線平行'},
+    {q:'同位角一個 100°，同側內角是？', a:'80°'}
+  ]}
+};
+
+D['4-4-2'] = {
+  book:'第 4 冊', ch:'第 4 章 平行與四邊形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'平行四邊形', sub:'兩雙對邊都平行',
+  key:[
+    {t:'兩雙對邊分別平行，就叫平行四邊形', s:'這是定義，其他性質都從這裡推。'},
+    {t:'對邊相等、對角相等、鄰角互補', s:'三個基本性質。'},
+    {t:'對角線互相平分', s:'但不一定相等，也不一定垂直。'}
+  ],
+  try:{q:'平行四邊形一個角 70°，其他三個角？', btn:'我算完了 →',
+    a:'110°、70°、110°', note:'對角相等、鄰角互補。'},
+  proof:{h:'為什麼對角線互相平分',
+    p:['畫對角線後會出現兩組內錯角相等的三角形。',
+       '這兩個三角形全等（ASA），所以對角線被分成兩段相等。'],
+    f:'AO = OC，BO = OD（O 為對角線交點）',
+    ps:'注意：對角線「互相平分」成立，但「等長」不一定。'},
+  ex:[
+    {h:'例 1', q:'平行四邊形周長 30，一邊 8，鄰邊多少？', calc:'(30 − 8×2) ÷ 2 = 7', note:'對邊相等。'},
+    {h:'例 2', q:'平行四邊形對角線 10 和 16，交點到四頂點距離？', calc:'5、5、8、8', note:'互相平分。'}
+  ],
+  err:[
+    {x:'以為對角線一定等長', o:'只有長方形才一定等長', m:'平行四邊形不一定。'},
+    {x:'以為對角線一定垂直', o:'只有菱形才垂直', m:'別混。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也是特殊四邊形與證明的基礎。'},
+    {k:'學生必學', v:'三個性質 + 對角線平分。'},
+    {k:'老師必知', v:'用旋轉 180° 的對稱講，學生更容易接受。'},
+    {k:'課堂選講', v:'平行四邊形的面積 = 底 × 高（不是底 × 斜邊）。'}
+  ],
+  do:{q:'平行四邊形的鄰角相加是幾度？', a:['180'], note:'鄰角互補。'},
+  quiz:[
+    {q:'平行四邊形鄰角？', o:['互補','相等','相加 90°'], a:0},
+    {q:'平行四邊形對角線？', o:['互相平分','相等','垂直'], a:0},
+    {q:'平行四邊形對角？', o:['相等','互補','不一定'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'平行四邊形一角 110°，鄰角幾度？', a:'70°'},
+    {q:'平行四邊形一角 55°，對角幾度？', a:'55°'},
+    {q:'對角線 12，交點到頂點距離？', a:'6'},
+    {q:'平行四邊形對邊 9，另一對邊？', a:'9'},
+    {q:'平行四邊形面積公式？', a:'底 × 高'},
+    {q:'平行四邊形對角線一定等長嗎？', a:'不一定'}
+  ]}
+};
+
+D['4-4-3'] = {
+  book:'第 4 冊', ch:'第 4 章 平行與四邊形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'特殊四邊形', sub:'長方形、菱形、正方形、梯形',
+  key:[
+    {t:'長方形：四個角都是直角，對角線相等', s:'它是平行四邊形的一種。'},
+    {t:'菱形：四邊相等，對角線垂直且平分對角', s:'不一定是正方形。'},
+    {t:'正方形：既是長方形也是菱形', s:'四個角直角 + 四邊相等。'}
+  ],
+  try:{q:'菱形一定是正方形嗎？正方形一定是菱形嗎？', btn:'我算完了 →',
+    a:'菱形不一定；正方形一定是', note:'菱形角度可以不是 90°，正方形是特例。'},
+  proof:{h:'為什麼菱形對角線垂直',
+    p:['菱形的四邊相等，所以對角線把菱形切成兩個等腰三角形。',
+       '等腰三角形底邊的中線也是高，所以對角線互相垂直。'],
+    f:'菱形：四邊相等、對角線垂直且互相平分',
+    ps:'長方形：對角線相等；菱形：對角線垂直。兩者都有的就是正方形。'},
+  ex:[
+    {h:'例 1', q:'長方形長 6、寬 8，對角線？', calc:'√(36+64) = 10', note:'用畢氏定理。'},
+    {h:'例 2', q:'菱形對角線 6 和 8，邊長？', calc:'半對角線 3、4\n邊長 = √(9+16) = 5', note:'對角線互相垂直，用畢氏。'}
+  ],
+  err:[
+    {x:'菱形對角線相等', o:'菱形對角線垂直，不一定相等', m:'這是長方形的性質。'},
+    {x:'梯形是平行四邊形', o:'梯形只有一雙對邊平行', m:'定義不同。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考圖形辨識題常考，也是國三圓與四邊形整合的基礎。'},
+    {k:'學生必學', v:'四種圖形的包含關係與對角線性質。'},
+    {k:'老師必知', v:'畫一張「四邊形家族樹」，比逐條背有效。'},
+    {k:'課堂選講', v:'箏形與梯形的性質比較。'}
+  ],
+  do:{q:'菱形對角線長 6、8，邊長 = ?', a:['5'], note:'對角線互相垂直平分，3-4-5。'},
+  quiz:[
+    {q:'菱形對角線？', o:['垂直','相等','平行'], a:0},
+    {q:'長方形對角線？', o:['相等','垂直','不一定'], a:0},
+    {q:'正方形是？', o:['長方形也是菱形','只是長方形','只是菱形'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'長方形長 3、寬 4，對角線？', a:'5'},
+    {q:'菱形對角線 10、24，邊長？', a:'13'},
+    {q:'菱形對角線的關係？', a:'互相垂直且平分'},
+    {q:'長方形對角線的關係？', a:'相等且互相平分'},
+    {q:'正方形有幾條對稱軸？', a:'4 條'},
+    {q:'梯形有幾雙對邊平行？', a:'1 雙'}
+  ]}
+};
+
+/* ================= 第 5 冊 ================= */
+D['5-1-1'] = {
+  book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'連比', sub:'三個一起比，中間那個要對齊',
+  key:[
+    {t:'連比 a : b : c 是三個量的相對大小', s:'不是三個分數相加。'},
+    {t:'兩個比接起來，共同項要調成一樣', s:'x:y = 2:3、y:z = 4:5 → y 調成 12。'},
+    {t:'共同項找最小公倍數，前後一起放大', s:'像通分一樣的動作。'}
+  ],
+  steps:{title:'x:y = 2:3，y:z = 4:5，求 x:y:z',
+    list:['y 在第一個比是 3、第二個比是 4','3 和 4 的最小公倍數是 12',
+          'x:y = 2:3 同乘 4 → 8:12','y:z = 4:5 同乘 3 → 12:15',
+          'x:y:z = 8:12:15']},
+  proof:{h:'為什麼要讓 y 一樣',
+    p:['兩個比裡的 y 指的是同一個量，但被寫成不同的數字。',
+       '要接起來，就得先把 y 調成同一個數，否則比例會錯。'],
+    f:'x:y:z = 8:12:15',
+    ps:'口訣：中間項對齊，其他跟著放大。'},
+  ex:[
+    {h:'例 1', q:'a:b = 1:2，b:c = 6:5，求 a:b:c', calc:'b 調成 6\na:b = 3:6\na:b:c = 3:6:5', note:'前項也要一起乘。'},
+    {h:'例 2', q:'a:b:c = 2:3:4，a + b + c = 27，求 c', calc:'總共 9 份，每份 3\nc = 4×3 = 12', note:'先算一份是多少。'}
+  ],
+  err:[
+    {x:'直接寫 2:3:5', o:'要先把中間項對齊', m:'不能把兩個比硬接。'},
+    {x:'只放大後面沒放大前面', o:'同一個比要同乘', m:'比例才不變。'}
+  ],
+  tea:[
+    {k:'為何學', v:'比例分配、相似形邊長都用連比。'},
+    {k:'學生必學', v:'對齊中間項、按份數分配。'},
+    {k:'老師必知', v:'用「食譜配方」講連比，學生秒懂。'},
+    {k:'課堂選講', v:'三量按連比分配金額的應用題。'}
+  ],
+  do:{q:'a : b : c = 2 : 3 : 5，總和 30，b = ?', a:['9'], note:'一份 3，b 拿 3 份。'},
+  quiz:[
+    {q:'x:y=1:2、y:z=2:3，x:y:z=?', o:['1:2:3','2:4:3','1:2:2'], a:0},
+    {q:'a:b:c=1:2:3，總和 12，b=?', o:['4','2','6'], a:0},
+    {q:'接連比時，共同項要？', o:['調成一樣','忽略','相加'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'x:y=2:3、y:z=3:4，求 x:y:z', a:'2:3:4'},
+    {q:'x:y=1:2、y:z=4:5，求 x:y:z', a:'2:4:5'},
+    {q:'a:b:c=1:2:3，總和 24，c=?', a:'12'},
+    {q:'a:b=3:4、b:c=2:5，求 a:b:c', a:'3:4:10'},
+    {q:'a:b:c=2:3:5，a=8，c=?', a:'20'},
+    {q:'x:y=5:6、y:z=3:2，求 x:y:z', a:'5:6:4'}
+  ]}
+};
+
+D['5-1-2'] = {
+  book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'比例線段', sub:'平行線一畫，比例就跑出來',
+  key:[
+    {t:'三角形兩邊被平行線所截，對應段成比例', s:'AD:DB = AE:EC。'},
+    {t:'平行 → 比例相等；反過來比例相等 → 平行', s:'雙向都成立。'},
+    {t:'三條平行線截兩條截線，截出的段成比例', s:'像格子紙一樣。'}
+  ],
+  try:{q:'三角形 ABC，D 在 AB 上、E 在 AC 上，DE ∥ BC。AD = 2、DB = 3，AE = 4，EC 是多少？', btn:'我算完了 →',
+    a:'EC = 6', note:'2:3 = 4:6，對應段要成比例。'},
+  proof:{h:'為什麼平行就會成比例',
+    p:['DE ∥ BC 時，△ADE 和 △ABC 的三個角都相等（同位角）。',
+       '所以兩個三角形相似，對應邊成比例。'],
+    f:'DE ∥ BC　→　AD : AB = AE : AC = DE : BC',
+    ps:'注意有兩種寫法：AD:DB 或 AD:AB，看清楚題目問哪個。'},
+  ex:[
+    {h:'例 1', q:'AD = 3、DB = 5、AE = 6，求 EC', calc:'3:5 = 6:EC\n3·EC = 30\nEC = 10', note:'交叉相乘。'},
+    {h:'例 2', q:'AD:AB = 2:5，DE = 4，求 BC', calc:'DE:BC = 2:5\n4:BC = 2:5\nBC = 10', note:'用整體比更快。'}
+  ],
+  err:[
+    {x:'AD:DB 寫成 AD:AB', o:'看清楚是部分還是全部', m:'兩者差很多。'},
+    {x:'比例寫反', o:'同一邊的段要對同一邊', m:'AD 配 AE、DB 配 EC。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也是相似三角形與測量高度的基礎。'},
+    {k:'學生必學', v:'比例線段定理、兩種寫法。'},
+    {k:'老師必知', v:'要求學生先標「哪段配哪段」再算。'},
+    {k:'課堂選講', v:'用比例線段測樹高（實際應用）。'}
+  ],
+  do:{q:'DE∥BC，AD : DB = 2 : 3，AE : EC = ?（寫成 a:b）', a:['2:3'], note:'平行截出成比例。'},
+  quiz:[
+    {q:'DE∥BC，AD:DB=1:2，AE:EC=?', o:['1:2','2:1','1:3'], a:0},
+    {q:'AD=2、DB=4、AE=3，EC=?', o:['6','4','1.5'], a:0},
+    {q:'平行線截出的對應段會？', o:['成比例','相等','垂直'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'DE∥BC，AD=2、DB=3、AE=4，EC=?', a:'6'},
+    {q:'DE∥BC，AD:DB=3:4，AE=9，EC=?', a:'12'},
+    {q:'DE∥BC，AD:AB=1:3，DE=5，BC=?', a:'15'},
+    {q:'DE∥BC，AD=4、AB=10，AE=6，AC=?', a:'15'},
+    {q:'DE∥BC，AD:DB=2:5，AE:EC=?', a:'2:5'},
+    {q:'DE∥BC，DE=6、BC=9，AD:AB=?', a:'2:3'}
+  ]}
+};
+
+D['5-1-3'] = {
+  book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'相似多邊形', sub:'形狀一樣，大小可以不同',
+  key:[
+    {t:'相似：對應角相等、對應邊成比例', s:'兩個條件都要，少一個不算。'},
+    {t:'相似比 k：邊長比 k，面積比 k²', s:'邊長 2 倍，面積 4 倍。'},
+    {t:'三角形相似判定：AA、SAS、SSS', s:'AA 最常用，兩個角就夠。'}
+  ],
+  try:{q:'兩個相似三角形邊長比 1:3，面積比是多少？', btn:'我算完了 →',
+    a:'1:9', note:'面積是平方關係，1²:3² = 1:9。'},
+  proof:{h:'為什麼面積比是平方',
+    p:['面積 = 底 × 高 ÷ 2，底變 k 倍、高也變 k 倍。',
+       '所以面積變成 k × k = k² 倍。'],
+    f:'邊長比 a:b　→　面積比 a²:b²',
+    ps:'口訣：長度一次方、面積兩次方、體積三次方。'},
+  ex:[
+    {h:'例 1', q:'兩相似三角形對應邊 4 和 6，小三角形面積 12，大三角形面積？', calc:'邊長比 4:6 = 2:3\n面積比 4:9\n12 : x = 4 : 9 → x = 27', note:'先轉面積比。'},
+    {h:'例 2', q:'△ABC ~ △DEF，∠A = 50°、∠B = 60°，∠F = ?', calc:'∠C = 70°\n∠F 對應 ∠C = 70°', note:'字母順序就是對應關係。'}
+  ],
+  err:[
+    {x:'只有角相等就說相似', o:'多邊形要角相等 + 邊成比例', m:'三角形才是 AA 就夠。'},
+    {x:'面積比直接用邊長比', o:'要平方', m:'1:3 的面積比是 1:9。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也是三角比與測量的基礎。'},
+    {k:'學生必學', v:'相似條件、對應關係、面積比。'},
+    {k:'老師必知', v:'用放大影印講相似，最直觀。'},
+    {k:'課堂選講', v:'體積比是三次方，用兩個立方體示範。'}
+  ],
+  do:{q:'兩個相似三角形的邊長比 2 : 3，面積比 = ?（寫成 a:b）', a:['4:9'], note:'面積比是邊長比的平方。'},
+  quiz:[
+    {q:'相似三角形邊長比 1:2，面積比？', o:['1:4','1:2','1:8'], a:0},
+    {q:'三角形相似判定有 AA、SAS、SSS。下列哪個不能判相似？', o:['AA','SSS','SSA'], a:2},
+    {q:'相似多邊形必要條件？', o:['角相等且邊成比例','只有角相等','只有邊成比例'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'相似三角形邊長比 2:5，面積比？', a:'4:25'},
+    {q:'相似三角形邊長比 1:3，面積比？', a:'1:9'},
+    {q:'兩相似三角形對應邊 3、9，小面積 5，大面積？', a:'45'},
+    {q:'△ABC~△DEF，∠A=40°、∠B=70°，∠F=?', a:'70°'},
+    {q:'面積比 9:16，邊長比？', a:'3:4'},
+    {q:'邊長放大 3 倍，周長變成幾倍？', a:'3 倍'}
+  ]}
+};
+
+D['5-1-4'] = {
+  book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'相似三角形的應用與三角比', sub:'sin、cos、tan 就是三個邊的比',
+  key:[
+    {t:'sin = 對邊 ÷ 斜邊，cos = 鄰邊 ÷ 斜邊，tan = 對邊 ÷ 鄰邊', s:'口訣：sin 對斜、cos 鄰斜、tan 對鄰。'},
+    {t:'30-60-90 的邊比是 1 : √3 : 2', s:'45-45-90 是 1 : 1 : √2。'},
+    {t:'常用近似值：sin30° = 1/2、cos60° = 1/2、tan45° = 1', s:'這幾個要背熟。'}
+  ],
+  try:{q:'直角三角形，對邊 3、斜邊 5，sin 是多少？', btn:'我算完了 →',
+    a:'3/5 = 0.6', note:'sin 就是對邊除以斜邊。'},
+  proof:{h:'為什麼三角比只看角度',
+    p:['兩個直角三角形只要有一個銳角相等，就會相似（AA）。',
+       '相似的話，對應邊的比值就固定。所以比值只跟角度有關，跟大小無關。'],
+    f:'sin A = 對邊/斜邊　cos A = 鄰邊/斜邊　tan A = 對邊/鄰邊',
+    ps:'「對邊」是相對角 A 的那條，不是固定某一邊。'},
+  ex:[
+    {h:'例 1', q:'30-60-90 三角形，斜邊 10，求兩股', calc:'邊比 1:√3:2\n短股 = 5，長股 = 5√3', note:'斜邊對 30°。'},
+    {h:'例 2', q:'從地面看 30 公尺高大樓頂端，仰角 45°，距離多遠？', calc:'tan45° = 30/d = 1\nd = 30 公尺', note:'tan 用在「有高有水平距離」。'}
+  ],
+  err:[
+    {x:'sin 用鄰邊', o:'sin 是對邊', m:'三個要分清楚。'},
+    {x:'30-60-90 邊比記成 1:2:3', o:'1 : √3 : 2', m:'中間是 √3。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，高中三角函數的基礎。'},
+    {k:'名詞', v:'sin 是 sine 的縮寫，原意是「弦」。'},
+    {k:'學生必學', v:'三個定義、特殊角、應用。'},
+    {k:'老師必知', v:'用「同角度不同大小三角形比值一樣」講，學生才懂為什麼能查表。'},
+    {k:'課堂選講', v:'用影子長度測樹高。'}
+  ],
+  do:{q:'直角三角形對邊 5、斜邊 13，sin = ?（寫成分數）', a:['5/13'], note:'sin = 對邊 ÷ 斜邊。'},
+  quiz:[
+    {q:'sin A = ?', o:['對邊/斜邊','鄰邊/斜邊','對邊/鄰邊'], a:0},
+    {q:'tan45° = ?', o:['1','0.5','√3'], a:0},
+    {q:'30-60-90 邊比？', o:['1:√3:2','1:1:√2','3:4:5'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'對邊 6、斜邊 10，sin=?', a:'0.6'},
+    {q:'鄰邊 8、斜邊 10，cos=?', a:'0.8'},
+    {q:'對邊 3、鄰邊 4，tan=?', a:'0.75'},
+    {q:'sin30° 的值？', a:'1/2'},
+    {q:'45-45-90 三邊比？', a:'1:1:√2'},
+    {q:'仰角 45°，建築高 20 公尺，距離？', a:'20 公尺'}
+  ]}
+};
+
+D['5-2-1'] = {
+  book:'第 5 冊', ch:'第 2 章 圓形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'點、線、圓', sub:'看距離就知道在哪裡',
+  key:[
+    {t:'點到圓心距離 d：d > r 在外、d = r 在圓上、d < r 在內', s:'一個判準解決三種情況。'},
+    {t:'切線與半徑垂直，而且只交一點', s:'看到切線就畫半徑，一定垂直。'},
+    {t:'弦的垂直平分線一定通過圓心', s:'找圓心的方法。'}
+  ],
+  try:{q:'圓半徑 5，一點到圓心距離 7，點在哪？', btn:'我算完了 →',
+    a:'圓外', note:'7 > 5，所以在圓外。'},
+  proof:{h:'為什麼切線垂直半徑',
+    p:['如果切線不垂直，那圓心到直線的垂足會在圓內，直線就會穿進圓裡。',
+       '但切線只碰一點，所以垂足剛好是切點，半徑垂直切線。'],
+    f:'切線 ⊥ 過切點的半徑',
+    ps:'作圖與計算都從這條開始。'},
+  ex:[
+    {h:'例 1', q:'圓 O 半徑 6，P 在圓外，OP = 10，切線長？', calc:'直角三角形：10² = 6² + t²\n100 − 36 = 64\nt = 8', note:'半徑、切線、OP 形成直角三角形。'},
+    {h:'例 2', q:'弦長 8，圓心到弦距離 3，半徑？', calc:'半弦 4\nr = √(16 + 9) = 5', note:'垂足平分弦。'}
+  ],
+  err:[
+    {x:'切線與半徑夾角亂假設', o:'一定 90°', m:'這是定理。'},
+    {x:'弦長直接當半弦用', o:'要除以 2', m:'圓心到弦垂直平分弦。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考圓題的起點，也是圓心角與圓周角的基礎。'},
+    {k:'學生必學', v:'d 與 r 的比較、切線垂直、弦的平分。'},
+    {k:'老師必知', v:'畫圖時一定把半徑畫到切點，學生才看得到直角。'},
+    {k:'課堂選講', v:'兩圓的位置關係（外離、外切、相交、內切、內離）。'}
+  ],
+  do:{q:'圓半徑 6，某點到圓心距離 10，這點在圓內、圓上還是圓外？', a:['圓外'], note:'10 > 6。'},
+  quiz:[
+    {q:'點到圓心距離等於半徑，點在？', o:['圓上','圓內','圓外'], a:0},
+    {q:'切線與半徑夾角？', o:['90°','60°','不一定'], a:0},
+    {q:'圓心到弦的垂線會？', o:['平分弦','垂直但不平分','平行'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'半徑 4，點到圓心 4，點在哪？', a:'圓上'},
+    {q:'半徑 4，點到圓心 6，點在哪？', a:'圓外'},
+    {q:'半徑 3，點到圓心 2，點在哪？', a:'圓內'},
+    {q:'半徑 5、OP=13，切線長？', a:'12'},
+    {q:'弦長 10，圓心到弦距離 12，半徑？', a:'13'},
+    {q:'切線與切點半徑的夾角？', a:'90°'}
+  ]}
+};
+
+D['5-2-2'] = {
+  book:'第 5 冊', ch:'第 2 章 圓形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'圓心角與圓周角', sub:'圓周角永遠是圓心角的一半',
+  key:[
+    {t:'同弧所對的圓周角 = 圓心角 ÷ 2', s:'這是最核心的一條。'},
+    {t:'同弧所對的圓周角都相等', s:'不管頂點在弧的哪一側。'},
+    {t:'直徑所對的圓周角是 90°', s:'看到直徑就找直角。'}
+  ],
+  try:{q:'圓心角 100°，同弧的圓周角多少？', btn:'我算完了 →',
+    a:'50°', note:'圓周角是圓心角的一半。'},
+  proof:{h:'為什麼是一半',
+    p:['連圓心到圓周角頂點，會出現兩個等腰三角形（半徑相等）。',
+       '用外角定理整理，就會得到圓心角是圓周角的兩倍。'],
+    f:'圓周角 = ½ × 圓心角',
+    ps:'口訣：圓周站旁邊，只有圓心的一半。'},
+  ex:[
+    {h:'例 1', q:'AB 是直徑，C 在圓上，∠ACB = ?', calc:'直徑所對圓周角 = 90°', note:'秒答。'},
+    {h:'例 2', q:'圓周角 35°，同弧圓心角？', calc:'35 × 2 = 70°', note:'反過來要乘 2。'}
+  ],
+  err:[
+    {x:'圓心角是圓周角的一半', o:'反了', m:'圓周角才是小的。'},
+    {x:'不同弧的角也拿來比', o:'要同弧才能比', m:'先確認對的是同一段弧。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考圓題高頻，也是高中圓冪性質的基礎。'},
+    {k:'學生必學', v:'一半關係、同弧相等、直徑 90°。'},
+    {k:'老師必知', v:'讓學生實際量角度驗證一次，比背可靠。'},
+    {k:'課堂選講', v:'圓內接四邊形對角互補。'}
+  ],
+  do:{q:'圓心角 100°，同弧的圓周角是幾度？', a:['50'], note:'圓周角是圓心角的一半。'},
+  quiz:[
+    {q:'圓心角 120°，圓周角？', o:['60°','120°','240°'], a:0},
+    {q:'直徑所對圓周角？', o:['90°','180°','45°'], a:0},
+    {q:'同弧的圓周角彼此？', o:['相等','互補','兩倍'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'圓心角 80°，同弧圓周角？', a:'40°'},
+    {q:'圓周角 25°，同弧圓心角？', a:'50°'},
+    {q:'圓心角 180°（直徑），圓周角？', a:'90°'},
+    {q:'圓周角 60°，圓心角？', a:'120°'},
+    {q:'同弧的兩個圓周角都是 40°，第三個也是 40° 嗎？', a:'是'},
+    {q:'圓心角 150°，圓周角？', a:'75°'}
+  ]}
+};
+
+D['5-3-1'] = {
+  book:'第 5 冊', ch:'第 3 章 推理證明與三角形的心', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'推理證明', sub:'從已知走到結論，每一步都要有理由',
+  key:[
+    {t:'證明三段：已知、推理過程、結論', s:'每一行都要寫「為什麼」。'},
+    {t:'常用理由：定義、性質、已知條件、之前證過的定理', s:'不能寫「看起來就是」。'},
+    {t:'反證法：先假設結論不成立，推到矛盾', s:'矛盾就代表原假設錯。'}
+  ],
+  steps:{title:'證明：等腰三角形兩底角相等',
+    list:['已知：AB = AC','作 ∠A 的角平分線交 BC 於 D',
+          '△ABD 與 △ACD：AB = AC、∠BAD = ∠CAD、AD 共用','由 SAS 得 △ABD ≅ △ACD',
+          '所以 ∠B = ∠C（對應角）','結論：等腰三角形兩底角相等']},
+  proof:{h:'證明的骨架',
+    p:['先把「已知」寫清楚，再把「要證什麼」寫清楚。',
+       '中間每一步都引用一條理由，最後才寫結論。'],
+    f:'已知 → 推理（附理由）→ 結論',
+    ps:'國中證明不要求形式化符號，但理由一定要寫出來。'},
+  ex:[
+    {h:'例 1', q:'證明：三角形兩邊等長，則兩角相等', calc:'用角平分線切開，SAS 全等，對應角相等', note:'輔助線是關鍵。'},
+    {h:'例 2', q:'用反證法證明「若 a² 是偶數，則 a 是偶數」', calc:'假設 a 是奇數 → a² 也是奇數\n與已知矛盾\n所以 a 必為偶數', note:'反證法從「否定結論」開始。'}
+  ],
+  err:[
+    {x:'只寫算式不寫理由', o:'每步要附理由', m:'證明不是計算。'},
+    {x:'把要證的結論拿來用', o:'不能循環論證', m:'結論只能出現在最後。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考有證明題，高中更是必修。'},
+    {k:'學生必學', v:'三段結構、寫理由、輔助線想法。'},
+    {k:'老師必知', v:'先讓學生口頭說理由，再寫下來。'},
+    {k:'課堂選講', v:'反證法的經典例子（√2 不是有理數）。'}
+  ],
+  do:{q:'證明的三段是：已知、推理過程、還有什麼？', a:['結論'], note:'最後要下結論。'},
+  quiz:[
+    {q:'證明的第一步是？', o:['寫已知','寫結論','畫圖就好'], a:0},
+    {q:'每一步都要附？', o:['理由','顏色','分數'], a:0},
+    {q:'反證法先假設？', o:['結論不成立','已知不成立','什麼都不假設'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'證明的三段落是？', a:'已知、推理、結論'},
+    {q:'證明中每一步都要寫什麼？', a:'理由'},
+    {q:'反證法先假設什麼？', a:'結論不成立'},
+    {q:'等腰三角形兩底角？', a:'相等'},
+    {q:'證明可以用「看起來相等」當理由嗎？', a:'不可以'},
+    {q:'若推到矛盾，代表？', a:'原假設錯誤'}
+  ]}
+};
+
+D['5-3-2'] = {
+  book:'第 5 冊', ch:'第 3 章 推理證明與三角形的心', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'三角形的心', sub:'三條線交一點，就是心',
+  key:[
+    {t:'外心：三邊中垂線交點，到三頂點等距', s:'外接圓的圓心。'},
+    {t:'內心：三內角平分線交點，到三邊等距', s:'內切圓的圓心。'},
+    {t:'重心：三條中線交點，把中線分成 2:1', s:'靠近頂點那一段是 2 份。'}
+  ],
+  try:{q:'重心把中線分成兩段，長的是短的幾倍？', btn:'我算完了 →',
+    a:'2 倍', note:'頂點到重心 : 重心到中點 = 2 : 1。'},
+  proof:{h:'三個心怎麼分',
+    p:['外心管「到頂點等距」→ 用中垂線。',
+       '內心管「到三邊等距」→ 用角平分線。',
+       '重心管「中線」→ 是物理的平衡點。'],
+    f:'外心：中垂線　內心：角平分線　重心：中線',
+    ps:'口訣：外中垂、內角平、重中線。'},
+  ex:[
+    {h:'例 1', q:'直角三角形兩股 6、8，外接圓半徑？', calc:'斜邊 = 10\n外心在斜邊中點\nR = 5', note:'直角三角形外心在斜邊中點。'},
+    {h:'例 2', q:'中線長 12，重心到頂點距離？', calc:'12 × 2/3 = 8', note:'重心分 2:1。'}
+  ],
+  err:[
+    {x:'外心和內心搞混', o:'外管頂點、內管邊', m:'記「外頂內邊」。'},
+    {x:'重心比例寫成 1:2', o:'頂點那段是 2', m:'2:1 不是 1:2。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考幾乎年年考，也是高中解析幾何的基礎。'},
+    {k:'學生必學', v:'三心的定義、重心 2:1、直角三角形外心。'},
+    {k:'老師必知', v:'用紙板找出重心（吊線法），學生印象深刻。'},
+    {k:'課堂選講', v:'鈍角三角形的外心在外部。'}
+  ],
+  do:{q:'重心把中線分成 2 : 1，比較長的那一段占整條中線的幾分之幾？', a:['2/3'], note:'2 份 / 3 份。'},
+  quiz:[
+    {q:'外心是哪三條線交點？', o:['中垂線','角平分線','中線'], a:0},
+    {q:'重心把中線分成？', o:['2:1','1:1','3:1'], a:0},
+    {q:'內心到三邊？', o:['等距','不等距','垂直'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'內心是哪三條線交點？', a:'三內角平分線'},
+    {q:'重心是哪三條線交點？', a:'三中線'},
+    {q:'中線 15，重心到頂點距離？', a:'10'},
+    {q:'中線 9，重心到中點距離？', a:'3'},
+    {q:'直角三角形斜邊 10，外接圓半徑？', a:'5'},
+    {q:'外心到三頂點距離？', a:'相等'}
+  ]}
+};
+
+/* ================= 第 6 冊 ================= */
+D['6-1-1'] = {
+  book:'第 6 冊', ch:'第 1 章 二次函數', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'二次函數的圖形', sub:'a 決定開口，越大的越瘦',
+  key:[
+    {t:'y = ax² 的圖形是拋物線，頂點在原點', s:'a > 0 開口向上，a < 0 向下。'},
+    {t:'|a| 越大，開口越窄；|a| 越小，開口越寬', s:'像 2x² 比 x² 瘦。'},
+    {t:'y = a(x − h)² + k 的頂點是 (h, k)', s:'對稱軸是 x = h，括號裡減就右移。'}
+  ],
+  try:{q:'y = 2x² 和 y = x²，哪個比較窄？', btn:'我算完了 →',
+    a:'y = 2x² 比較窄', note:'a 的絕對值越大，上升越快，開口就越窄。'},
+  proof:{h:'為什麼 a 決定開口方向',
+    p:['a > 0 時 x² 前面是正的，x 再大 y 也只會更大，所以兩端往上。',
+       'a < 0 時反過來，兩端往下，開口向下。'],
+    f:'a > 0 開口向上（有最小值）\na < 0 開口向下（有最大值）',
+    ps:'口訣：正上負下，大瘦小胖。'},
+  ex:[
+    {h:'例 1', q:'y = −3(x−2)² + 5 的頂點與對稱軸', calc:'頂點 (2, 5)\n對稱軸 x = 2\n開口向下', note:'括號裡是 −2，所以往右 2。'},
+    {h:'例 2', q:'比較 y = 3x² 與 y = −3x²', calc:'一個開口向上、一個向下\n形狀一樣寬', note:'只有 a 的正負不同，寬度相同。'}
+  ],
+  err:[
+    {x:'y = (x−3)² 頂點在 (−3, 0)', o:'頂點 (3, 0)', m:'括號裡減，往右移。'},
+    {x:'a 越大開口越寬', o:'越窄', m:'記反了就全錯。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也是高中二次函數與微積分的起點。'},
+    {k:'名詞', v:'parabola 拋物線，古希臘就在研究圓錐截痕。'},
+    {k:'學生必學', v:'開口方向、頂點、對稱軸。'},
+    {k:'老師必知', v:'用投籃的軌跡講拋物線，學生很有感。'},
+    {k:'課堂選講', v:'a 相同時圖形全等，只是位置不同。'}
+  ],
+  do:{q:'y = 3(x−2)² + 7 的頂點 y 坐標是多少？', a:['7'], note:'頂點 (h, k)。'},
+  quiz:[
+    {q:'y = −2x² 的開口？', o:['向下','向上','向右'], a:0},
+    {q:'y = (x−4)² + 1 的頂點？', o:['(4,1)','(−4,1)','(4,−1)'], a:0},
+    {q:'哪個開口最窄？', o:['y=5x²','y=x²','y=0.5x²'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'y = 3x² 的開口方向？', a:'向上'},
+    {q:'y = −x² 的開口方向？', a:'向下'},
+    {q:'y = (x−2)² + 3 的頂點？', a:'(2, 3)'},
+    {q:'y = (x+1)² − 4 的對稱軸？', a:'x = −1'},
+    {q:'y = 2x² 與 y = x² 哪個較窄？', a:'y = 2x²'},
+    {q:'y = −(x−5)² 的頂點？', a:'(5, 0)'}
+  ]}
+};
+
+D['6-1-2'] = {
+  book:'第 6 冊', ch:'第 1 章 二次函數', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'配方法與二次函數', sub:'配方就是把頂點找出來',
+  key:[
+    {t:'y = ax² + bx + c 配方後，頂點是 (−b/2a, (4ac−b²)/4a)', s:'記不住就現場配一次。'},
+    {t:'對稱軸 x = −b ÷ (2a)', s:'這條最短，先記這個。'},
+    {t:'配方就是國二那三步，只是多了一個 a', s:'先提出 a，再配。'}
+  ],
+  steps:{title:'y = x² − 6x + 5 配方',
+    list:['看 x² − 6x','一半是 3，平方是 9','x² − 6x + 9 − 9 + 5',
+          '(x − 3)² − 4','頂點 (3, −4)，對稱軸 x = 3']},
+  proof:{h:'為什麼配方能找出頂點',
+    p:['配方後寫成 a(x−h)² + k 的形式。',
+       '平方項最小是 0（x = h 時），所以頂點就是 (h, k)。'],
+    f:'y = x² − 6x + 5 = (x−3)² − 4',
+    ps:'a > 0 時 k 是最小值；a < 0 時 k 是最大值。'},
+  ex:[
+    {h:'例 1', q:'求 y = 2x² + 8x + 3 的頂點', calc:'= 2(x² + 4x) + 3\n= 2(x² + 4x + 4 − 4) + 3\n= 2(x+2)² − 8 + 3\n= 2(x+2)² − 5\n頂點 (−2, −5)', note:'先提出 2，再配。'},
+    {h:'例 2', q:'y = −x² + 4x 的最大值', calc:'= −(x² − 4x)\n= −(x−2)² + 4\n最大值 4（x = 2）', note:'開口向下有最大值。'}
+  ],
+  err:[
+    {x:'提出 a 後忘記把常數也處理', o:'括號內加減要平衡', m:'加的要在括號內扣回來。'},
+    {x:'對稱軸寫成 b/2a', o:'要加負號', m:'−b/2a。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，求最大最小值的標準工具。'},
+    {k:'學生必學', v:'配方流程、對稱軸、頂點。'},
+    {k:'老師必知', v:'a 不是 1 時最容易錯，要放慢。'},
+    {k:'課堂選講', v:'公式解與配方法其實是同一個動作。'}
+  ],
+  do:{q:'y = x² − 6x + 11 的頂點 y 坐標？', a:['2'], note:'配方成 (x−3)² + 2。'},
+  quiz:[
+    {q:'y = x² − 4x + 1 的頂點？', o:['(2,−3)','(−2,−3)','(2,3)'], a:0},
+    {q:'y = x² + 2x 的對稱軸？', o:['x = −1','x = 1','x = 2'], a:0},
+    {q:'開口向下時，頂點的 y 是？', o:['最大值','最小值','不一定'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'y = x² − 8x + 10 的頂點？', a:'(4, −6)'},
+    {q:'y = x² + 6x + 5 的頂點？', a:'(−3, −4)'},
+    {q:'y = −x² + 2x 的最大值？', a:'1'},
+    {q:'y = x² − 2x + 3 的對稱軸？', a:'x = 1'},
+    {q:'y = 2x² + 4x 的頂點？', a:'(−1, −2)'},
+    {q:'y = x² − 10x 的頂點？', a:'(5, −25)'}
+  ]}
+};
+
+D['6-1-3'] = {
+  book:'第 6 冊', ch:'第 1 章 二次函數', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'二次函數的應用問題', sub:'問「最多、最少」就是找頂點',
+  key:[
+    {t:'題目問最大或最小，就是找頂點', s:'不是找兩端點。'},
+    {t:'先列出函數，再看開口方向決定是最大還是最小', s:'a < 0 有最大值。'},
+    {t:'注意 x 的合理範圍（長度不能負）', s:'頂點跑出範圍就要看端點。'}
+  ],
+  steps:{title:'用 20 公尺圍籬圍長方形，最大面積？',
+    list:['設長 x、寬 (20 − 2x)/2 = 10 − x','面積 A = x(10 − x) = −x² + 10x',
+          '配方：−(x − 5)² + 25','x = 5 時面積最大 25','長 5、寬 5，是正方形']},
+  proof:{h:'為什麼最大面積是正方形',
+    p:['面積函數是開口向下的拋物線，最高點在頂點。',
+       '頂點算出 x = 5，寬也是 5，所以長寬相等。'],
+    f:'A = −x² + 10x = −(x−5)² + 25',
+    ps:'結論：固定周長時，正方形面積最大。'},
+  ex:[
+    {h:'例 1', q:'兩數和 12，乘積最大是多少？', calc:'設 x 與 12 − x\nP = x(12 − x) = −x² + 12x\n= −(x−6)² + 36\n最大 36', note:'兩數都是 6。'},
+    {h:'例 2', q:'物體高度 h = −5t² + 20t，幾秒最高？', calc:'頂點 t = −20/(2×(−5)) = 2\n2 秒，高度 20', note:'t 是秒數，不能負。'}
+  ],
+  err:[
+    {x:'直接代 x = 0 求最大', o:'要找頂點', m:'端點通常不是極值。'},
+    {x:'忽略 x 的範圍', o:'檢查是否合理', m:'長度、時間不能是負的。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考應用題常客，也是高中優化的暖身。'},
+    {k:'學生必學', v:'列式、配方、判斷最大最小。'},
+    {k:'老師必知', v:'讓學生先猜答案再算，會發現「正方形」的直覺是對的。'},
+    {k:'課堂選講', v:'有範圍限制時，極值可能落在端點。'}
+  ],
+  do:{q:'兩數和 16，乘積最大是多少？', a:['64'], note:'8 × 8。'},
+  quiz:[
+    {q:'兩數和 10，乘積最大？', o:['25','24','30'], a:0},
+    {q:'h = −t² + 6t 的最大高度？', o:['9','6','3'], a:0},
+    {q:'開口向下求的是？', o:['最大值','最小值','平均'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'兩數和 8，乘積最大？', a:'16'},
+    {q:'兩數和 20，乘積最大？', a:'100'},
+    {q:'h = −t² + 4t 的最大高度？', a:'4'},
+    {q:'周長 24 的長方形，最大面積？', a:'36'},
+    {q:'A = −x² + 6x 的最大值？', a:'9'},
+    {q:'兩數和 14，乘積最大？', a:'49'}
+  ]}
+};
+
+D['6-2-1'] = {
+  book:'第 6 冊', ch:'第 2 章 立體圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'角柱與圓柱', sub:'底面積乘以高，就是體積',
+  key:[
+    {t:'柱體體積 = 底面積 × 高', s:'不管底面是什麼形狀，都一樣。'},
+    {t:'表面積 = 兩個底 + 側面', s:'側面攤開是長方形（圓柱是長方形捲起來）。'},
+    {t:'圓柱側面積 = 底面圓周 × 高', s:'2πr × h。'}
+  ],
+  try:{q:'底面半徑 3、高 10 的圓柱，體積多少？（π 用 3.14）', btn:'我算完了 →',
+    a:'約 282.6', note:'π × 9 × 10 = 90π ≈ 282.6。'},
+  proof:{h:'為什麼是底面積乘高',
+    p:['把柱體想成一層一層的薄片疊起來。',
+       '每一層的面積都是底面積，疊了「高」這麼多層，所以相乘。'],
+    f:'V = 底面積 × 高',
+    ps:'角柱、圓柱都是同一個公式。'},
+  ex:[
+    {h:'例 1', q:'長方體長 4、寬 3、高 5，表面積？', calc:'2(4×3 + 4×5 + 3×5)\n= 2(12 + 20 + 15) = 94', note:'三組面各兩個。'},
+    {h:'例 2', q:'圓柱 r = 2、h = 5，側面積？', calc:'2π×2×5 = 20π', note:'側面是 2πr × h。'}
+  ],
+  err:[
+    {x:'圓柱體積用 2πr × h', o:'要用 πr² × h', m:'那是側面積，不是體積。'},
+    {x:'表面積漏掉兩個底', o:'要加 2 個底', m:'上下都要算。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考立體圖形必考，生活上算容量也用。'},
+    {k:'學生必學', v:'體積、表面積、側面展開。'},
+    {k:'老師必知', v:'用實物或紙盒剪開，學生才懂「展開圖」。'},
+    {k:'課堂選講', v:'柱體體積與容量的單位換算（1 公升 = 1000 立方公分）。'}
+  ],
+  do:{q:'圓柱半徑 2、高 5，體積是多少？（π 用 3.14）', a:['62.8','20π'], note:'π × 4 × 5 = 20π。'},
+  quiz:[
+    {q:'柱體體積公式？', o:['底面積×高','底×高÷3','2×底+側'], a:0},
+    {q:'圓柱體積 r=1、h=3？', o:['3π','6π','π'], a:0},
+    {q:'圓柱側面積？', o:['2πrh','πr²h','πr²'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'長方體 2×3×4 的體積？', a:'24'},
+    {q:'圓柱 r=2、h=5 的體積（以 π 表示）？', a:'20π'},
+    {q:'圓柱 r=3、h=4 的側面積（以 π 表示）？', a:'24π'},
+    {q:'柱體體積公式？', a:'底面積 × 高'},
+    {q:'正方體邊長 3 的表面積？', a:'54'},
+    {q:'圓柱 r=1、h=6 的體積（以 π 表示）？', a:'6π'}
+  ]}
+};
+
+D['6-2-2'] = {
+  book:'第 6 冊', ch:'第 2 章 立體圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'角錐與圓錐', sub:'同樣的底和高，錐體只有柱體的三分之一',
+  key:[
+    {t:'錐體體積 = 底面積 × 高 ÷ 3', s:'記法：錐是柱的三分之一。'},
+    {t:'為什麼是三分之一：同底同高要倒三次才裝滿', s:'可以用水或沙實際驗證。'},
+    {t:'圓錐的側面攤開是扇形', s:'扇形半徑是母線，弧長是底面圓周。'}
+  ],
+  try:{q:'底面積 12、高 5 的柱體和錐體，體積各是多少？', btn:'我算完了 →',
+    a:'柱 60、錐 20', note:'同底同高，錐剛好是柱的三分之一。'},
+  proof:{h:'為什麼剛好三分之一',
+    p:['用同底同高的容器實際倒水，錐體要倒三次才會裝滿柱體。',
+       '這個關係對所有錐體都成立，不限於圓錐。'],
+    f:'V錐 = ⅓ × 底面積 × 高',
+    ps:'口訣：柱三錐一，看到錐就除以 3。'},
+  ex:[
+    {h:'例 1', q:'圓錐 r = 3、h = 4，體積？', calc:'= ⅓ × π×9 × 4\n= 12π', note:'別忘了除以 3。'},
+    {h:'例 2', q:'四角錐底面積 36、高 5，體積？', calc:'= ⅓ × 36 × 5 = 60', note:'底面積先算好。'}
+  ],
+  err:[
+    {x:'錐體忘記除以 3', o:'要除以 3', m:'最常見的失分點。'},
+    {x:'把母線當高', o:'高是垂直高度', m:'母線是斜的，比較長。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，高中立體幾何的基礎。'},
+    {k:'學生必學', v:'錐體體積、母線與高的差別。'},
+    {k:'老師必知', v:'真的拿容器倒一次水，比講十次有效。'},
+    {k:'課堂選講', v:'圓錐側面積 = πrℓ（ℓ 是母線）。'}
+  ],
+  do:{q:'底面積 18、高 5 的錐體體積？', a:['30'], note:'18 × 5 ÷ 3。'},
+  quiz:[
+    {q:'錐體體積是柱體的？', o:['三分之一','一半','兩倍'], a:0},
+    {q:'底面積 9、高 4 的錐體體積？', o:['12','36','18'], a:0},
+    {q:'圓錐側面展開是？', o:['扇形','長方形','三角形'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'底面積 15、高 6 的錐體體積？', a:'30'},
+    {q:'圓錐 r=3、h=4 的體積（以 π 表示）？', a:'12π'},
+    {q:'底面積 21、高 3 的錐體體積？', a:'21'},
+    {q:'同底同高的柱與錐，體積比？', a:'3 : 1'},
+    {q:'圓錐側面展開圖是什麼？', a:'扇形'},
+    {q:'底面積 30、高 5 的錐體體積？', a:'50'}
+  ]}
+};
+
+D['6-3-1'] = {
+  book:'第 6 冊', ch:'第 3 章 統計與機率', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'次數分配與資料展示', sub:'什麼資料配什麼圖',
+  key:[
+    {t:'比大小用長條圖，看趨勢用折線圖，看比例用圓餅圖', s:'選錯圖，訊息就傳錯。'},
+    {t:'直方圖用於連續資料，長條要相連', s:'分數、身高這類。'},
+    {t:'同一份資料換圖，結論可能完全不同', s:'看圖要先看刻度與單位。'}
+  ],
+  try:{q:'要看班上段考成績「進步還是退步」，該用哪種圖？', btn:'我算完了 →',
+    a:'折線圖', note:'趨勢看折線，比大小看長條。'},
+  proof:{h:'為什麼要挑圖',
+    p:['每種圖強調的訊息不同：長條圖強調「誰多誰少」，折線圖強調「變化」。',
+       '選對圖，看的人一眼就抓到重點。'],
+    f:'長條：比大小　折線：看趨勢　圓餅：看比例',
+    ps:'圓餅圖的分類加起來一定要是全部，否則會失真。'},
+  ex:[
+    {h:'例 1', q:'某班 40 人，圓餅圖中「喜歡運動」占 30%，幾人？', calc:'40 × 30% = 12 人', note:'百分比乘總數。'},
+    {h:'例 2', q:'折線圖從 60 分升到 75 分，進步幾分？', calc:'75 − 60 = 15 分', note:'直接讀兩點差。'}
+  ],
+  err:[
+    {x:'連續資料用有間隔的長條圖', o:'要用直方圖', m:'連續資料長條要相連。'},
+    {x:'圓餅圖百分比加起來不是 100%', o:'要檢查', m:'加起來不到 100 就是算錯。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考閱讀題，也是媒體識讀的基本能力。'},
+    {k:'學生必學', v:'選圖、讀圖、算百分比。'},
+    {k:'老師必知', v:'拿新聞圖表來分析，學生興趣最高。'},
+    {k:'課堂選講', v:'同一組資料用三種圖呈現，比較傳達效果。'}
+  ],
+  do:{q:'全班 60 人，其中 35% 是幾人？', a:['21'], note:'60 × 0.35。'},
+  quiz:[
+    {q:'看變化趨勢用？', o:['折線圖','圓餅圖','直方圖'], a:0},
+    {q:'圓餅圖適合看？', o:['比例','趨勢','範圍'], a:0},
+    {q:'全班 50 人，40% 是幾人？', o:['20','40','25'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'比較各項數量大小用哪種圖？', a:'長條圖'},
+    {q:'看時間變化趨勢用哪種圖？', a:'折線圖'},
+    {q:'看各部分占整體比例用哪種圖？', a:'圓餅圖'},
+    {q:'全班 40 人，25% 是幾人？', a:'10 人'},
+    {q:'連續資料該用什麼圖？', a:'直方圖'},
+    {q:'圓餅圖各塊百分比總和應為？', a:'100%'}
+  ]}
+};
+
+D['6-3-2'] = {
+  book:'第 6 冊', ch:'第 3 章 統計與機率', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'資料的分析', sub:'四分位數把資料切成四段',
+  key:[
+    {t:'中位數把資料切成兩半，再各取中位數就是 Q1、Q3', s:'Q2 就是中位數。資料個數是奇數時，下半部不含中間那個。'},
+    {t:'全距 = 最大 − 最小；四分位距 = Q3 − Q1', s:'四分位距不受極端值影響。'},
+    {t:'盒狀圖：一條線看完整分布', s:'左端最小、右端最大、盒子是 Q1 到 Q3。'}
+  ],
+  try:{q:'資料 1、3、5、7、9、11、13，中位數是多少？', btn:'我算完了 →',
+    a:'7', note:'共 7 個，第 4 個就是中位數。'},
+  proof:{h:'為什麼要用四分位距',
+    p:['全距只看最大最小，一個極端值就把它拉爆。',
+       '四分位距只看中間 50% 的資料，比較穩定。'],
+    f:'IQR = Q3 − Q1',
+    ps:'IQR 越小，代表中間的資料越集中。'},
+  ex:[
+    {h:'例 1', q:'資料 2、4、6、8、10、12，求 Q1、Q3', calc:'中位數 = (6+8)/2 = 7\n下半 2、4、6 → Q1 = 4\n上半 8、10、12 → Q3 = 10', note:'先切兩半再各取中位數。'},
+    {h:'例 2', q:'同上，求全距與四分位距', calc:'全距 = 12 − 2 = 10\nIQR = 10 − 4 = 6', note:'兩個一起算。'}
+  ],
+  err:[
+    {x:'Q1 直接取第一個', o:'要取下半部的中位數', m:'不是最小值。'},
+    {x:'全距和四分位距搞混', o:'全距用最大最小', m:'看題目問哪個。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也是高中統計的基礎。'},
+    {k:'學生必學', v:'Q1、Q2、Q3、全距、IQR。'},
+    {k:'老師必知', v:'用全班身高畫盒狀圖，比較兩班最直觀。'},
+    {k:'課堂選講', v:'盒狀圖判斷資料偏左還是偏右。'}
+  ],
+  do:{q:'資料 3、5、7、9、11 的中位數？', a:['7'], note:'正中間那個。'},
+  quiz:[
+    {q:'資料 1、2、3、4、5 的中位數？', o:['3','2','4'], a:0},
+    {q:'四分位距 = ?', o:['Q3−Q1','最大−最小','Q2−Q1'], a:0},
+    {q:'全距 = ?', o:['最大−最小','Q3−Q1','平均'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'資料 3、6、9、12、15 的中位數？', a:'9'},
+    {q:'資料 2、4、6、8 的中位數？', a:'5'},
+    {q:'Q1=4、Q3=10，四分位距？', a:'6'},
+    {q:'最大 20、最小 5，全距？', a:'15'},
+    {q:'資料 2、4、6、8、10、12 的 Q1 是？', a:'4'},
+    {q:'盒狀圖的盒子代表哪個範圍？', a:'Q1 到 Q3'}
+  ]}
+};
+
+D['6-3-3'] = {
+  book:'第 6 冊', ch:'第 3 章 統計與機率', ver:'翰林（主）｜康軒、南一節次不同',
+  name:'機率', sub:'有可能發生，不代表一定會發生',
+  key:[
+    {t:'機率 = 有利的結果數 ÷ 全部的結果數', s:'前提是每個結果機會均等。'},
+    {t:'機率一定在 0 到 1 之間', s:'0 是不可能，1 是一定。'},
+    {t:'樹狀圖把每一步的可能都畫出來', s:'兩階段以上最好用。'}
+  ],
+  try:{q:'擲一顆骰子，出現偶數的機率？', btn:'我算完了 →',
+    a:'3/6 = 1/2', note:'偶數有 2、4、6 三種，全部 6 種。'},
+  proof:{h:'為什麼要「機會均等」',
+    p:['如果骰子被動過手腳，每個面出現的機會不一樣，就不能直接數。',
+       '公式的前提是每個結果出現的機會相同。'],
+    f:'P = 有利結果數 / 全部結果數（0 ≤ P ≤ 1）',
+    ps:'機率 1/2 不代表丟兩次一定中一次。'},
+  ex:[
+    {h:'例 1', q:'一副撲克牌抽一張，抽到紅心的機率？', calc:'紅心 13 張，共 52 張\n13/52 = 1/4', note:'先約分。'},
+    {h:'例 2', q:'擲兩枚硬幣，都正面的機率？', calc:'全部 4 種：正正、正反、反正、反反\n1/4', note:'用樹狀圖不會漏。'}
+  ],
+  err:[
+    {x:'機率算成 3', o:'一定在 0 到 1 之間', m:'超過 1 就是算錯。'},
+    {x:'「沒中過所以下次一定中」', o:'每次都是獨立事件', m:'這叫賭徒謬誤。'}
+  ],
+  tea:[
+    {k:'為何學', v:'會考必考，也是高中機率統計的起點。'},
+    {k:'學生必學', v:'基本機率、樹狀圖、0 到 1 的範圍。'},
+    {k:'老師必知', v:'一定要破除「這次沒中下次就會中」的直覺。'},
+    {k:'課堂選講', v:'實際丟硬幣 100 次，看頻率會不會接近 1/2。'}
+  ],
+  do:{q:'擲一顆骰子，出現質數的機率？（寫成分數）', a:['1/2','3/6'], note:'2、3、5 三種。'},
+  quiz:[
+    {q:'擲骰子出現 3 的機率？', o:['1/6','1/3','3/6'], a:0},
+    {q:'機率的範圍是？', o:['0 到 1','0 到 100','沒有範圍'], a:0},
+    {q:'丟兩枚硬幣都反面的機率？', o:['1/4','1/2','1/3'], a:0}
+  ],
+  exam:{type:'bank', n:5, bank:[
+    {q:'擲骰子出現大於 4 的機率？', a:'2/6 = 1/3'},
+    {q:'擲骰子出現奇數的機率？', a:'1/2'},
+    {q:'抽一張牌是黑桃的機率？', a:'1/4'},
+    {q:'丟兩枚硬幣一正一反的機率？', a:'1/2'},
+    {q:'袋中 3 紅 2 白，抽到紅的機率？', a:'3/5'},
+    {q:'機率為 0 代表？', a:'不可能發生'}
+  ]}
+};
+
+var LESSONS = D;
+var LSKEY = 'wangyuan-stars-v1';
+var stars = {};
+try { stars = JSON.parse(localStorage.getItem(LSKEY) || '{}') || {}; } catch(e){ stars = {}; }
+var LOGKEY = 'wangyuan-log-v1';
+var LOG = {d:{}, w:[]};
+try{ var _lg = JSON.parse(localStorage.getItem(LOGKEY)||'null'); if(_lg && _lg.d && _lg.w) LOG = _lg; }catch(e){}
+function saveLog(){ try{ localStorage.setItem(LOGKEY, JSON.stringify(LOG)); }catch(e){} }
+function logAns(id, ok, q, ans){
+  var d = LOG.d[id] || (LOG.d[id] = {r:0, w:0});
+  if(ok){ d.r++; }
+  else{
+    d.w++;
+    if(q){
+      var dup = false;
+      for(var i=0;i<LOG.w.length;i++){ if(LOG.w[i].id===id && LOG.w[i].q===q){ dup = true; break; } }
+      if(!dup){ LOG.w.push({id:id, q:q, a:ans||''}); if(LOG.w.length>200) LOG.w.shift(); }
+    }
+  }
+  saveLog();
+}
+function logDel(i){ LOG.w.splice(i,1); saveLog(); var el=document.getElementById('wrlist'); if(el) el.innerHTML = wrongListHtml(); }
+var EXKEY = 'wangyuan-exams-v1';
+var EXHIS = [];
+try{ var _eh = JSON.parse(localStorage.getItem(EXKEY)||'null'); if(_eh && _eh.length) EXHIS = _eh; }catch(e){}
+function saveExhis(){ try{ localStorage.setItem(EXKEY, JSON.stringify(EXHIS)); }catch(e){} }
+function clearWrong(){
+  if(!LOG.w.length) return;
+  if(!confirm('錯題本有 '+LOG.w.length+' 題，全部清空？')) return;
+  LOG.w = []; saveLog();
+  var el = document.getElementById('wrlist'); if(el) el.innerHTML = wrongListHtml();
+  sfx('pop');
+}
+function clearLog(){
+  if(!confirm('會清掉作答紀錄、錯題本和段考成績（星星和進度碼保留），確定？')) return;
+  LOG = {d:{}, w:[]}; EXHIS = [];
+  saveLog(); saveExhis(); sfx('pop');
+  route();
+}
+function totalAnswered(){ var r=0,w=0; for(var k in LOG.d){ r+=LOG.d[k].r; w+=LOG.d[k].w; } return {r:r,w:w}; }
+function normAns(v){
+  if(v===null||v===undefined) return '';
+  var t = String(v).trim().toLowerCase();
+  t = t.replace(/[\uFF01-\uFF5E]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); });
+  t = t.replace(/[\s\u3000,\uFF0C\u3001]/g,'');
+  t = t.replace(/[\u00D7\u2715]/g,'*').replace(/[\u00F7]/g,'/');
+  t = t.replace(/[\u2212\u2013\u2014\uFF0D]/g,'-');
+  t = t.replace(/\uFF08/g,'(').replace(/\uFF09/g,')');
+  t = t.replace(/^x=/,'').replace(/^y=/,'');
+  return t;
+}
+window.doCheck = function(btn, id){
+  var L = LESSONS[id]; if(!L || !L['do']) return;
+  var inp = document.querySelector('[data-do="'+id+'"]');
+  var fb = document.getElementById(id+'-fb');
+  var u = normAns(inp ? inp.value : '');
+  if(!u){ fb.className='do-fb warn'; fb.textContent='先寫答案，再按送出。'; return; }
+  var list = [].concat(L['do'].a);
+  var ok = list.map(normAns).indexOf(u) >= 0;
+  if(ok){
+    fb.className='do-fb ok'; fb.textContent='對！'+(L['do'].note ? '　'+L['do'].note : '');
+    sfx('ok'); logAns(id, true);
+  } else {
+    fb.className='do-fb no'; fb.textContent='不對，再想一下。'; sfx('no');
+    logAns(id, false, L['do'].q, list.join(' 或 '));
+    setTimeout(function(){
+      if(fb.className.indexOf('no')>=0){ fb.className='do-fb no'; fb.textContent='答案是：'+list.join(' 或 ')+(L['do'].note ? '　'+L['do'].note : ''); }
+    }, 1500);
+  }
+};
+var MUTEKEY = 'wangyuan-mute';
+var muted = localStorage.getItem(MUTEKEY) === '1';
+
+function starStr(n){ n = n||0; var o=''; for(var i=0;i<3;i++) o += (i<n?'★':'☆'); return o; }
+
+var ALL = [];
+BOOKS.forEach(function(b){ b.chs.forEach(function(c){ c.secs.forEach(function(s){
+  ALL.push({id:s.id, book:b, ch:c, sec:s});
+}); }); });
+
+function orderOf(id){ for(var i=0;i<ALL.length;i++) if(ALL[i].id===id) return i; return -1; }
+function doneCount(){ var n=0; ALL.forEach(function(x){ if((stars[x.id]||0)>0) n++; }); return n; }
+function totalStars(){ var n=0; ALL.forEach(function(x){ n += (stars[x.id]||0); }); return n; }
+
+/* ---------- 音效（即時合成，無外部檔案） ---------- */
+var ac = null;
+function actx(){
+  if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac = null; } }
+  if(ac && ac.state === 'suspended'){ try{ ac.resume(); }catch(e){} }
+  return ac;
+}
+function tone(seq, type, dur){
+  if(muted) return;
+  var c = actx(); if(!c) return;
+  var t = c.currentTime;
+  seq.forEach(function(f,i){
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = f;
+    o.connect(g); g.connect(c.destination);
+    var s = t + i*0.09;
+    g.gain.setValueAtTime(0.0001, s);
+    g.gain.exponentialRampToValueAtTime(0.16, s+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, s+dur);
+    o.start(s); o.stop(s+dur+0.03);
+  });
+}
+function sfx(kind){
+  if(kind === 'ok') tone([680, 1020], 'sine', 0.15);
+  else if(kind === 'no') tone([200, 130], 'triangle', 0.17);
+  else if(kind === 'win') tone([523,659,784,1046], 'sine', 0.19);
+  else if(kind === 'pop') tone([520], 'sine', 0.07);
+}
+window.muteHere = function(a){
+  muted = !muted;
+  localStorage.setItem(MUTEKEY, muted ? '1' : '0');
+  var ic = document.getElementById('muteIc');
+  if(ic) ic.textContent = muted ? '🔇' : '🔊';
+  if(!muted) sfx('pop');
+};
+window.toggleMute = function(btn){
+  muted = !muted;
+  localStorage.setItem(MUTEKEY, muted ? '1' : '0');
+  btn.textContent = muted ? '🔇' : '🔊';
+  if(!muted) sfx('pop');
+};
+
+/* ---------- 出題生成器 ---------- */
+function ri(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function ny(n){ return n<0 ? '(−'+Math.abs(n)+')' : String(n); }
+function sg(n){ return n<0 ? '−'+Math.abs(n) : String(n); }
+function pick(arr){ return arr[ri(0,arr.length-1)]; }
+function coefx(n){ if(n===0) return '0'; if(n===1) return 'x'; if(n===-1) return '−x'; return sg(n)+'x'; }
+
+function genQ(type){
+  var a,b,c,d,k;
+  switch(type){
+    case 'neg': {
+      if(Math.random()<0.5){
+        a = -ri(1,12); b = -ri(1,12);
+        while(a===b) b = -ri(1,12);
+        var small = (a<b)?a:b;
+        return {q:'比較 '+sg(a)+' 與 '+sg(b)+'，哪一個比較小？', a:sg(small)};
+      }
+      a = -ri(2,15);
+      return {q:'|'+sg(a)+'| = ?', a:String(Math.abs(a))};
+    }
+    case 'addsub': {
+      a = ri(-9,9); b = ri(-9,9);
+      if(Math.random()<0.5) return {q:ny(a)+' + '+ny(b)+' = ?', a:sg(a+b)};
+      return {q:ny(a)+' − '+ny(b)+' = ?', a:sg(a-b)};
+    }
+    case 'muldiv': {
+      a = ri(-9,9)||3; b = ri(-9,9)||-4;
+      if(Math.random()<0.5) return {q:ny(a)+' × '+ny(b)+' = ?', a:sg(a*b)};
+      b = [2,3,4,5,6,8,-2,-3,-4][ri(0,8)];
+      a = b * ri(-9,9);
+      return {q:ny(a)+' ÷ '+ny(b)+' = ?', a:sg(a/b)};
+    }
+    case 'power': {
+      k = ri(2,6); var e = ri(2,4);
+      var sup = ['','','²','³','⁴'][e];
+      return {q:k+sup+' = ?', a:String(Math.pow(k,e))};
+    }
+    case 'prime': {
+      var primes=[2,3,5,7,11,13,17,19,23];
+      if(Math.random()<0.5){
+        var p = pick(primes), n = pick([9,15,21,25,27,33,35,49,51,57,65,77,81,91]);
+        return {q:'判斷 '+n+' 是不是質數？是的話答「是」，不是答「不是」。', a: isPrime(n)?'是':'不是'};
+      }
+      var m = pick([24,36,40,48,54,60,72,84,90,96,120]);
+      return {q:'寫出 '+m+' 的標準分解式。', a: factorStr(m)};
+    }
+    case 'gcdlcm': {
+      var pa = pick([[12,18],[16,24],[20,30],[24,36],[15,25],[18,27],[14,21],[30,45]]);
+      a = pa[0]; b = pa[1];
+      if(Math.random()<0.5) return {q:'求 '+a+' 與 '+b+' 的最大公因數。', a:String(gcd(a,b))};
+      return {q:'求 '+a+' 與 '+b+' 的最小公倍數。', a:String(a*b/gcd(a,b))};
+    }
+    case 'fracadd': {
+      var ds = pick([[2,3],[3,4],[2,5],[3,5],[4,6],[6,8],[2,4]]);
+      d = ds[0]; k = ds[1];
+      var n1 = ri(1,d-1), n2 = ri(1,k-1);
+      var L = d*k/gcd(d,k);
+      var num1 = n1*(L/d), num2 = n2*(L/k);
+      var op = Math.random()<0.5 ? '+' : '−';
+      var res = op==='+' ? num1+num2 : num1-num2;
+      var g2 = gcd(Math.abs(res), L) || 1;
+      var ans = (res/g2)+'/'+(L/g2);
+      if(L/g2===1) ans = String(res/g2);
+      return {q:n1+'/'+d+' '+op+' '+n2+'/'+k+' = ?', a:ans};
+    }
+    case 'fracmul': {
+      var f = pick([[2,3,3,4],[1,2,2,5],[3,4,2,3],[2,5,5,6],[4,9,3,8]]);
+      if(Math.random()<0.5){
+        var n3 = f[0]*f[2], d3 = f[1]*f[3], g3 = gcd(n3,d3)||1;
+        return {q:f[0]+'/'+f[1]+' × '+f[2]+'/'+f[3]+' = ?', a:(n3/g3)+'/'+(d3/g3)};
+      }
+      var n4 = f[0]*f[3], d4 = f[1]*f[2], g4 = gcd(n4,d4)||1;
+      var an = (n4/g4)+'/'+(d4/g4);
+      if(d4/g4===1) an = String(n4/g4);
+      return {q:f[0]+'/'+f[1]+' ÷ '+f[2]+'/'+f[3]+' = ?', a:an};
+    }
+    case 'like': {
+      a = ri(1,6); b = ri(1,6); c = ri(-9,9);
+      if(Math.random()<0.5){
+        return {q:'化簡 '+a+'x + '+b+'x', a:coefx(a+b)};
+      }
+      var e2 = ri(1,6);
+      var sc = (c<0 ? '− '+Math.abs(c) : '+ '+c);
+      var kc = a-e2;
+      var body = (kc===0 ? '' : coefx(kc)+' ');
+      return {q:'化簡 '+a+'x '+sc+' − '+e2+'x', a: body + sc};
+    }
+    case 'lineq': {
+      a = ri(2,6); b = ri(-9,9); k = ri(2,9);
+      var c2 = a*k + b;
+      return {q:'解 '+a+'x '+(b<0?'− '+Math.abs(b):'+ '+b)+' = '+c2+'，x = ?', a:String(k)};
+    }
+    case 'formula': {
+      k = ri(1,9);
+      if(Math.random()<0.5) return {q:'展開 (x + '+k+')²', a:'x² + '+(2*k)+'x + '+(k*k)};
+      return {q:'展開 (x + '+k+')(x − '+k+')', a:'x² − '+(k*k)};
+    }
+    case 'polyadd': {
+      a = ri(1,5); b = ri(-9,9); c = ri(1,5); d = ri(-9,9);
+      return {q:'化簡 ('+a+'x '+(b<0?'− '+Math.abs(b):'+ '+b)+') + ('+c+'x '+(d<0?'− '+Math.abs(d):'+ '+d)+')',
+              a: coefx(a+c) + (b+d===0 ? '' : ' '+(b+d<0?'− '+Math.abs(b+d):'+ '+(b+d)))};
+    }
+    case 'polymul': {
+      a = ri(1,6); b = ri(1,9);
+      return {q:'展開 (x + '+a+')(x + '+b+')', a:'x² + '+(a+b)+'x + '+(a*b)};
+    }
+    case 'word': {
+      var w = pick([
+        {q:'某數的 3 倍加 5 等於 20，某數是多少？', a:'5'},
+        {q:'某數的 2 倍減 4 等於 10，某數是多少？', a:'7'},
+        {q:'小明 10 歲，幾年後是 15 歲？', a:'5 年後'},
+        {q:'買 4 杯飲料花 200 元，一杯多少元？', a:'50 元'},
+        {q:'一個長方形長比寬多 3，周長 22，寬是多少？', a:'4'},
+        {q:'買 3 支筆和 1 本 50 元筆記本共 140 元，一支筆多少元？', a:'30 元'}
+      ]);
+      return w;
+    }
+  }
+  return {q:'（這一節的題庫還在做）', a:'—'};
+}
+function isPrime(n){
+  if(n<2) return false;
+  for(var i=2;i*i<=n;i++) if(n%i===0) return false;
+  return true;
+}
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a; }
+function factorStr(n){
+  var out=[], m=n, d=2;
+  while(m>1){
+    var c=0;
+    while(m%d===0){ m/=d; c++; }
+    if(c) out.push(d + (c>1 ? '^'+c : ''));
+    d++;
+  }
+  return out.join(' × ').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\^4/g,'⁴');
+}
+
+/* ---------- 進度碼 ---------- */
+function codeOf(){
+  var body='', sum=0;
+  ALL.forEach(function(x,i){
+    var d = stars[x.id]||0;
+    body += d;
+    sum += d * ((i*7)%9 + 2);
+  });
+  return 'WY' + body + (sum%36).toString(36).toUpperCase();
+}
+function decodeCode(raw){
+  raw = (raw||'').trim().toUpperCase().replace(/[^0-9A-Z]/g,'');
+  if(raw.indexOf('WY')===0) raw = raw.slice(2);
+  if(raw.length !== ALL.length+1) return null;
+  var body = raw.slice(0,-1), chk = raw.slice(-1), sum = 0, out = {};
+  for(var i=0;i<body.length;i++){
+    var d = parseInt(body[i],10);
+    if(isNaN(d) || d>3) return null;
+    out[ALL[i].id] = d;
+    sum += d * ((i*7)%9 + 2);
+  }
+  if((sum%36).toString(36).toUpperCase() !== chk) return null;
+  return out;
+}
+
+/* ---------- 元件 ---------- */
+function renderKey(L){
+  if(!L.key) return '';
+  var rows = L.key.map(function(k){
+    return '<li><span class="t">'+k.t+'</span>'+(k.s?'<span class="s">'+k.s+'</span>':'')+'</li>';
+  }).join('');
+  return '<div class="key"><div class="key-h">🔑 記法</div>'+
+    '<div class="key-tip">口訣先看，下面每一段都會用到它</div><ul>'+rows+'</ul></div>';
+}
+function renderTry(L,id){
+  if(!L.try) return '';
+  var t = L.try;
+  return '<div class="tryit"><div class="tryit-h">🧪 先算算看</div>'+
+    '<p class="tryit-p">拿紙算，先不要看答案。</p>'+
+    '<div class="tryit-q">'+t.q+'</div>'+
+    '<button class="tryit-btn" type="button" onclick="tglLab(this,\''+id+'-try\')" data-off="收起來 ↑">'+t.btn+'</button>'+
+    '<div class="reveal" id="'+id+'-try"><div class="reveal-in"><div class="tryit-body">'+
+      '<p class="tryit-a">'+t.a+'</p><p>'+t.note+'</p>'+
+    '</div></div></div></div>';
+}
+function renderSteps(L,id){
+  if(!L.steps) return '';
+  var s = L.steps;
+  var items = s.list.map(function(x,i){
+    return '<li class="'+(i===0?'':'hide')+'">'+x+'</li>';
+  }).join('');
+  return '<div class="steps"><div class="steps-t">'+s.title+'（按一下看下一步）</div>'+
+    '<ol id="'+id+'-st">'+items+'</ol>'+
+    '<button class="steps-btn" type="button" onclick="nextStep(\''+id+'-st\',this)">下一步 →</button></div>';
+}
+function renderNumline(L,id){
+  if(!L.slide || L.slide.type!=='numline') return '';
+  var s = L.slide;
+  return '<div class="numline">'+
+    '<div class="numline-t">'+s.title+'</div>'+
+    '<svg viewBox="0 0 320 72" aria-hidden="true">'+
+      '<line x1="14" y1="34" x2="306" y2="34" stroke="#d9cfee" stroke-width="2"/>'+
+      '<polygon points="306,34 298,30 298,38" fill="#d9cfee"/>'+
+      '<g id="'+id+'-tk"></g>'+
+      '<circle id="'+id+'-pa" cx="160" cy="34" r="7" fill="#7c5cff"/>'+
+      '<text id="'+id+'-ta" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b3fd6"></text>'+
+      '<circle id="'+id+'-pb" cx="160" cy="34" r="7" fill="#ff8a6b"/>'+
+      '<text id="'+id+'-tb" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#d1553a"></text>'+
+    '</svg>'+
+    '<div class="nl-row"><label>'+s.left.label+'</label>'+
+      '<input type="range" min="-8" max="8" step="1" value="'+s.left.v+'" data-nla="'+id+'"></div>'+
+    '<div class="nl-row"><label>'+s.right.label+'</label>'+
+      '<input type="range" min="-8" max="8" step="1" value="'+s.right.v+'" data-nlb="'+id+'"></div>'+
+    '<p class="nl-out" id="'+id+'-out"></p>'+
+    '<p class="nl-out2">'+(s.out2||'')+'</p></div>';
+}
+function renderDrag(L,id){
+  if(!L.drag) return '';
+  return '<div class="dragwrap">'+
+    '<p class="dragtip">👇 拉滑桿，看 b 變大變小，兩邊面積會不會不相等。</p>'+
+    '<svg viewBox="0 0 362 190" role="img" aria-label="平方差互動圖">'+
+      '<path id="'+id+'-lshape" fill="#e6dcff" stroke="#7c5cff" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect id="'+id+'-hole" fill="#ffe08a" stroke="#c99a1e" stroke-width="1.4" rx="2"/>'+
+      '<text id="'+id+'-tl" font-size="12" fill="#3b3550" text-anchor="middle">邊長 a</text>'+
+      '<line x1="12" y1="104" x2="20" y2="104" stroke="#d9cfee" stroke-width="1.3"/>'+
+      '<text x="9" y="108" font-size="13" fill="#3b3550" text-anchor="end">a</text>'+
+      '<text id="'+id+'-th" font-size="10" fill="#8a6a10" text-anchor="middle"></text>'+
+      '<text x="172" y="110" font-size="18" fill="#a49db6" text-anchor="middle">→</text>'+
+      '<rect id="'+id+'-rrect" fill="#f3eeff" stroke="#7c5cff" stroke-width="2" rx="4"/>'+
+      '<text id="'+id+'-tw" font-size="11" fill="#3b3550" text-anchor="middle"></text>'+
+      '<text id="'+id+'-tht" font-size="11" fill="#3b3550" text-anchor="start"></text>'+
+      '<text id="'+id+'-tio" font-size="11" fill="#5b3fd6" text-anchor="middle"></text>'+
+    '</svg>'+
+    '<input type="range" min="1" max="5" step="1" value="3" data-drag="'+id+'">'+
+    '<p class="dragout"><span id="'+id+'-o1"></span><span id="'+id+'-o2"></span></p>'+
+    '<p class="dragres">兩邊一樣。不管 b 怎麼拉，都一樣。</p>'+
+    '<p class="dragnote">紫色那塊就是 a²−b²，黃色是被挖掉的 b²。</p></div>';
+}
+function renderMis(icon,title,body,open){
+  return '<div class="mis'+(open?' open':'')+'"><button class="mis-h" type="button" onclick="tglMis(this)">'+
+    '<span class="ic">'+icon+'</span><span class="tx">'+title+'</span><span class="ar"></span></button>'+
+    '<div class="mis-b"><div class="mis-in"><div class="mis-c">'+body+'</div></div></div></div>';
+}
+function renderProof(L){
+  if(!L.proof) return '';
+  var p = L.proof;
+  var inner = (p.p||[]).map(function(x){ return '<p>'+x+'</p>'; }).join('');
+  if(p.f) inner += '<div class="f">'+p.f+'</div>';
+  if(p.ps) inner += '<p class="small">'+p.ps+'</p>';
+  return renderMis('📐', p.h, inner, true);
+}
+function renderEx(L){
+  if(!L.ex) return '';
+  var body = L.ex.map(function(e){
+    return '<div class="ex"><div class="ex-h"><b>'+e.h+'</b><span>'+e.q+'</span></div>'+
+      (e.calc?'<pre class="calc">'+e.calc+'</pre>':'')+
+      (e.note?'<p class="step">'+e.note+'</p>':'')+'</div>';
+  }).join('');
+  return renderMis('✏️','例題：'+L.ex.length+' 題就夠', body, true);
+}
+function renderErr(L){
+  if(!L.err) return '';
+  var body = L.err.map(function(e){
+    return '<div class="err"><div class="x"><b>✕</b><span>'+e.x+'</span></div>'+
+      '<div class="o"><b>✓</b><span>'+e.o+'</span></div><div class="m">'+e.m+'</div></div>';
+  }).join('');
+  return renderMis('💥','易錯：'+L.err.length+' 個你一定會犯', body);
+}
+function renderTea(L){
+  if(!L.tea) return '';
+  var body = L.tea.map(function(e){
+    return '<div class="row"><span class="k">'+e.k+'</span><span>'+e.v+'</span></div>';
+  }).join('');
+  return renderMis('🎓','教師：本職學能', body);
+}
+function renderConcept(L){
+  if(!L.key || !L.key.length) return '';
+  return renderMis('💡','觀念：一句話講完',
+    '<p>整節只講一件事：<b>'+L.key[0].t+'</b></p>'+
+    '<p class="small">記不住就拉回上面看記法，三句以內就會想起來。</p>');
+}
+function renderDo(L,id){
+  var d = L['do']; if(!d) return '';
+  return '<div class="docard"><div class="do-h">✍️ 換你算 <em>自己算，別按計算機</em></div>'+
+    '<div class="do-q">'+d.q+'</div>'+
+    '<div class="do-row"><input class="do-in" type="text" data-do="'+id+'" placeholder="打答案，例：-4 或 3/2" autocomplete="off">'+
+    '<button class="do-btn" type="button" onclick="doCheck(this,\''+id+'\')">送出</button></div>'+
+    '<div class="do-fb" id="'+id+'-fb"></div></div>';
+}
+function renderQuiz(L,id){
+  if(!L.quiz) return '';
+  var qs = L.quiz.map(function(q,qi){
+    var opts = q.o.map(function(o,oi){
+      return '<button class="opt" type="button" data-i="'+oi+'">'+o+'</button>';
+    }).join('');
+    return '<div class="q" data-a="'+q.a+'"><div class="qh">Q'+(qi+1)+'　'+q.q+'</div>'+opts+'</div>';
+  }).join('');
+  return '<div class="quiz" data-quiz="'+id+'"><div class="quiz-h">🎯 小試身手 <em>三題答對就過關</em></div>'+
+    qs+'<div class="res"><div class="big">☆☆☆</div><div class="msg"></div><div class="sub"></div>'+
+    '<button class="again" type="button">再玩一次</button></div></div>';
+}
+function renderExam(L,id){
+  if(!L.exam) return '';
+  return '<div class="exam"><div class="exam-h">🎲 出考題 <em>每次都不一樣</em></div>'+
+    '<button class="exam-btn" type="button" onclick="newExam(\''+id+'\')">隨機出 5 題</button>'+
+    '<div id="'+id+'-ex"></div></div>';
+}
+function renderLoc(L){
+  return '<div class="loc"><button class="loc-h" type="button" onclick="tglLoc(this)">'+
+    '<b>教材定位</b><span class="a">▾</span></button>'+
+    '<div class="loc-b"><div class="loc-in"><dl>'+
+      '<dt>冊別</dt><dd>'+L.book+'</dd>'+
+      '<dt>章／節</dt><dd>'+L.ch+'　'+L.name+'</dd>'+
+      '<dt>版本</dt><dd>'+L.ver+'</dd>'+
+      '<dt>講義檔名</dt><dd class="miss">未提供</dd>'+
+      '<dt>印刷／PDF 頁碼</dt><dd class="miss">未提供</dd>'+
+      '<dt>對應範例題號</dt><dd class="miss">未提供</dd>'+
+    '</dl></div></div></div>';
+}
+
+/* ---------- 頁面 ---------- */
+function bookStat(b){
+  var ids = [];
+  b.chs.forEach(function(c){ c.secs.forEach(function(x){ ids.push(x.id); }); });
+  var ready = 0, got = 0;
+  ids.forEach(function(id){ if(LESSONS[id]) ready++; got += (stars[id]||0); });
+  return { total: ids.length, ready: ready, got: got };
+}
+function bookCards(){
+  return BOOKS.map(function(b,bi){
+    var st = bookStat(b);
+    var pct = st.total ? (st.got/(st.total*3)*100) : 0;
+    return '<a class="bkcard c'+(bi+1)+(st.ready?'':' fresh')+'" href="#/b/'+(bi+1)+'">'+
+      '<span class="go">›</span>'+
+      '<div class="bn">'+b.name+'</div>'+
+      '<div class="bg">'+b.grade+'</div>'+
+      '<div class="bt">'+b.chs.map(function(c){ return c.name; }).slice(0,3).join('、')+
+        (b.chs.length>3?'…':'')+'</div>'+
+      '<div class="bar"><i style="width:'+pct.toFixed(0)+'%"></i></div>'+
+      '<div class="bmeta"><span>'+(st.ready===st.total? st.total+' 節' : '開放 '+st.ready+' / '+st.total+' 節')+'</span><span>'+(function(){
+          var r=0,w=0;
+          b.chs.forEach(function(c){ c.secs.forEach(function(x){ var d=LOG.d[x.id]; if(d){ r+=d.r; w+=d.w; } }); });
+          return (r+w>0) ? Math.round(r/(r+w)*100)+'% ' : '';
+        })()+'⭐'+st.got+'</span></div>'+
+      '</a>';
+  }).join('');
+}
+window.doFind = function(v){
+  var el = document.getElementById('findOut'); if(!el) return;
+  v = (v||'').trim();
+  if(!v){ el.innerHTML = ''; return; }
+  var hits = [];
+  ALL.forEach(function(x){
+    var L = LESSONS[x.id]; if(!L) return;
+    var hay = x.id+' '+x.sec.name+' '+x.sec.sub+' '+x.ch.name+' '+L.name+' '+(L.key? L.key.map(function(k){return k.t+k.s}).join(' '):'');
+    if(hay.indexOf(v) > -1) hits.push(x);
+  });
+  if(!hits.length){ el.innerHTML = '<div class="none">找不到「'+v+'」，換個詞試試（例如：根號、相似、機率）。</div>'; return; }
+  el.innerHTML = hits.slice(0,8).map(function(x){
+    return '<a href="#/L/'+x.id+'">'+x.id+'　'+x.sec.name+'<s>'+x.book.name+' ・ '+x.ch.name+'</s></a>';
+  }).join('') + (hits.length>8 ? '<div class="none">還有 '+(hits.length-8)+' 筆，再打精確一點。</div>' : '');
+};
+function renderHome(){
+  var d = doneCount(), pct = ALL.length ? (d/ALL.length*100) : 0;
+  var totalReady = Object.keys(LESSONS).length;
+  return '<div class="wrap">'+
+    '<div class="hero"><span class="dino">🦕</span><h1>歡迎來到<br><em>王元數學大冒險</em></h1>'+
+      '<p>六冊 '+ALL.length+' 關全部開放了。選一冊開始。</p></div>'+
+    '<div class="findbox"><input id="findIn" type="search" placeholder="🔍 找單元，例如：平方差、圓周角、因式分解" autocomplete="off" oninput="doFind(this.value)"><div id="findOut"></div></div>'+
+    '<div class="pgbox"><div class="lab"><span>整趟冒險進度</span><span id="pgTxt">'+d+' / '+ALL.length+' 關</span></div>'+
+      '<div class="track"><i id="pgBar" style="width:'+pct.toFixed(1)+'%"></i></div>'+
+      '<button class="sync-btn" type="button" onclick="syncToggle()">🔄 換手機？用進度碼接續</button>'+
+      '<div class="sync-panel" id="syncPanel" hidden>'+
+        '<p class="sync-lb">你這台的進度碼</p><div class="sync-code" id="syncCode">—</div>'+
+        '<p class="sync-lb">在另一台裝置把碼貼進來：</p>'+
+        '<div class="sync-row"><input id="syncIn" maxlength="80" placeholder="貼上進度碼" autocomplete="off">'+
+        '<button type="button" onclick="syncLoad()">還原</button></div>'+
+        '<p class="sync-hint" id="syncHint"></p></div></div>'+
+    '<div class="quick">'+
+      '<a href="#/wrong">🩹 錯題本<b>'+(LOG.w.length? LOG.w.length+' 題':'空的')+'</b></a>'+
+      '<a href="#/exam">📝 段考模式<b>20 題</b></a>'+
+      '<a href="#/keys">⚡ 口訣速查<b>63 節</b></a>'+
+      '<a href="#/log">📊 學習紀錄<b>看成果</b></a>'+
+    '</div>'+
+    '<div class="bkhead">📚 六冊分區<em>點一冊進去</em></div>'+
+    '<div class="bkgrid">'+bookCards()+'</div>'+
+    '<footer>章節依 108 課綱（翰林版）編排，共 '+ALL.length+' 關<br>例題自編，講義頁碼題號一律標「未提供」</footer></div>';
+}
+
+function renderBook(bi){
+  var b = BOOKS[bi-1];
+  if(!b) return renderHome();
+  var st = bookStat(b);
+  var chs = b.chs.map(function(c){
+    var nodes = c.secs.map(function(sec,si){
+      var ready = !!LESSONS[sec.id];
+      var s2 = stars[sec.id]||0;
+      var tail = ready ? '<span class="stars'+(s2?'':' dim')+'">'+starStr(s2)+'</span>'
+                       : '<span class="soon">🚧</span>';
+      if(!ready) return '<div class="node quiet"><span class="dot grey">'+(si+1)+'</span>'+
+        '<span class="nm">'+sec.name+'<s>'+sec.sub+'</s></span>'+tail+'</div>';
+      return '<a class="node" href="#/L/'+sec.id+'"><span class="dot">'+(si+1)+'</span>'+
+        '<span class="nm">'+sec.name+'<s>'+sec.sub+'</s></span>'+tail+'</a>';
+    }).join('');
+    return '<div class="isle on"><div class="isle-h"><span class="f">🏝️</span>'+
+      '<b>'+c.name+'</b><span class="bd open">'+c.sub+'</span></div>'+
+      '<div class="path">'+nodes+'</div></div>';
+  }).join('');
+  var prev = bi>1 ? '<a href="#/b/'+(bi-1)+'">← '+BOOKS[bi-2].name+'</a>' : '<a class="dis">已是第一冊</a>';
+  var next = bi<BOOKS.length ? '<a href="#/b/'+(bi+1)+'">'+BOOKS[bi].name+' →</a>' : '<a class="dis">已是最後一冊</a>';
+  return '<div class="wrap book c'+bi+'">'+
+    '<div class="crumb"><a href="#/home">🗺️ 六冊總覽</a> ／ '+b.name+'</div>'+
+    '<div class="lv"><span class="no">'+b.name+'</span>'+
+      '<h1>'+b.grade+'</h1><p>共 '+b.chs.length+' 章・'+st.total+' 節，已開放 '+st.ready+' 節</p>'+
+      '<div class="st">⭐ '+st.got+' 顆星</div></div>'+
+    chs+
+    '<div class="bknav">'+prev+next+'</div>'+
+    '<footer>'+b.name+'・章節依 108 課綱（翰林版）</footer></div>';
+}
+
+function bookIdx(name){ for(var i=0;i<BOOKS.length;i++) if(BOOKS[i].name===name) return i+1; return 1; }
+function renderLesson(id){
+  var L = LESSONS[id];
+  if(!L){
+    var meta = null;
+    ALL.forEach(function(x){ if(x.id===id) meta = x; });
+    var nm = meta ? meta.sec.name : '這一關';
+    return '<div class="wrap"><div class="lv"><span class="no">施工中</span>'+
+      '<h1>🚧 '+nm+'</h1><p>這關還在蓋，先把已開放的走完。</p></div>'+
+      '<div class="pager"><a href="#/home">← 回地圖<small>看看有哪些島</small></a></div></div>';
+  }
+  var idx = orderOf(id);
+  var prev = idx>0 ? ALL[idx-1] : null;
+  var next = (idx>=0 && idx<ALL.length-1) ? ALL[idx+1] : null;
+  var pager = '<div class="pager">'+
+    '<a href="#'+(prev?'/L/'+prev.id:'/home')+'">← 上一關<small>'+(prev?prev.sec.name:'回地圖')+'</small></a>'+
+    '<a class="right" href="#'+(next?'/L/'+next.id:'/home')+'">'+(next?'下一關 →':'回地圖 →')+
+    '<small>'+(next?next.sec.name:'地圖')+'</small></a></div>';
+
+  return '<div class="wrap" data-lesson="'+id+'">'+
+    '<div class="crumb"><a href="#/home">🗺️ 總覽</a> ／ '+
+      '<a href="#/b/'+bookIdx(L.book)+'">'+L.book+'</a> ／ '+L.ch+'</div>'+
+    '<div class="lv"><span class="no">'+L.book+' ・ '+L.ch+'</span>'+
+      '<h1>'+L.name+'</h1><p>'+L.sub+'</p>'+
+      '<div class="st"><span class="sv">'+starStr(stars[id]||0)+'</span>　過關拿星</div></div>'+
+    renderKey(L)+renderTry(L,id)+renderNumline(L,id)+renderDrag(L,id)+
+    renderLoc(L)+renderProof(L)+renderSteps(L,id)+renderConcept(L)+
+    renderEx(L)+renderErr(L)+renderTea(L)+renderDo(L,id)+renderQuiz(L,id)+renderExam(L,id)+pager+'</div>';
+}
+
+/* ---------- 互動 ---------- */
+window.tglMis = function(b){ b.parentElement.classList.toggle('open'); sfx('pop'); };
+window.tglLoc = function(b){ b.parentElement.classList.toggle('open'); };
+window.tglBook = function(b){ b.parentElement.classList.toggle('open'); sfx('pop'); };
+window.tglLab = function(btn,id){
+  var box = document.getElementById(id);
+  var on = box.classList.toggle('open');
+  if(!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+  btn.textContent = on ? '收起來 ↑' : btn.dataset.orig;
+  if(on) sfx('pop');
+};
+window.nextStep = function(olId,btn){
+  var ol = document.getElementById(olId);
+  var first = ol.querySelector('li.hide');
+  if(first){ first.classList.remove('hide'); first.classList.add('hi'); sfx('pop');
+    if(!ol.querySelector('li.hide')) btn.textContent = '看完了 ✓'; }
+  else {
+    var lis = ol.querySelectorAll('li');
+    for(var i=0;i<lis.length;i++){ lis[i].classList.toggle('hide', i>0); lis[i].classList.remove('hi'); }
+    btn.textContent = '下一步 →';
+  }
+};
+window.newExam = function(id){
+  var L = LESSONS[id]; if(!L || !L.exam) return;
+  var box = document.getElementById(id+'-ex');
+  var n = L.exam.n || 5, qs = [], i = 0;
+  if(L.exam.bank && L.exam.bank.length){
+    var pool = L.exam.bank.slice();
+    for(var j=pool.length-1;j>0;j--){
+      var t = Math.floor(Math.random()*(j+1)), tmp = pool[j];
+      pool[j] = pool[t]; pool[t] = tmp;
+    }
+    qs = pool.slice(0, Math.min(n, pool.length));
+  } else {
+    var guard = 0;
+    while(i < n && guard < 80){
+      guard++;
+      var q = genQ(L.exam.type);
+      if(!q || !q.q || q.q.indexOf('題庫還在做')>-1) break;
+      var same = false;
+      for(var s2=0;s2<qs.length;s2++){ if(qs[s2].q === q.q){ same = true; break; } }
+      if(!same){ qs.push(q); i++; }
+    }
+  }
+  if(!qs.length){ box.innerHTML = '<p class="dragnote">這一節的隨機題庫還在補。</p>'; return; }
+  box.innerHTML = qs.map(function(q,qi){
+    return '<div class="qbox"><div class="qq"><i>'+(qi+1)+'.</i>'+q.q+'</div>'+
+      '<button class="ansbtn" type="button" onclick="showAns(this)">看答案</button>'+
+      '<div class="ansv">'+q.a+'</div></div>';
+  }).join('');
+  sfx('pop');
+};
+window.showAns = function(btn){
+  var v = btn.parentElement.querySelector('.ansv');
+  var on = v.classList.toggle('show');
+  btn.textContent = on ? '收起答案' : '看答案';
+};
+window.syncToggle = function(){
+  var p = document.getElementById('syncPanel');
+  p.hidden = !p.hidden;
+  if(!p.hidden){ document.getElementById('syncCode').textContent = codeOf();
+    document.getElementById('syncHint').textContent = ''; }
+};
+window.syncLoad = function(){
+  var h = document.getElementById('syncHint');
+  var map = decodeCode(document.getElementById('syncIn').value);
+  if(!map){ h.style.color = '#d1553a'; h.textContent = '這組碼對不上，可能抄錯了。'; sfx('no'); return; }
+  Object.keys(map).forEach(function(k){ if((map[k]||0) > (stars[k]||0)) stars[k] = map[k]; });
+  try{ localStorage.setItem(LSKEY, JSON.stringify(stars)); }catch(e){}
+  h.style.color = '#37c98b'; h.textContent = '接上了，星星已經補上。'; sfx('win');
+  setTimeout(function(){ location.hash = '#/home'; route(); }, 600);
+};
+
+/* ---------- 測驗 ---------- */
+function bindQuiz(root, id){
+  var qs = [].slice.call(root.querySelectorAll('.q'));
+  var res = root.querySelector('.res');
+  var right = 0;
+  qs.forEach(function(q){
+    var ai = parseInt(q.dataset.a,10);
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    opts.forEach(function(btn,i){
+      btn.addEventListener('click', function(){
+        if(q.classList.contains('qdone')) return;
+        q.classList.add('qdone');
+        if(i === ai){ btn.classList.add('ok'); right++; sfx('ok'); logAns(id, true); }
+        else { btn.classList.add('no'); opts[ai].classList.add('ok'); sfx('no');
+          logAns(id, false, (q.querySelector('.qh').textContent||'').replace(/^Q1?[0-9]*\s*/, ''), opts[ai].textContent); }
+        if(qs.every(function(x){ return x.classList.contains('qdone'); })) finish();
+      });
+    });
+  });
+  function finish(){
+    var n = right;
+    res.querySelector('.big').textContent = starStr(n);
+    var msg, sub;
+    if(n===3){ msg='完美過關！三顆星'; sub='觀念抓到了，往下走。'; sfx('win'); }
+    else if(n===2){ msg='過關，兩顆星'; sub='還有一題滑掉，看「易錯」。'; }
+    else if(n===1){ msg='勉強過關，一顆星'; sub='觀念沒站穩，回「證明」再看一次。'; }
+    else { msg='再挑戰一次'; sub='三題都沒中，先看「證明」。'; }
+    res.querySelector('.msg').textContent = msg;
+    res.querySelector('.sub').textContent = sub;
+    res.classList.add('show');
+    var prev = stars[id]||0;
+    if(n > prev){ stars[id] = n; try{ localStorage.setItem(LSKEY, JSON.stringify(stars)); }catch(e){} }
+    paintTop();
+  }
+  var again = root.querySelector('.again');
+  if(again) again.addEventListener('click', function(){
+    right = 0;
+    qs.forEach(function(q){ q.classList.remove('qdone');
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(b){ b.classList.remove('ok','no'); }); });
+    res.classList.remove('show');
+  });
+}
+
+/* ---------- 數線 / 平方差 ---------- */
+function bindNumline(root, id){
+  var A = root.querySelector('[data-nla]'), B = root.querySelector('[data-nlb]');
+  if(!A || !B) return;
+  var tk = document.getElementById(id+'-tk');
+  var ticks = '';
+  for(var v=-8; v<=8; v++){
+    var x = 160 + v*17;
+    ticks += '<line x1="'+x+'" y1="29" x2="'+x+'" y2="39" stroke="#e7def7" stroke-width="1"/>';
+    if(v%2===0) ticks += '<text x="'+x+'" y="52" text-anchor="middle" font-size="8" fill="#c3b8d8">'+v+'</text>';
+  }
+  tk.innerHTML = ticks;
+  function pos(v){ return 160 + v*17; }
+  function draw(){
+    var a = parseInt(A.value,10), b = parseInt(B.value,10);
+    document.getElementById(id+'-pa').setAttribute('cx', pos(a));
+    document.getElementById(id+'-pb').setAttribute('cx', pos(b));
+    var ta = document.getElementById(id+'-ta'), tb = document.getElementById(id+'-tb');
+    ta.setAttribute('x', pos(a)); ta.textContent = sg(a);
+    tb.setAttribute('x', pos(b)); tb.textContent = sg(b);
+    var rel = a===b ? '一樣大' : (a>b ? sg(a)+' 比較大' : sg(b)+' 比較大');
+    var dist = Math.abs(a-b);
+    document.getElementById(id+'-out').textContent = rel + '　・　兩點距離 = ' + dist;
+  }
+  A.addEventListener('input', draw);
+  B.addEventListener('input', draw);
+  draw();
+}
+function bindDrag(root, id){
+  var r = root.querySelector('[data-drag]');
+  if(!r) return;
+  var L = document.getElementById(id+'-lshape'), H = document.getElementById(id+'-hole'),
+      RT = document.getElementById(id+'-rrect'),
+      tL = document.getElementById(id+'-tl'), tH = document.getElementById(id+'-th'),
+      tW = document.getElementById(id+'-tw'), tHt = document.getElementById(id+'-tht'),
+      tIO = document.getElementById(id+'-tio'),
+      o1 = document.getElementById(id+'-o1'), o2 = document.getElementById(id+'-o2');
+  var A = 8, PX = 120, X = 22, Y = 44;
+  function draw(){
+    var b = parseInt(r.value,10) || 1;
+    var bh = PX*b/A, x2 = X+PX, y2 = Y+PX;
+    L.setAttribute('d','M'+X+' '+Y+' L'+x2+' '+Y+' L'+x2+' '+(y2-bh)+
+      ' L'+(x2-bh)+' '+(y2-bh)+' L'+(x2-bh)+' '+y2+' L'+X+' '+y2+' Z');
+    H.setAttribute('x', x2-bh); H.setAttribute('y', y2-bh);
+    H.setAttribute('width', bh); H.setAttribute('height', bh);
+    tL.setAttribute('x', X+PX/2); tL.setAttribute('y', Y-10);
+    tH.setAttribute('x', x2-bh/2);
+    tH.setAttribute('y', bh<28 ? (y2+13) : (y2-bh/2+4));
+    tH.textContent = 'b = '+b;
+    var w = 118*(A+b)/(2*A), h = 118*(A-b)/(2*A), rx = 202, ry = (Y+PX/2)-h/2;
+    RT.setAttribute('x', rx); RT.setAttribute('y', ry);
+    RT.setAttribute('width', w); RT.setAttribute('height', h);
+    tW.setAttribute('x', rx+w/2); tW.setAttribute('y', ry-7); tW.textContent = '寬 '+(A+b);
+    tHt.setAttribute('x', rx+w+7); tHt.setAttribute('y', ry+h/2+4); tHt.textContent = '高 '+(A-b);
+    tIO.setAttribute('x', rx+w/2); tIO.setAttribute('y', ry+h/2+4);
+    tIO.setAttribute('font-size', h<26?'9':'11'); tIO.textContent = (A+b)+'×'+(A-b);
+    var v = A*A-b*b;
+    o1.textContent = 'a²−b² = '+A*A+'−'+b*b+' = '+v;
+    o2.textContent = '(a+b)(a−b) = '+(A+b)+'×'+(A-b)+' = '+v;
+  }
+  r.addEventListener('input', draw);
+  draw();
+}
+
+/* ---------- 星星 / 路由 ---------- */
+function paintTop(){
+  var el = document.getElementById('starTotal'); if(el) el.textContent = totalStars();
+}
+function paintTabbar(h){
+  var cur = 1;
+  if(h.indexOf('#/b/') === 0) cur = parseInt(h.slice(4),10) || 1;
+  else if(h.indexOf('#/L/') === 0){
+    var lid = h.slice(4);
+    if(LESSONS[lid]) cur = bookIdx(LESSONS[lid].book);
+  }
+  var items = [{h:'#/home', i:'🗺️', t:'總覽'}];
+  var inBook = (h.indexOf('#/b/') === 0 || h.indexOf('#/L/') === 0);
+  if(inBook){
+    items.push({h:'#/b/'+cur, i:'📚', t:'第 '+cur+' 冊'});
+    items.push({h:'#/b/'+(cur<6?cur+1:1), i:'➡️', t:'下一冊'});
+  } else if(h.indexOf('#/home') !== 0){
+    items.push({h:'#/wrong', i:'🩹', t:'錯題本'});
+    items.push({h:'#/keys', i:'⚡', t:'口訣'});
+  }
+  var html = items.map(function(x){
+    var act = (h===x.h) ? ' class="act"' : '';
+    return '<a href="'+x.h+'"'+act+'><span class="i">'+x.i+'</span>'+x.t+'</a>';
+  }).join('');
+  html += '<a href="javascript:void(0)" onclick="muteHere(this)"><span class="i" id="muteIc">'+
+    (muted?'🔇':'🔊')+'</span>音效</a>';
+  document.getElementById('tabbar').innerHTML = html;
+}
+function route(){
+  try{ _route(); }catch(e){
+    document.getElementById('app').innerHTML = '<pre style="padding:1rem;font-size:11px;white-space:pre-wrap">'+((e&&e.stack)||e)+'</pre>';
+  }
+}
+function _route(){
+  var h = (location.hash || '#/home').replace(/^#\/?/,'') || 'home';
+  var app = document.getElementById('app');
+  if(h.indexOf('b/') === 0){
+    app.innerHTML = renderBook(parseInt(h.slice(2),10) || 1);
+  } else if(h.indexOf('L/') === 0){
+    var id = h.slice(2);
+    app.innerHTML = renderLesson(id);
+    var root = app.querySelector('[data-lesson]');
+    if(root){
+      var quiz = root.querySelector('[data-quiz]');
+      if(quiz) bindQuiz(quiz, id);
+      if(document.querySelector('[data-nla]')) bindNumline(root, id);
+      if(document.querySelector('[data-drag]')) bindDrag(root, id);
+    }
+  } else if(h === 'wrong'){ app.innerHTML = renderWrong(); }
+  else if(h === 'exam'){ app.innerHTML = renderExamMode(); }
+  else if(h === 'keys'){ app.innerHTML = renderKeys(); }
+  else if(h === 'log'){ app.innerHTML = renderLog(); }
+  else {
+    app.innerHTML = renderHome();
+  }
+  paintTop();
+  paintTabbar(location.hash || '#/home');
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('DOMContentLoaded', route);
+route();
+
+/* ---------- 錯題本 ---------- */
+function wrongListHtml(){
+  if(!LOG.w.length) return '<div class="empty">目前沒有錯題。<br>去練幾關，答錯的會自動收進來。</div>';
+  return LOG.w.map(function(it,i){
+    var L = LESSONS[it.id];
+    var nm = L ? (L.book+' ・ '+L.name) : it.id;
+    return '<div class="wr-item"><div class="wq">'+(i+1)+'. '+it.q+'</div>'+
+      '<div class="wa">答案：'+it.a+'</div>'+
+      '<div class="wm"><a href="#/L/'+it.id+'">去練這一關</a><span style="color:var(--faint)">'+nm+'</span>'+
+      '<button class="wrdel" type="button" onclick="logDel('+i+')">懂了，刪掉</button></div></div>';
+  }).join('');
+}
+function renderWrong(){
+  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none">← 回總覽</a>'+
+    '<div class="pgh">🩹 錯題本 <em>考前只看這頁</em></div>'+
+    '<p style="font-size:.82rem;font-weight:700;color:var(--soft);line-height:1.7;margin:.2rem 0 .8rem">你答錯過的題會自動收進來，懂了就按「刪掉」。</p>'+
+    '<div id="wrlist">'+wrongListHtml()+'</div>'+
+    (LOG.w.length? '<button class="bigbtn gray" type="button" onclick="clearWrong()" style="margin-top:.8rem">🗑 全部清空</button>' : '')+
+    '</div>';
+}
+
+/* ---------- 段考模式 ---------- */
+var EXAM = {list:[], pick:[], timer:null, left:0, scope:0};
+function quizPool(scope){
+  var pool = [];
+  ALL.forEach(function(x){
+    var L = LESSONS[x.id]; if(!L || !L.quiz) return;
+    if(scope && bookIdx(L.book) !== scope) return;
+    L.quiz.forEach(function(q){ pool.push({id:x.id, q:q.q, o:q.o, a:q.a, nm:L.name}); });
+  });
+  return pool;
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function fmtT(s){ if(s<0) s=0; var m=Math.floor(s/60), q=s%60; return m+':'+(q<10?'0':'')+q; }
+function renderExamMode(){
+  var btns = BOOKS.map(function(b,i){
+    return '<button class="bigbtn gray exbk c'+(i+1)+'" type="button" onclick="startExam('+(i+1)+')" style="border-left:6px solid var(--c);text-align:left;justify-content:flex-start;padding-left:1rem">'+b.name+'・'+b.grade+'</button>';
+  }).join('');
+  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none">← 回總覽</a>'+
+    '<div class="pgh">📝 段考模式 <em>20 題・20 分鐘</em></div>'+
+    '<p style="font-size:.82rem;font-weight:700;color:var(--soft);line-height:1.7;margin:.2rem 0 .4rem">選一個範圍，隨機抽 20 題。交卷會批改給分，答錯的自動進錯題本。</p>'+
+    btns+
+    '<button class="bigbtn" type="button" onclick="startExam(0)">🎲 六冊混合出題</button></div>';
+}
+window.startExam = function(scope){
+  var pool = shuffle(quizPool(scope||0).slice());
+  if(pool.length < 5){ alert('這個範圍的題目還不夠。'); return; }
+  EXAM.list = pool.slice(0, Math.min(20, pool.length));
+  EXAM.pick = EXAM.list.map(function(){ return null; });
+  EXAM.left = 20*60; EXAM.scope = scope||0;
+  if(EXAM.timer) clearInterval(EXAM.timer);
+  paintExam();
+  EXAM.timer = setInterval(function(){
+    EXAM.left--;
+    var el = document.getElementById('exleft');
+    if(el) el.textContent = fmtT(EXAM.left);
+    if(EXAM.left <= 0){ clearInterval(EXAM.timer); EXAM.timer = null; submitExam(true); }
+  }, 1000);
+};
+function paintExam(){
+  var html = EXAM.list.map(function(it,i){
+    var opts = it.o.map(function(o,oi){
+      return '<button class="opt" type="button" onclick="pickOpt('+i+','+oi+')">'+o+'</button>';
+    }).join('');
+    return '<div class="exm-q" id="eq'+i+'"><div class="qh">'+(i+1)+'. '+it.q+'</div>'+opts+'</div>';
+  }).join('');
+  document.getElementById('app').innerHTML =
+    '<div class="wrap"><div class="ex-timer">⏳ 剩 <span id="exleft">'+fmtT(EXAM.left)+'</span>'+
+    '<span style="margin-left:auto;font-size:.72rem;color:var(--faint)">已答 <span id="exdone">0</span>/'+EXAM.list.length+'</span></div>'+
+    html+'<button class="bigbtn" type="button" onclick="submitExam(false)">交卷批改</button>'+
+    '<button class="bigbtn gray" type="button" onclick="quitExam()">不考了，回選單</button></div>';
+  window.scrollTo(0,0);
+}
+window.pickOpt = function(i,oi){
+  EXAM.pick[i] = oi;
+  var box = document.getElementById('eq'+i);
+  if(box) [].slice.call(box.querySelectorAll('.opt')).forEach(function(b,k){ b.classList.toggle('on', k===oi); });
+  var done = EXAM.pick.filter(function(x){ return x!==null; }).length;
+  var d = document.getElementById('exdone'); if(d) d.textContent = done;
+  sfx('pop');
+};
+window.submitExam = function(auto){
+  if(!auto){
+    var blank = EXAM.pick.filter(function(x){ return x===null; }).length;
+    if(blank>0 && !confirm('還有 '+blank+' 題沒寫，確定交卷？')) return;
+  }
+  if(EXAM.timer){ clearInterval(EXAM.timer); EXAM.timer = null; }
+  var right = 0;
+  EXAM.list.forEach(function(it,i){
+    var ok = EXAM.pick[i] === it.a;
+    if(ok) right++;
+    logAns(it.id, ok, it.q, it.o[it.a]);
+    var box = document.getElementById('eq'+i);
+    if(box) [].slice.call(box.querySelectorAll('.opt')).forEach(function(b,k){
+      b.classList.remove('on');
+      if(k===it.a) b.classList.add('ok');
+      if(k===EXAM.pick[i] && k!==it.a) b.classList.add('no');
+    });
+  });
+  var score = Math.round(right/EXAM.list.length*100);
+  EXHIS.push({t: Date.now(), s: score, n: EXAM.list.length, sc: EXAM.scope||0});
+  if(EXHIS.length>10) EXHIS.shift();
+  saveExhis();
+  sfx(score>=80 ? 'win' : 'pop');
+  var detail = EXAM.list.map(function(it,i){
+    var ok = EXAM.pick[i] === it.a;
+    return '<div class="exm-q"><div class="qh">'+(i+1)+'. '+it.q+'</div>'+
+      '<div style="font-size:.78rem;font-weight:800;color:'+(ok?'#3ba36e':'#d4607a')+'">'+(ok?'✓ 答對':'✗ 你答 '+(EXAM.pick[i]!==null? it.o[EXAM.pick[i]] : '（空白）'))+'</div>'+
+      '<div style="font-size:.78rem;font-weight:800;color:var(--soft);margin-top:.2rem">正確：'+it.o[it.a]+'　<span style="color:var(--faint)">'+it.nm+'</span></div></div>';
+  }).join('');
+  document.getElementById('app').innerHTML =
+    '<div class="wrap"><div class="pgh">📝 段考結果</div>'+
+    '<div style="background:#fff;border:2px solid #e3d8f7;border-radius:18px;padding:1rem;text-align:center;margin-bottom:.9rem">'+
+    '<div style="font-size:2.2rem;font-weight:900;color:'+(score>=80?'#3ba36e':score>=60?'#b98a2e':'#d4607a')+'">'+score+' 分</div>'+
+    '<div style="font-size:.82rem;font-weight:800;color:var(--soft);margin-top:.2rem">答對 '+right+' / '+EXAM.list.length+(auto?'　（時間到自動交卷）':'')+'</div></div>'+
+    '<div class="pgh" style="font-size:.95rem">逐題檢討</div>'+detail+
+    '<button class="bigbtn" type="button" onclick="startExam('+EXAM.scope+')">再考一次</button>'+
+    '<button class="bigbtn gray" type="button" onclick="location.hash=\'#/exam\'">回段考選單</button></div>';
+  window.scrollTo(0,0);
+};
+window.quitExam = function(){ if(EXAM.timer){ clearInterval(EXAM.timer); EXAM.timer=null; } location.hash = '#/exam'; };
+
+/* ---------- 口訣速查 ---------- */
+function renderKeys(){
+  var html = '';
+  BOOKS.forEach(function(b){
+    html += '<div class="bkhead">'+b.name+'<em>'+b.grade+'</em></div>';
+    b.chs.forEach(function(c){
+      c.secs.forEach(function(sec){
+        var L = LESSONS[sec.id]; if(!L || !L.key) return;
+        html += '<div class="kc"><div class="kt" style="font-size:.72rem;color:var(--grape-deep)">'+sec.id+'　'+L.name+'</div>'+
+          L.key.map(function(k,ki){ return '<div class="kt'+(ki?' kitem':'')+'">・'+k.t+'</div>'+(k.s?'<div class="ks">'+k.s+'</div>':''); }).join('')+'</div>';
+      });
+    });
+  });
+  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none">← 回總覽</a>'+
+    '<div class="pgh">⚡ 口訣速查 <em>考前 5 分鐘掃一遍</em></div>'+html+'</div>';
+}
+
+/* ---------- 學習紀錄 ---------- */
+function logText(){
+  var t = totalAnswered(), tot = t.r + t.w;
+  var lines = ['王元數學大冒險｜學習紀錄'];
+  lines.push('已破關：'+doneCount()+' / '+ALL.length+' 關');
+  lines.push('作答：'+tot+' 題，答對 '+t.r+'，正確率 '+(tot?Math.round(t.r/tot*100):0)+'%');
+  lines.push('待複習錯題：'+LOG.w.length+' 題');
+  BOOKS.forEach(function(b,i){
+    var r=0,w=0;
+    b.chs.forEach(function(c){ c.secs.forEach(function(s){ var d=LOG.d[s.id]; if(d){ r+=d.r; w+=d.w; } }); });
+    if(r+w>0) lines.push('第 '+(i+1)+' 冊：'+(r+w)+' 題，正確率 '+Math.round(r/(r+w)*100)+'%');
+  });
+  if(EXHIS.length) lines.push('段考模式：最近一次 '+EXHIS[EXHIS.length-1].s+' 分');
+  return lines.join('\n');
+}
+window.copyLog = function(btn){
+  var txt = logText();
+  try{ navigator.clipboard.writeText(txt); btn.textContent = '已複製，去貼給老師'; }
+  catch(e){ alert(txt); }
+  sfx('ok');
+};
+function renderLog(){
+  var t = totalAnswered(), tot = t.r + t.w;
+  var rate = tot ? Math.round(t.r/tot*100) : 0;
+  var rows = BOOKS.map(function(b,i){
+    var r=0,w=0;
+    b.chs.forEach(function(c){ c.secs.forEach(function(s){ var d=LOG.d[s.id]; if(d){ r+=d.r; w+=d.w; } }); });
+    if(!r && !w) return '';
+    return '<div class="lgrow">第 '+(i+1)+' 冊<b>'+(r+w)+' 題・'+Math.round(r/(r+w)*100)+'%</b></div>';
+  }).join('');
+  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none">← 回總覽</a>'+
+    '<div class="pgh">📊 學習紀錄 <em>存在這台手機</em></div>'+
+    '<div style="background:#fff;border:2px solid #e3d8f7;border-radius:18px;padding:1rem;text-align:center;margin-bottom:.9rem">'+
+    '<div style="font-size:1.7rem;font-weight:900;color:var(--grape-deep)">'+rate+'%</div>'+
+    '<div style="font-size:.8rem;font-weight:800;color:var(--soft)">整體正確率・共 '+tot+' 題</div></div>'+
+    '<div class="lgrow">已破關<b>'+doneCount()+' / '+ALL.length+'</b></div>'+
+    '<div class="lgrow">總星數<b>★ '+totalStars()+'</b></div>'+
+    '<div class="lgrow">錯題本<b>'+LOG.w.length+' 題</b></div>'+
+    (rows || '<div class="empty">還沒有作答紀錄</div>')+
+    (EXHIS.length ? '<div class="pgh" style="font-size:.95rem;margin-top:1rem">📝 段考紀錄</div>'+
+      EXHIS.slice().reverse().map(function(e){
+        var d = new Date(e.t);
+        var ds = (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+        return '<div class="lgrow" style="font-size:.78rem">'+ds+'・'+(e.sc? '第 '+e.sc+' 冊':'六冊混合')+
+          (e.n?'・'+e.n+' 題':'')+'<b>'+e.s+' 分</b></div>';
+      }).join('') : '')+
+    '<button class="bigbtn" type="button" onclick="copyLog(this)">📤 產生給老師看的紀錄</button>'+
+    '<p style="font-size:.72rem;color:var(--faint);font-weight:700;line-height:1.7;text-align:center">按下去會複製一段文字，貼到 LINE 給老師就好。</p>'+
+    '<button class="bigbtn gray" type="button" onclick="clearLog()">清除這台手機的作答紀錄</button></div>';
+}
+</script>
+
+</body>
+</html>
