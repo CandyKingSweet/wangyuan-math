@@ -40,10 +40,10 @@ b,strong{font-weight:800}
 
 .wrap{max-width:900px;margin:0 auto;padding:1rem .9rem 5.4rem}
 
-.hero{text-align:center;padding:.4rem 0 1rem}
-.hero .dino{font-size:2.6rem;display:block;animation:bob 2.6s ease-in-out infinite}
+.hero{text-align:center;padding:0 0 .5rem}
+.hero .dino{font-size:1.9rem;display:block;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
-.hero h1{font-size:1.85rem;font-weight:900;letter-spacing:.03em}
+.hero h1{font-size:1.5rem;line-height:1.35;font-weight:900;letter-spacing:.02em}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 78%,#ffe08a 78%,#ffe08a 96%,transparent 96%);padding:0 .1em;border-radius:3px}
 .hero p{color:var(--soft);font-size:.86rem;margin:.45rem 0 0}
 
@@ -122,6 +122,36 @@ b,strong{font-weight:800}
 .key .t{display:block;font-size:.97rem;font-weight:900;line-height:1.55}
 .key .s{display:block;font-size:.75rem;font-weight:600;color:#a98f5e;margin-top:.15rem}
 
+.wrap[data-b="2"] .key{background:linear-gradient(180deg,#f1fbf5,#fbfffd);border-color:#b8ecd2}
+.wrap[data-b="2"] .key-h{color:#1e8f61}
+.wrap[data-b="2"] .key-tip{color:#4f9e7c}
+.wrap[data-b="2"] .key li{border-top-color:#d8f2e5}
+.wrap[data-b="2"] .key li:before{color:#37c98b}
+.wrap[data-b="2"] .key .s{color:#5e9a80}
+.wrap[data-b="3"] .key{background:linear-gradient(180deg,#fff5ef,#fffcf9);border-color:#ffc9b3}
+.wrap[data-b="3"] .key-h{color:#c2552f}
+.wrap[data-b="3"] .key-tip{color:#c07f65}
+.wrap[data-b="3"] .key li{border-top-color:#ffe0d1}
+.wrap[data-b="3"] .key li:before{color:#ff8a6b}
+.wrap[data-b="3"] .key .s{color:#b08268}
+.wrap[data-b="4"] .key{background:linear-gradient(180deg,#f0f6ff,#fbfdff);border-color:#bcd8ff}
+.wrap[data-b="4"] .key-h{color:#1f5fb0}
+.wrap[data-b="4"] .key-tip{color:#5f88b8}
+.wrap[data-b="4"] .key li{border-top-color:#dbe9fb}
+.wrap[data-b="4"] .key li:before{color:#4d8fe0}
+.wrap[data-b="4"] .key .s{color:#6689ab}
+.wrap[data-b="5"] .key{background:linear-gradient(180deg,#fff1f6,#fffbfd);border-color:#ffc6dc}
+.wrap[data-b="5"] .key-h{color:#b33569}
+.wrap[data-b="5"] .key-tip{color:#c0708f}
+.wrap[data-b="5"] .key li{border-top-color:#ffdce9}
+.wrap[data-b="5"] .key li:before{color:#f0709f}
+.wrap[data-b="5"] .key .s{color:#a9768a}
+.wrap[data-b="6"] .key{background:linear-gradient(180deg,#fff9ec,#fffdf8);border-color:#ffe2a8}
+.wrap[data-b="6"] .key-h{color:#96620a}
+.wrap[data-b="6"] .key-tip{color:#b08d4a}
+.wrap[data-b="6"] .key li{border-top-color:#ffeec8}
+.wrap[data-b="6"] .key li:before{color:#f5b93c}
+.wrap[data-b="6"] .key .s{color:#a98f5e}
 .mis{background:#fff;border:2px solid var(--line);border-radius:16px;margin-bottom:.7rem;overflow:hidden}
 .mis-h{display:flex;align-items:center;gap:.45rem;width:100%;background:none;border:none;
   padding:.7rem .85rem;font-size:.88rem;font-weight:900;color:var(--ink);cursor:pointer;text-align:left}
@@ -378,7 +408,7 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .bkcard .bn{font-size:.66rem;font-weight:900;color:var(--c);letter-spacing:.08em;margin-top:.2rem}
 .bkcard .bg{font-size:.63rem;font-weight:700;color:var(--faint);margin-top:.05rem}
 .bkcard .bt{font-size:.98rem;font-weight:900;line-height:1.32;margin:.35rem 0 .5rem;min-height:2.64em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bkcard .bar{height:6px;background:#f3eee6;border-radius:999px;overflow:hidden}
+.bkcard .bar{height:9px;background:#f3eee6;border-radius:999px;overflow:hidden}
 .bkcard .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:999px;transition:width .5s ease}
 .bkcard .bmeta{display:flex;justify-content:space-between;font-size:.63rem;font-weight:800;color:var(--faint);margin-top:.3rem}
 .bkcard .go{position:absolute;right:.6rem;top:.55rem;font-size:.85rem;color:var(--c);opacity:.55}
@@ -433,6 +463,13 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .lgrow b{margin-left:auto;font-size:.8rem;color:var(--grape-deep)}
 .bigbtn{display:block;width:100%;background:linear-gradient(135deg,#9a7dff,#6b4ae8);color:#fff;border:0;border-radius:14px;padding:.7rem;font-size:.9rem;font-weight:900;font-family:inherit;margin:.6rem 0}
 .bigbtn.gray{background:#fff;color:var(--soft);border:2px solid var(--line)}
+.exch{margin-top:.7rem;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.2rem .8rem}
+.exch summary{cursor:pointer;font-size:.85rem;font-weight:900;color:var(--soft);padding:.6rem 0;list-style:none}
+.exch summary::-webkit-details-marker{display:none}
+.exch-b{margin:.2rem 0 .7rem}
+.exch-t{font-size:.72rem;font-weight:900;color:var(--faint);letter-spacing:.08em;margin:.3rem 0 .35rem}
+.exch-i{display:flex;align-items:center;gap:.4rem;width:100%;text-align:left;background:#fbf9ff;border:1px solid #ece4ff;border-radius:10px;padding:.5rem .6rem;font-family:inherit;font-size:.85rem;font-weight:800;color:var(--ink);margin-bottom:.3rem;cursor:pointer}
+.exch-i em{margin-left:auto;font-style:normal;font-size:.7rem;color:var(--faint);font-weight:700}
 </style>
 </head>
 <body>
@@ -564,6 +601,7 @@ var D = {};
 D['1-1-1'] = {
   book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
   name:'正數與負數', sub:'先看溫度計：0 不是最小的數',
+  try:{q:'① −3 和 +5，哪一個比較小？　　② |−8| 等於多少？', btn:'我算完了，看規律 →', a:'① −3　② 8', note:'負數在 0 的左邊，越往左越小；絕對值是「離 0 多遠」，永遠不會是負的。'},
   key:[
     {t:'比 0 大寫正、比 0 小寫負，0 不算正也不算負', s:'溫度 3 度、−2 度就是這樣來的。'},
     {t:'負號像欠錢：數字越大，欠越多', s:'所以 −5 比 −3 還小。'},
@@ -603,6 +641,7 @@ D['1-1-1'] = {
 D['1-1-2'] = {
   book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
   name:'正負數的加減', sub:'先想「往右走還是往左走」',
+  try:{q:'① (−4) + (−6)　② (−9) + 5　③ 7 − (−3)', btn:'我算完了，看規律 →', a:'① −10　② −4　③ 10', note:'同號就把數字加起來、符號照抄；異號用大的減小的、跟大的同號；減一個負數等於加正數。'},
   key:[
     {t:'同號相加：數字相加，符號照抄', s:'(−3) + (−4) = −7。'},
     {t:'異號相加：絕對值大的減小的，答案跟絕對值大的同號', s:'(−7) + 3：7 比 3 大又是負的，所以 7 − 3 = 4 取負 → −4。'},
@@ -908,6 +947,7 @@ D['1-3-1'] = {
 D['1-3-2'] = {
   book:'第 1 冊', ch:'第 3 章 一元一次方程式', ver:'翰林（主）｜康軒、南一節次不同',
   name:'解一元一次方程式', sub:'移項要變號，兩邊同時做',
+  try:{q:'解 3x − 7 = 8，算完把答案代回去檢查。', btn:'我算完了，看規律 →', a:'x = 5', note:'先移項：3x = 8 + 7 = 15，再兩邊同除以 3。代回 3×5 − 7 = 8，成立。'},
   key:[
     {t:'移項要變號：加變減、減變加、乘變除', s:'搬過等號另一邊就換身分。'},
     {t:'兩邊同時做一樣的事，等式還是成立', s:'這是所有解法的根據。'},
@@ -946,6 +986,7 @@ D['1-3-2'] = {
 D['1-3-3'] = {
   book:'第 1 冊', ch:'第 3 章 一元一次方程式', ver:'翰林（主）｜康軒、南一節次不同',
   name:'應用問題', sub:'問什麼就設什麼',
+  try:{q:'小明今年 12 歲，爸爸 40 歲。幾年後爸爸的年紀會剛好是小明的 2 倍？', btn:'我算完了，看規律 →', a:'16 年後', note:'設 x 年後：(40 + x) = 2(12 + x) → 40 + x = 24 + 2x → x = 16。注意每個人都要加 x。'},
   key:[
     {t:'先設未知數 x，再把句子一句一句翻成算式', s:'「是」翻成等號。'},
     {t:'問什麼就設什麼，設完檢查單位', s:'錢用元、時間用分鐘，不要混。'},
@@ -1157,6 +1198,7 @@ D['2-1-1'] = {
 D['2-1-2'] = {
   book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式', ver:'翰林（主）｜康軒、南一節次不同',
   name:'解二元一次聯立方程式', sub:'想辦法先消掉一個未知數',
+  try:{q:'解聯立：x + y = 7、x − y = 1', btn:'我算完了，看規律 →', a:'x = 4、y = 3', note:'兩式相加先消掉 y：2x = 8 → x = 4，代回第一式得 y = 3。代回檢查：4 + 3 = 7、4 − 3 = 1。'},
   key:[
     {t:'代入消去：一個式子解出 x，丟進另一式', s:'適合有「x = …」或係數是 1 的時候。'},
     {t:'加減消去：係數相同就相減，係數相反就相加', s:'目的是讓一個未知數消失。'},
@@ -1203,6 +1245,7 @@ D['2-1-2'] = {
 D['2-1-3'] = {
   book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式', ver:'翰林（主）｜康軒、南一節次不同',
   name:'應用問題', sub:'有兩個不知道的，就設兩個 x、y',
+  try:{q:'雞兔同籠，共 10 隻、腳共 28 隻。雞幾隻、兔幾隻？', btn:'我算完了，看規律 →', a:'雞 6 隻、兔 4 隻', note:'設雞 x、兔 y：x + y = 10、2x + 4y = 28。把 y = 10 − x 代入：2x + 40 − 4x = 28 → x = 6、y = 4。'},
   key:[
     {t:'兩個未知量，就設 x 和 y，別硬塞成一個', s:'設越多越清楚，列式反而簡單。'},
     {t:'一句話換一個式子，兩句話就有兩式', s:'「共」通常是加，「相差」是減。'},
@@ -1294,6 +1337,7 @@ D['2-2-1'] = {
 D['2-2-2'] = {
   book:'第 2 冊', ch:'第 2 章 直角坐標與二元一次方程式的圖形', ver:'翰林（主）｜康軒、南一節次不同',
   name:'二元一次方程式的圖形', sub:'所有解排起來，剛好是一條直線',
+  try:{q:'畫 2x + y = 6 的圖形，先算 x = 0 與 y = 0 這兩點。', btn:'我算完了，看規律 →', a:'(0, 6) 與 (3, 0)', note:'x = 0 得 y = 6；y = 0 得 x = 3。兩點連線就是圖形，再拿 (1, 4) 檢查：2 + 4 = 6 對。'},
   key:[
     {t:'二元一次方程式的圖形是一條直線', s:'因為每一組解都是一個點，排起來就成線。'},
     {t:'找兩點就能畫：x = 0 找一點、y = 0 找一點', s:'這兩點叫截距，最好算。'},
@@ -1475,6 +1519,7 @@ D['2-4-1'] = {
 D['2-4-2'] = {
   book:'第 2 冊', ch:'第 4 章 一元一次不等式', ver:'翰林（主）｜康軒、南一節次不同',
   name:'解一元一次不等式及其應用', sub:'跟方程式一樣解，只有一個例外',
+  try:{q:'解 −2x + 5 > 11', btn:'我算完了，看規律 →', a:'x < −3', note:'先移項：−2x > 6，兩邊同除以 −2 時不等號要反過來，得到 x < −3。'},
   key:[
     {t:'移項、加減，跟解方程式完全一樣', s:'不等式兩邊同時加減，方向不變。'},
     {t:'乘或除「負數」時，不等號要反過來', s:'這是最容易忘的一條。'},
@@ -1701,6 +1746,7 @@ D['3-2-1'] = {
 D['3-2-2'] = {
   book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理', ver:'翰林（主）｜康軒、南一節次不同',
   name:'根式的運算', sub:'同類的根才能加，乘除就整包放進去',
+  try:{q:'① 3√2 + 5√2　② √2 × √8　③ 把 2/√3 有理化', btn:'我算完了，看規律 →', a:'① 8√2　② 4　③ 2√3/3', note:'同類的根才能加減；乘除整包放進同一個根號（√16 = 4）；分母有根號就上下同乘。'},
   key:[
     {t:'加減：根號裡一樣才能合，像同類項', s:'3√2 + 5√2 = 8√2；√2 + √3 不能合。'},
     {t:'乘除：整包放進同一個根號', s:'√a × √b = √(ab)，√a ÷ √b = √(a/b)。'},
@@ -1837,6 +1883,7 @@ D['3-3-1'] = {
 D['3-3-2'] = {
   book:'第 3 冊', ch:'第 3 章 因式分解', ver:'翰林（主）｜康軒、南一節次不同',
   name:'利用十字交乘法因式分解', sub:'湊出中間那一項',
+  try:{q:'分解 x² + 5x + 6 與 x² − x − 6', btn:'我算完了，看規律 →', a:'(x+2)(x+3) 與 (x−3)(x+2)', note:'找兩數相乘得常數項、相加得一次項係數：2 與 3（積 6、和 5）；−3 與 2（積 −6、和 −1）。'},
   key:[
     {t:'找兩個數：相乘等於常數項、相加等於一次項係數', s:'x² + 5x + 6 → 2 和 3。'},
     {t:'常數項是負的，兩個數一正一負', s:'相加要對，正負別弄反。'},
@@ -1883,6 +1930,7 @@ D['3-3-2'] = {
 D['3-4-1'] = {
   book:'第 3 冊', ch:'第 4 章 一元二次方程式', ver:'翰林（主）｜康軒、南一節次不同',
   name:'因式分解法解一元二次方程式', sub:'兩個括號相乘等於 0',
+  try:{q:'解 x² − 5x = 0 與 x² − 5x + 6 = 0', btn:'我算完了，看規律 →', a:'x = 0 或 5；x = 2 或 3', note:'第一題提出 x：x(x − 5) = 0，所以 x = 0 或 5（不能兩邊同除 x，會少一個解）；第二題分解成 (x−2)(x−3) = 0。'},
   key:[
     {t:'先整理成「一邊是 0」，再因式分解', s:'沒整理就分解，一定漏解。'},
     {t:'A × B = 0，代表 A = 0 或 B = 0', s:'這是整章最關鍵的一句話。'},
@@ -1929,6 +1977,7 @@ D['3-4-1'] = {
 D['3-4-2'] = {
   book:'第 3 冊', ch:'第 4 章 一元二次方程式', ver:'翰林（主）｜康軒、南一節次不同',
   name:'配方法與公式解', sub:'分解不出來，就把它配成完全平方',
+  try:{q:'用配方法解 x² + 6x − 7 = 0', btn:'我算完了，看規律 →', a:'x = 1 或 −7', note:'x² + 6x = 7，兩邊加 9：(x + 3)² = 16，x + 3 = ±4，得 x = 1 或 −7。'},
   key:[
     {t:'配方三步：係數化 1、加一半平方、寫成平方', s:'x² + 6x → (x+3)² − 9。'},
     {t:'加的數是「一次項係數一半的平方」', s:'6 的一半是 3，平方是 9。'},
@@ -2112,6 +2161,7 @@ D['4-1-1'] = {
 D['4-1-2'] = {
   book:'第 4 冊', ch:'第 1 章 數列與級數', ver:'翰林（主）｜康軒、南一節次不同',
   name:'等差級數', sub:'頭尾配對，一次加完',
+  try:{q:'1 + 3 + 5 + … + 19（共 10 項）等於多少？', btn:'我算完了，看規律 →', a:'100', note:'頭尾配對：(1+19)、(3+17)…每對都是 20，共 5 對 = 100。也就是 Sₙ = n(a₁+aₙ) ÷ 2 = 10 × 20 ÷ 2。'},
   key:[
     {t:'級數就是「把數列加起來」', s:'Sₙ = a₁ + a₂ + … + aₙ。'},
     {t:'頭尾相加都一樣，所以 Sₙ = n(a₁ + aₙ) ÷ 2', s:'像梯形面積：(上底＋下底)×高÷2。'},
@@ -2293,6 +2343,7 @@ D['4-3-1'] = {
 D['4-3-2'] = {
   book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
   name:'基本的尺規作圖', sub:'只有圓規和直尺，也能畫得很準',
+  try:{q:'給你一條線段 AB，只用圓規和直尺，怎麼畫出它的中垂線？先自己試一次。', btn:'我算完了，看規律 →', a:'以 A、B 為圓心，取「大於 AB 一半」的同一個半徑各畫一弧，兩弧交於上下兩點，把兩點連起來就是中垂線。', note:'關鍵是同一個半徑、而且要大於 AB 的一半，半徑太小兩弧碰不到。'},
   key:[
     {t:'尺規作圖只能用「沒有刻度的直尺」和圓規', s:'不能用尺量長度。'},
     {t:'作中垂線：以兩端點為圓心，同半徑畫弧交兩點，連線', s:'半徑要大於一半，否則弧不會交。'},
@@ -2611,6 +2662,7 @@ D['4-4-3'] = {
 D['5-1-1'] = {
   book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
   name:'連比', sub:'三個一起比，中間那個要對齊',
+  try:{q:'a : b = 2 : 3，b : c = 4 : 5，求 a : b : c', btn:'我算完了，看規律 →', a:'8 : 12 : 15', note:'b 在前一個比是 3、後一個是 4，取最小公倍數 12：2:3 放大 4 倍變 8:12；4:5 放大 3 倍變 12:15。'},
   key:[
     {t:'連比 a : b : c 是三個量的相對大小', s:'不是三個分數相加。'},
     {t:'兩個比接起來，共同項要調成一樣', s:'x:y = 2:3、y:z = 4:5 → y 調成 12。'},
@@ -2884,6 +2936,7 @@ D['5-2-2'] = {
 D['5-3-1'] = {
   book:'第 5 冊', ch:'第 3 章 推理證明與三角形的心', ver:'翰林（主）｜康軒、南一節次不同',
   name:'推理證明', sub:'從已知走到結論，每一步都要有理由',
+  try:{q:'已知：兩直線被一直線所截，同位角相等。求證：這兩直線平行。先試著寫出已知、過程、結論三段。', btn:'我算完了，看規律 →', a:'假設兩線不平行，則必相交成三角形；三角形的外角大於不相鄰的內角，與同位角相等矛盾，故兩線平行。', note:'證明的骨架就是三段：已知 → 推理 → 結論，每一步都要說得出理由（這裡用的是反證法）。'},
   key:[
     {t:'證明三段：已知、推理過程、結論', s:'每一行都要寫「為什麼」。'},
     {t:'常用理由：定義、性質、已知條件、之前證過的定理', s:'不能寫「看起來就是」。'},
@@ -3024,6 +3077,7 @@ D['6-1-1'] = {
 D['6-1-2'] = {
   book:'第 6 冊', ch:'第 1 章 二次函數', ver:'翰林（主）｜康軒、南一節次不同',
   name:'配方法與二次函數', sub:'配方就是把頂點找出來',
+  try:{q:'把 y = x² − 4x + 1 配方，找出頂點和對稱軸。', btn:'我算完了，看規律 →', a:'y = (x−2)² − 3，頂點 (2, −3)，對稱軸 x = 2', note:'x² − 4x 要加 4 才配成 (x−2)²，加了要還回去：y = (x−2)² − 4 + 1。'},
   key:[
     {t:'y = ax² + bx + c 配方後，頂點是 (−b/2a, (4ac−b²)/4a)', s:'記不住就現場配一次。'},
     {t:'對稱軸 x = −b ÷ (2a)', s:'這條最短，先記這個。'},
@@ -3070,6 +3124,7 @@ D['6-1-2'] = {
 D['6-1-3'] = {
   book:'第 6 冊', ch:'第 1 章 二次函數', ver:'翰林（主）｜康軒、南一節次不同',
   name:'二次函數的應用問題', sub:'問「最多、最少」就是找頂點',
+  try:{q:'一條 20 公尺的繩子圍成長方形，長 x、寬 10 − x。x 是多少時面積最大？', btn:'我算完了，看規律 →', a:'x = 5（圍成正方形），面積 25', note:'面積 = x(10 − x) = −x² + 10x，配方成 −(x−5)² + 25，x = 5 時最大 25。'},
   key:[
     {t:'題目問最大或最小，就是找頂點', s:'不是找兩端點。'},
     {t:'先列出函數，再看開口方向決定是最大還是最小', s:'a < 0 有最大值。'},
@@ -3799,7 +3854,7 @@ function bookCards(){
       '<div class="bn">'+b.name+'</div>'+
       '<div class="bg">'+b.grade+'</div>'+
       '<div class="bt">'+b.chs.map(function(c){ return c.name; }).slice(0,2).join('、')+
-        (b.chs.length>2?' 等 '+b.chs.length+' 章':'')+'</div>'+
+        (b.chs.length>2?'（共 '+b.chs.length+' 章）':'')+'</div>'+
       '<div class="bar"><i style="width:'+pct.toFixed(0)+'%"></i></div>'+
       '<div class="bmeta"><span>'+(st.ready===st.total? st.total+' 節' : '開放 '+st.ready+' / '+st.total+' 節')+'</span><span>'+(function(){
           var r=0,w=0;
@@ -3908,7 +3963,7 @@ function renderLesson(id){
     '<a class="right" href="#'+(next?'/L/'+next.id:'/home')+'">'+(next?'下一關 →':'回地圖 →')+
     '<small>'+(next?next.sec.name:'地圖')+'</small></a></div>';
 
-  return '<div class="wrap" data-lesson="'+id+'">'+
+  return '<div class="wrap" data-b="'+bookIdx(L.book)+'" data-lesson="'+id+'">'+
     '<div class="crumb"><a href="#/home">🗺️ 總覽</a> ／ '+
       '<a href="#/b/'+bookIdx(L.book)+'">'+L.book+'</a> ／ '+L.ch+'</div>'+
     '<div class="lv"><span class="no">'+L.book+' ・ '+L.ch+'</span>'+
@@ -4111,8 +4166,14 @@ function paintTabbar(h){
     if(LESSONS[lid]) cur = bookIdx(LESSONS[lid].book);
   }
   var items = [{h:'#/home', i:'🗺️', t:'總覽'}];
-  var inBook = (h.indexOf('#/b/') === 0 || h.indexOf('#/L/') === 0);
-  if(inBook){
+  var lid0 = (h.indexOf('#/L/') === 0) ? h.slice(4) : null;
+  if(lid0){
+    var oi = orderOf(lid0);
+    var pv = oi>0 ? ALL[oi-1] : null;
+    var nx = (oi>=0 && oi<ALL.length-1) ? ALL[oi+1] : null;
+    items.push({h: pv?'#/L/'+pv.id:'#/home', i:'◀', t: pv?'上一關':'回地圖'});
+    items.push({h: nx?'#/L/'+nx.id:'#/home', i:'▶', t: nx?'下一關':'到底了'});
+  } else if(h.indexOf('#/b/') === 0){
     items.push({h:'#/b/'+cur, i:'📚', t:'第 '+cur+' 冊'});
     items.push({h:'#/b/'+(cur<6?cur+1:1), i:'➡️', t:'下一冊'});
   } else if(h.indexOf('#/home') !== 0){
@@ -4194,6 +4255,14 @@ function quizPool(scope){
   });
   return pool;
 }
+function quizPoolCh(chid){
+  var pool = [];
+  ALL.forEach(function(x){
+    var L = LESSONS[x.id]; if(!L || !L.quiz || x.ch.id !== chid) return;
+    L.quiz.forEach(function(q){ pool.push({id:x.id, q:q.q, o:q.o, a:q.a, nm:L.name}); });
+  });
+  return pool;
+}
 function shuffle(a){
   for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
   return a;
@@ -4207,12 +4276,24 @@ function renderExamMode(){
     '<div class="pgh">📝 段考模式 <em>20 題・20 分鐘</em></div>'+
     '<p style="font-size:.82rem;font-weight:700;color:var(--soft);line-height:1.7;margin:.2rem 0 .4rem">選一個範圍，隨機抽 20 題。交卷會批改給分，答錯的自動進錯題本。</p>'+
     btns+
-    '<button class="bigbtn" type="button" onclick="startExam(0)">🎲 六冊混合出題</button></div>';
+    '<button class="bigbtn" type="button" onclick="startExam(0)">🎲 六冊混合出題</button>'+
+    '<details class="exch"><summary>📖 或只考某一章</summary>'+
+      BOOKS.map(function(b,bi){
+        return '<div class="exch-b"><div class="exch-t">'+b.name+'</div>'+
+          b.chs.map(function(c){
+            var n = ALL.filter(function(x){ return x.ch.id===c.id; }).length;
+            return '<button class="exch-i" type="button" onclick="startExam(0,\''+c.id+'\')">'+c.name+
+              '<em>'+n+' 節</em></button>';
+          }).join('')+'</div>';
+      }).join('')+
+    '</details></div>';
 }
-window.startExam = function(scope){
-  var pool = shuffle(quizPool(scope||0).slice());
+window.startExam = function(scope, chid){
+  var raw = chid ? quizPoolCh(chid) : quizPool(scope||0);
+  var pool = shuffle(raw.slice());
   if(pool.length < 5){ alert('這個範圍的題目還不夠。'); return; }
   EXAM.list = pool.slice(0, Math.min(20, pool.length));
+  EXAM.ch = chid || null;
   EXAM.pick = EXAM.list.map(function(){ return null; });
   EXAM.left = 20*60; EXAM.scope = scope||0;
   if(EXAM.timer) clearInterval(EXAM.timer);
