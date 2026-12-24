@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>王元數學大冒險</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.92em' font-size='88'>🦕</text></svg>">
 <style>
 :root{
   --cream:#fdf9f1; --ink:#3b3550; --soft:#6f6885; --faint:#a49db6;
@@ -259,9 +260,9 @@ pre.calc{background:#fbf9ff;border:1px solid #efe6fa;border-radius:12px;padding:
 .pager a small{display:block;font-size:.66rem;color:var(--faint);font-weight:700;overflow-wrap:anywhere;line-height:1.35}
 .pager a.right{text-align:right}
 
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);
+.cont{display:flex;align-items:center;gap:.7rem;background:linear-gradient(135deg,#7c5cff,#5b3fd6);color:#fff;border-radius:16px;padding:.7rem .9rem;text-decoration:none;margin:.9rem 0 0;box-shadow:0 8px 20px rgba(92,63,214,.22)} .cont b{display:block;font-size:.97rem;font-weight:900;color:#fff} .cont em{display:block;font-style:normal;font-size:.72rem;opacity:.85;margin-top:.15rem} .cont .c-ic{width:2.1rem;height:2.1rem;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:.8rem;flex:none} .cont .c-go{margin-left:auto;opacity:.8;flex:none} .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);
   border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar-in{max-width:900px;margin:0 auto;display:flex;justify-content:center}
+.tabbar-in{max-width:1040px;margin:0 auto;display:flex;justify-content:center}
 .tabbar a{flex:1;max-width:130px;text-align:center;padding:.45rem .15rem .5rem;font-size:.62rem;font-weight:800;
   color:var(--faint);display:flex;flex-direction:column;gap:.1rem;line-height:1.3}
 .tabbar a .i{font-size:1.05rem;line-height:1.2}
@@ -269,8 +270,7 @@ pre.calc{background:#fbf9ff;border:1px solid #efe6fa;border-radius:12px;padding:
 
 footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padding:.8rem 0 1.4rem;line-height:1.9}
 
-@media(min-width:1000px){
-  .wrap{max-width:940px}
+@media(min-width:1000px){   .wrap{max-width:1040px}
   .mis-c p,.tryit-body p,.ex .step,.tea .row{font-size:.95rem;line-height:1.95}
   .key .t{font-size:1rem}
 }
@@ -377,7 +377,7 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .bkcard:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
 .bkcard .bn{font-size:.66rem;font-weight:900;color:var(--c);letter-spacing:.08em;margin-top:.2rem}
 .bkcard .bg{font-size:.63rem;font-weight:700;color:var(--faint);margin-top:.05rem}
-.bkcard .bt{font-size:.98rem;font-weight:900;line-height:1.32;margin:.35rem 0 .5rem;min-height:2.6em}
+.bkcard .bt{font-size:.98rem;font-weight:900;line-height:1.32;margin:.35rem 0 .5rem;min-height:2.64em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bkcard .bar{height:6px;background:#f3eee6;border-radius:999px;overflow:hidden}
 .bkcard .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:999px;transition:width .5s ease}
 .bkcard .bmeta{display:flex;justify-content:space-between;font-size:.63rem;font-weight:800;color:var(--faint);margin-top:.3rem}
@@ -438,7 +438,7 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 <body>
 
 <header class="tb"><div class="tb-in">
-  <div class="logo"><span class="dino">🦕</span><span>王元數學大冒險</span><small>108 課綱</small></div>
+  <div class="logo"><span class="dino">🦕</span><span>王元數學大冒險</span></div>
   <span class="starpill">⭐ <span id="starTotal">0</span></span>
 </div></header>
 
@@ -446,7 +446,7 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 <nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
 
 <script>
-/* ===== 冊 / 章 / 節 結構（108 課綱，翰林版） ===== */
+/* ===== 冊 / 章 / 節 結構 ===== */
 var BOOKS = [
   { id:'b1', name:'第 1 冊', grade:'七年級上學期',
     chs:[
@@ -3798,8 +3798,8 @@ function bookCards(){
       '<span class="go">›</span>'+
       '<div class="bn">'+b.name+'</div>'+
       '<div class="bg">'+b.grade+'</div>'+
-      '<div class="bt">'+b.chs.map(function(c){ return c.name; }).slice(0,3).join('、')+
-        (b.chs.length>3?'…':'')+'</div>'+
+      '<div class="bt">'+b.chs.map(function(c){ return c.name; }).slice(0,2).join('、')+
+        (b.chs.length>2?' 等 '+b.chs.length+' 章':'')+'</div>'+
       '<div class="bar"><i style="width:'+pct.toFixed(0)+'%"></i></div>'+
       '<div class="bmeta"><span>'+(st.ready===st.total? st.total+' 節' : '開放 '+st.ready+' / '+st.total+' 節')+'</span><span>'+(function(){
           var r=0,w=0;
@@ -3824,6 +3824,12 @@ window.doFind = function(v){
     return '<a href="#/L/'+x.id+'">'+x.id+'　'+x.sec.name+'<s>'+x.book.name+' ・ '+x.ch.name+'</s></a>';
   }).join('') + (hits.length>8 ? '<div class="none">還有 '+(hits.length-8)+' 筆，再打精確一點。</div>' : '');
 };
+function contCard(){
+  var t=null;
+  for(var i=0;i<ALL.length;i++){ if((stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } }
+  if(!t) return '<a class="cont" href="#/exam"><span class="c-ic">🏆</span><div><b>63 關全拿滿星了！</b><em>去段考模式驗收一下</em></div><span class="c-go">›</span></a>';
+  return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">▶</span><div><b>繼續上次：'+t.sec.name+'</b><em>'+t.book.name+' ・ '+t.ch.name+'</em></div><span class="c-go">›</span></a>';
+}
 function renderHome(){
   var d = doneCount(), pct = ALL.length ? (d/ALL.length*100) : 0;
   var totalReady = Object.keys(LESSONS).length;
@@ -3831,6 +3837,7 @@ function renderHome(){
     '<div class="hero"><span class="dino">🦕</span><h1>歡迎來到<br><em>王元數學大冒險</em></h1>'+
       '<p>六冊 '+ALL.length+' 關全部開放了。選一冊開始。</p></div>'+
     '<div class="findbox"><input id="findIn" type="search" placeholder="🔍 找單元，例如：平方差、圓周角、因式分解" autocomplete="off" oninput="doFind(this.value)"><div id="findOut"></div></div>'+
+    contCard()+
     '<div class="pgbox"><div class="lab"><span>整趟冒險進度</span><span id="pgTxt">'+d+' / '+ALL.length+' 關</span></div>'+
       '<div class="track"><i id="pgBar" style="width:'+pct.toFixed(1)+'%"></i></div>'+
       '<button class="sync-btn" type="button" onclick="syncToggle()">🔄 換手機？用進度碼接續</button>'+
@@ -3848,7 +3855,7 @@ function renderHome(){
     '</div>'+
     '<div class="bkhead">📚 六冊分區<em>點一冊進去</em></div>'+
     '<div class="bkgrid">'+bookCards()+'</div>'+
-    '<footer>章節依 108 課綱（翰林版）編排，共 '+ALL.length+' 關<br>例題自編，講義頁碼題號一律標「未提供」</footer></div>';
+    '';
 }
 
 function renderBook(bi){
@@ -3879,7 +3886,7 @@ function renderBook(bi){
       '<div class="st">⭐ '+st.got+' 顆星</div></div>'+
     chs+
     '<div class="bknav">'+prev+next+'</div>'+
-    '<footer>'+b.name+'・章節依 108 課綱（翰林版）</footer></div>';
+    '</div>';
 }
 
 function bookIdx(name){ for(var i=0;i<BOOKS.length;i++) if(BOOKS[i].name===name) return i+1; return 1; }
