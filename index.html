@@ -4435,13 +4435,70 @@ function renderWrong(){
 
 /* ---------- 考試模式 ---------- */
 var EXAM = {list:[], pick:[], timer:null, left:0, scope:0};
+function numVal(s){
+  var t = String(s).replace(/[\u2212\u2013\u2014]/g,'-').replace(/\s/g,'');
+  if(/^-?\d+(\.\d+)?$/.test(t)) return parseFloat(t);
+  var m = t.match(/^(-?\d+)\/(\d+)$/); if(m) return parseInt(m[1],10)/parseInt(m[2],10);
+  return null;
+}
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=b; b=a%b; a=t; } return a||1; }
+function fracStr(n,d){
+  if(d<0){ n=-n; d=-d; }
+  var g=gcd(n,d); n=n/g; d=d/g;
+  return n+'/'+d;
+}
+function fourOpts(q){
+  var o = q.o.slice(), a = q.a;
+  if(o.length >= 4) return {o:o, a:a};
+  var correct = String(o[a]);
+  var cv = numVal(correct);
+  var usedV = o.map(numVal).filter(function(v){ return v !== null; });
+  var usedS = o.map(function(x){ return String(x).replace(/\s/g,'').replace(/[\u2212\u2013\u2014]/g,'-'); });
+  var cands = [];
+  var fm = correct.replace(/[\u2212\u2013\u2014]/g,'-').replace(/\s/g,'').match(/^(-?\d+)\/(\d+)$/);
+  if(fm){
+    var n = parseInt(fm[1],10), d = parseInt(fm[2],10);
+    cands = [fracStr(n+1,d), fracStr(n-1,d), fracStr(n,d+1), fracStr(n+2,d+1), fracStr(d,n), fracStr(n,d-1)];
+  } else if(cv !== null && Math.abs(cv-Math.round(cv)) < 1e-9){
+    cands = [cv+1, cv-1, cv+2, cv*2, cv-2, cv+3].map(function(x){ return String(x).replace('-','\u2212'); });
+  } else if(cv !== null){
+    cands = [cv+0.5, cv-0.5, cv*2, cv/2, cv+1].map(function(x){ return String(Math.round(x*100)/100).replace('-','\u2212'); });
+  } else {
+    var tm = correct.replace(/[\u2212\u2013\u2014]/g,'-').match(/(-?\d+)([\s\S]*)$/);
+    if(tm){
+      var v0 = parseInt(tm[1],10), tail = tm[2];
+      cands = [v0+1, v0-1, v0+2, v0*2].map(function(x){ return String(x).replace('-','\u2212')+tail; });
+    }
+  }
+  var pick = null;
+  for(var i=0;i<cands.length;i++){
+    var c = String(cands[i]).replace(/\s/g,'');
+    if(c.indexOf('/') > 0){
+      var pr = c.split('/');
+      if(gcd(parseInt(pr[0],10),parseInt(pr[1],10)) !== 1 || parseInt(pr[1],10) === 1) continue;
+    }
+    var key = c.replace(/[\u2212\u2013\u2014]/g,'-');
+    if(usedS.indexOf(key) >= 0) continue;
+    var nv = numVal(c);
+    var dup = false;
+    if(nv !== null){ for(var k=0;k<usedV.length;k++){ if(Math.abs(usedV[k]-nv) < 1e-9){ dup = true; break; } } if(cv !== null && Math.abs(cv-nv) < 1e-9) dup = true; }
+    if(dup) continue;
+    pick = c; break;
+  }
+  if(pick === null) pick = '\u4ee5\u4e0a\u7686\u975e';
+  var pos = Math.floor(Math.random()*(o.length+1));
+  o.splice(pos,0,pick);
+  if(pos <= a) a = a + 1;
+  return {o:o, a:a};
+}
 function quizPool(scope){
   var pool = [];
   ALL.forEach(function(x){
     var L = LESSONS[x.id]; if(!L || !L.quiz) return;
     if(scope && bookIdx(L.book) !== scope) return;
     L.quiz.forEach(function(q){
-      pool.push({kind:'mc', id:x.id, q:q.q, o:q.o.slice(), a:q.a, nm:L.name});
+      var f = fourOpts(q);
+      pool.push({kind:'mc', id:x.id, q:q.q, o:f.o, a:f.a, nm:L.name});
     });
   });
   return pool;
@@ -4451,7 +4508,8 @@ function quizPoolCh(chid){
   ALL.forEach(function(x){
     var L = LESSONS[x.id]; if(!L || !L.quiz || x.ch.id !== chid) return;
     L.quiz.forEach(function(q){
-      pool.push({kind:'mc', id:x.id, q:q.q, o:q.o.slice(), a:q.a, nm:L.name});
+      var f = fourOpts(q);
+      pool.push({kind:'mc', id:x.id, q:q.q, o:f.o, a:f.a, nm:L.name});
     });
   });
   return pool;
