@@ -4588,7 +4588,12 @@ window.startExam = function(scope, chid){
   }
   var list = mc.slice(0, wantMC).concat(fill.slice(0, wantFill));
   if(list.length < 5){ alert('這個範圍的題目還不夠，換個範圍試試。'); return; }
-  list = shuffle(list);
+  var mix = [], pi = 0, qi = 0;
+  while(pi < wantMC || qi < wantFill){
+    if(pi < wantMC) mix.push(mc[pi++]);
+    if(qi < wantFill) mix.push(fill[qi++]);
+  }
+  list = mix;
   EXAM.list = list;
   EXAM.diff = DIFF;
   EXAM.ch = chid || null;
