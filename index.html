@@ -626,6 +626,66 @@ body{padding-bottom:94px;letter-spacing:.005em}
 #app{animation:pgIn .3s ease both}
 @keyframes pgIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v3 視覺整理 ===== */
+.icn{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.soon svg,.isle-h .f svg,.wrap>a svg,.pgh svg,.crumb svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cont .c-ic svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:900px}
+.icn svg{width:1.06em;height:1.06em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mis-h .ic svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pgh .icn{color:#7c5cff}
+.quick a .icn{width:1.9rem;height:1.9rem;border-radius:11px;background:linear-gradient(135deg,#f3edff,#fbf9ff);
+  box-shadow:inset 0 0 0 1.5px #e7ddfb;color:#7c5cff;font-size:1rem}
+.quick a:nth-child(1) .icn{color:#2f9e74;background:linear-gradient(135deg,#e9f9f1,#fbfffd);box-shadow:inset 0 0 0 1.5px #cdefdd}
+.quick a:nth-child(2) .icn{color:#5b3fd6}
+.quick a:nth-child(3) .icn{color:#c08a00;background:linear-gradient(135deg,#fff7e0,#fffdf6);box-shadow:inset 0 0 0 1.5px #ffe8b8}
+.quick a:nth-child(4) .icn{color:#2b6fb8;background:linear-gradient(135deg,#eaf3ff,#fbfdff);box-shadow:inset 0 0 0 1.5px #cfe2fa}
+.quick a{line-height:1.1;gap:.42rem}
+.quick a>span{white-space:nowrap}
+.quick a b{flex:none;white-space:nowrap}
+.quick a .icn{width:1.85rem;height:1.85rem;font-size:.95rem}
+.bkhead .icn{color:#7c5cff}
+.crumb .icn,.pgh .icn{align-self:center}
+.crumb a{display:inline-flex;align-items:center;gap:.28rem}
+.findbox .f-ic{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:#a89ec4;
+  display:flex;align-items:center;font-size:1rem;pointer-events:none}
+.findbox .f-ic svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.findbox input{padding-left:2.35rem}
+.hero .hero-ico{width:5.2rem;height:5.2rem;border-radius:50%;object-fit:cover;display:block;margin:0 auto .35rem;
+  border:3px solid #ffe2a8;background:#fff;box-shadow:0 10px 24px rgba(245,185,60,.28)}
+/* 空狀態卡片 */
+.emptyc{background:#fff;border:2px dashed #e3d8f7;border-radius:18px;padding:1.5rem 1rem;text-align:center;margin:.4rem 0 .9rem}
+.emptyc .eic{width:3rem;height:3rem;border-radius:50%;margin:0 auto .6rem;display:grid;place-items:center;
+  background:linear-gradient(135deg,#f4efff,#fdfbff);color:#8b74d6;box-shadow:inset 0 0 0 1.5px #e6dcfa}
+.emptyc .eic svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.emptyc b{display:block;font-size:.95rem;color:var(--ink);margin-bottom:.25rem}
+.emptyc p{font-size:.8rem;color:var(--faint);font-weight:700;margin:0 0 .85rem;line-height:1.7}
+.emptyc .erow{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.emptyc .erow a{padding:.5rem .95rem;border-radius:12px;font-size:.82rem;font-weight:900;text-decoration:none}
+.emptyc .erow a.p{background:linear-gradient(135deg,#7c5cff,#5b3fd6);color:#fff;box-shadow:0 6px 16px rgba(91,63,214,.24)}
+.emptyc .erow a.s{background:#fff;color:#5b3fd6;box-shadow:inset 0 0 0 2px #e3d8f7}
+/* 考試中：收起導覽，避免誤觸 */
+body.examing .tabbar,body.examing .topnav{display:none!important}
+body.examing{padding-bottom:1.2rem!important}
+/* 桌機：導覽放頁首 */
+.topnav{display:none}
+@media(min-width:900px){
+  .tabbar{display:none!important}
+  body{padding-bottom:0}
+  .topnav{display:flex;align-items:center;gap:.12rem;margin-left:auto}
+  .topnav a,.topnav .snd{display:inline-flex;align-items:center;gap:.34rem;background:none;border:0;font-family:inherit;
+    cursor:pointer;text-decoration:none;color:#8b849c;font-size:.8rem;font-weight:900;padding:.44rem .72rem;border-radius:11px;
+    transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+  .topnav a svg,.topnav .snd svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .topnav a:hover,.topnav .snd:hover{background:#f6f2ff;color:#5b3fd6}
+  .topnav a.act{color:#5b3fd6;background:linear-gradient(135deg,#efe8ff,#faf7ff);box-shadow:inset 0 0 0 1.5px #ded1ff}
+  .topnav .snd .on{color:#22a06b}
+  .topnav .snd #muteIc2{display:inline-flex}
+  .tb-in{max-width:900px}
+  .starpill{margin-left:.6rem}
+}
+
 
 </style>
 </head>
@@ -633,6 +693,7 @@ body{padding-bottom:94px;letter-spacing:.005em}
 
 <header class="tb"><div class="tb-in">
   <div class="logo"><img class="lg-ico" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAClFBMVEX7+fb57Nv7+fT5xKcEAwL4wy8ZGBf2uJkqJiX0qoz1vqH+07ZORkTYKy03NDP0uyj6+PX88N1IOTXu6uT6+PUlGxj6+PXZ1tJqWE7piGxYVlTQp5H6+PXUiROOeW2siXeYlZF5d3OMiIPckxXlKy/kmhdPQjzpMTNzZFlqaGaJFxzjY1koIRyymIn6+PUtBwi4tbHKyMXv2sjMxLiNaFhzFRirqaXslHf4yUvSemPppBzHm4XbMTGtpJrUiXKQHSHbs5shHiByBw+NWEpoRTuWJCfpqiOTgnbIua7JGyXVWk7GdQv31G1NFBWMCxSGbWC2GSL0bGL52oxMCg21KSvWZVDSclytaFbueWb2uh3+6nj55K4eHiBqTUGySUSzdhqseGbTpjDpnYJoRRWMODCOWBOykH3VlHpvNTHImSr6+PVMKyhvWyqRYhmoZxL/0TT92FI/QEBdRBOPRwmaQjOSdzGEdUWqFh7hfV3hnSP8548dICA9NhxDKw5JMRNGP0BaUzRcXmBdYWB/JyZ+cUOEOwCEYyGdnaCcoJ65Pz2+QT+vcFyzji69wL3CSUXFiSLFr2HJrKDRvHHPwW3mHynhXlXgjhXroH7zyHf/xJ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2HfuvAAAA3HRSTlMA//7/////////////////zP///0j/if//////sv//////////////////////J///////////////////////////////////////////////////////////////////////////////f///////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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"><span>王元數學大冒險</span></div>
+  <nav class="topnav" id="topnav"></nav>
   <span class="starpill">⭐ <span id="starTotal">0</span></span>
 </div></header>
 
@@ -640,6 +701,7 @@ body{padding-bottom:94px;letter-spacing:.005em}
 <nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
 
 <script>
+var LGICO = (document.querySelector('.logo .lg-ico')||{}).src || '';
 /* ===== 冊 / 章 / 節 結構 ===== */
 var BOOKS = [
   { id:'b1', name:'第 1 冊', grade:'七年級上學期',
@@ -756,7 +818,7 @@ var D = {};
 
 /* ================= 第 1 冊 ================= */
 D['1-1-1'] = {
-  book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 1 章 數與數線',
   name:'正數與負數', sub:'先看溫度計：0 不是最小的數',
   try:{q:'① −3 和 +5，哪一個比較小？　　② |−8| 等於多少？', btn:'我算完了，看規律 →', a:'① −3　② 8', note:'負數在 0 的左邊，越往左越小；絕對值是「離 0 多遠」，永遠不會是負的。'},
   key:[
@@ -796,7 +858,7 @@ D['1-1-1'] = {
 };
 
 D['1-1-2'] = {
-  book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 1 章 數與數線',
   name:'正負數的加減', sub:'先想「往右走還是往左走」',
   try:{q:'① (−4) + (−6)　② (−9) + 5　③ 7 − (−3)', btn:'我算完了，看規律 →', a:'① −10　② −4　③ 10', note:'同號就把數字加起來、符號照抄；異號用大的減小的、跟大的同號；減一個負數等於加正數。'},
   key:[
@@ -836,7 +898,7 @@ D['1-1-2'] = {
 };
 
 D['1-1-3'] = {
-  book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 1 章 數與數線',
   name:'正負數的乘除', sub:'兩個負號會互相抵消',
   key:[
     {t:'同號得正、異號得負', s:'正正得正、負負得正、一正一負得負。'},
@@ -874,7 +936,7 @@ D['1-1-3'] = {
 };
 
 D['1-1-4'] = {
-  book:'第 1 冊', ch:'第 1 章 數與數線', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 1 章 數與數線',
   name:'指數記法與科學記號', sub:'指數是「乘幾次」，不是「乘幾」',
   key:[
     {t:'底數在下面，指數在上面；指數是連乘幾次', s:'2³ = 2×2×2 = 8。'},
@@ -912,7 +974,7 @@ D['1-1-4'] = {
 };
 
 D['1-2-1'] = {
-  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算',
   name:'質因數分解', sub:'一直除質數，除到不能再除',
   key:[
     {t:'質數只被 1 和自己整除；1 不是質數', s:'2、3、5、7、11、13 都是質數。'},
@@ -950,7 +1012,7 @@ D['1-2-1'] = {
 };
 
 D['1-2-2'] = {
-  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算',
   name:'最大公因數與最小公倍數', sub:'公因數取小、公倍數取大',
   key:[
     {t:'最大公因數：只取「兩邊都有」的質因數，次方取小的', s:'像是兩人的共同點。'},
@@ -988,7 +1050,7 @@ D['1-2-2'] = {
 };
 
 D['1-2-3'] = {
-  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算',
   name:'分數的加減運算', sub:'分母不同，先通分',
   key:[
     {t:'同分母：分子加減，分母不動', s:'分母是「單位」，不能跟著加。'},
@@ -1026,7 +1088,7 @@ D['1-2-3'] = {
 };
 
 D['1-2-4'] = {
-  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算',
   name:'分數的乘除運算與指數律', sub:'除法就是乘上倒數',
   key:[
     {t:'分數相乘：分子乘分子、分母乘分母', s:'可以先約分再乘，數字比較小。'},
@@ -1064,7 +1126,7 @@ D['1-2-4'] = {
 };
 
 D['1-3-1'] = {
-  book:'第 1 冊', ch:'第 3 章 一元一次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 3 章 一元一次方程式',
   name:'式子的運算', sub:'同類項才能合併',
   key:[
     {t:'同類項：字母一樣、次數一樣，才能合', s:'3x 跟 5x 可以，3x 跟 3x² 不行。'},
@@ -1102,7 +1164,7 @@ D['1-3-1'] = {
 };
 
 D['1-3-2'] = {
-  book:'第 1 冊', ch:'第 3 章 一元一次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 3 章 一元一次方程式',
   name:'解一元一次方程式', sub:'移項要變號，兩邊同時做',
   try:{q:'解 3x − 7 = 8，算完把答案代回去檢查。', btn:'我算完了，看規律 →', a:'x = 5', note:'先移項：3x = 8 + 7 = 15，再兩邊同除以 3。代回 3×5 − 7 = 8，成立。'},
   key:[
@@ -1141,7 +1203,7 @@ D['1-3-2'] = {
 };
 
 D['1-3-3'] = {
-  book:'第 1 冊', ch:'第 3 章 一元一次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 1 冊', ch:'第 3 章 一元一次方程式',
   name:'應用問題', sub:'問什麼就設什麼',
   try:{q:'小明今年 12 歲，爸爸 40 歲。幾年後爸爸的年紀會剛好是小明的 2 倍？', btn:'我算完了，看規律 →', a:'16 年後', note:'設 x 年後：(40 + x) = 2(12 + x) → 40 + x = 24 + 2x → x = 16。注意每個人都要加 x。'},
   key:[
@@ -1181,7 +1243,7 @@ D['1-3-3'] = {
 
 /* ================= 第 3 冊 第 1 章（已完成章節，搬進新架構） ================= */
 D['3-1-1'] = {
-  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式', ver:'翰林（主）｜康軒、南一同名',
+  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式',
   name:'乘法公式', sub:'先算三題，公式你自己就發明得出來',
   key:[
     {t:'頭乘頭放前面，尾乘尾放後面，內內外外相加放中間', s:'分配律，最根本的一條。內內是 b×c、外外是 a×d。'},
@@ -1220,7 +1282,7 @@ D['3-1-1'] = {
 };
 
 D['3-1-2'] = {
-  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式', ver:'翰林（主）｜康軒、南一同名',
+  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式',
   name:'多項式的加減', sub:'先叫對名字，才有辦法合併',
   key:[
     {t:'數字看係數、右上角看次數、沒有 x 的叫常數', s:'3x²：係數 3、次數 2。'},
@@ -1258,7 +1320,7 @@ D['3-1-2'] = {
 };
 
 D['3-1-3'] = {
-  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式', ver:'翰林（主）｜康軒、南一同名',
+  book:'第 3 冊', ch:'第 1 章 乘法公式與多項式',
   name:'多項式的乘除', sub:'乘是每個都碰到，除是小學長除法換個字',
   key:[
     {t:'頭乘頭放前面，尾乘尾放後面，內內外外相加放中間', s:'兩項乘兩項直接用這句。(3x+2)(2x−5) → 6x² 在前、−10 在後、中間 −15x 加 4x。'},
@@ -1308,7 +1370,7 @@ D['3-1-3'] = {
    ========================================================= */
 /* ================= 第 2 冊 ================= */
 D['2-1-1'] = {
-  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式',
   name:'二元一次方程式', sub:'兩個未知數，一個式子管不完',
   key:[
     {t:'兩個未知數、次數都一次，就叫二元一次', s:'3x + 2y = 12 是；x² + y = 5 不是。'},
@@ -1353,7 +1415,7 @@ D['2-1-1'] = {
 };
 
 D['2-1-2'] = {
-  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式',
   name:'解二元一次聯立方程式', sub:'想辦法先消掉一個未知數',
   try:{q:'解聯立：x + y = 7、x − y = 1', btn:'我算完了，看規律 →', a:'x = 4、y = 3', note:'兩式相加先消掉 y：2x = 8 → x = 4，代回第一式得 y = 3。代回檢查：4 + 3 = 7、4 − 3 = 1。'},
   key:[
@@ -1400,7 +1462,7 @@ D['2-1-2'] = {
 };
 
 D['2-1-3'] = {
-  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 1 章 二元一次聯立方程式',
   name:'應用問題', sub:'有兩個不知道的，就設兩個 x、y',
   try:{q:'雞兔同籠，共 10 隻、腳共 28 隻。雞幾隻、兔幾隻？', btn:'我算完了，看規律 →', a:'雞 6 隻、兔 4 隻', note:'設雞 x、兔 y：x + y = 10、2x + 4y = 28。把 y = 10 − x 代入：2x + 40 − 4x = 28 → x = 6、y = 4。'},
   key:[
@@ -1447,7 +1509,7 @@ D['2-1-3'] = {
 };
 
 D['2-2-1'] = {
-  book:'第 2 冊', ch:'第 2 章 直角坐標與二元一次方程式的圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 2 章 直角坐標與二元一次方程式的圖形',
   name:'直角坐標平面', sub:'先左右、再上下',
   key:[
     {t:'寫法是 (x, y)：先水平、再垂直', s:'x 是橫的，y 是縱的，順序不能顛倒。'},
@@ -1492,7 +1554,7 @@ D['2-2-1'] = {
 };
 
 D['2-2-2'] = {
-  book:'第 2 冊', ch:'第 2 章 直角坐標與二元一次方程式的圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 2 章 直角坐標與二元一次方程式的圖形',
   name:'二元一次方程式的圖形', sub:'所有解排起來，剛好是一條直線',
   try:{q:'畫 2x + y = 6 的圖形，先算 x = 0 與 y = 0 這兩點。', btn:'我算完了，看規律 →', a:'(0, 6) 與 (3, 0)', note:'x = 0 得 y = 6；y = 0 得 x = 3。兩點連線就是圖形，再拿 (1, 4) 檢查：2 + 4 = 6 對。'},
   key:[
@@ -1539,7 +1601,7 @@ D['2-2-2'] = {
 };
 
 D['2-3-1'] = {
-  book:'第 2 冊', ch:'第 3 章 比例', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 3 章 比例',
   name:'比例式', sub:'交叉相乘，一次解決',
   key:[
     {t:'a : b = c : d 就是 a/b = c/d', s:'比寫成斜線，比較好算。'},
@@ -1584,7 +1646,7 @@ D['2-3-1'] = {
 };
 
 D['2-3-2'] = {
-  book:'第 2 冊', ch:'第 3 章 比例', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 3 章 比例',
   name:'正比與反比', sub:'一起大，還是你大我小',
   key:[
     {t:'正比：y = kx，一個變大另一個跟著大', s:'y ÷ x 固定，圖形是過原點的直線。'},
@@ -1629,7 +1691,7 @@ D['2-3-2'] = {
 };
 
 D['2-4-1'] = {
-  book:'第 2 冊', ch:'第 4 章 一元一次不等式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 4 章 一元一次不等式',
   name:'一元一次不等式的解與圖示', sub:'答案是一個範圍，不是一個數',
   key:[
     {t:'不等式用 >、<、≥、≤ 表示大小關係', s:'≥ 是「大於或等於」，含等號。'},
@@ -1674,7 +1736,7 @@ D['2-4-1'] = {
 };
 
 D['2-4-2'] = {
-  book:'第 2 冊', ch:'第 4 章 一元一次不等式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 4 章 一元一次不等式',
   name:'解一元一次不等式及其應用', sub:'跟方程式一樣解，只有一個例外',
   try:{q:'解 −2x + 5 > 11', btn:'我算完了，看規律 →', a:'x < −3', note:'先移項：−2x > 6，兩邊同除以 −2 時不等號要反過來，得到 x < −3。'},
   key:[
@@ -1720,7 +1782,7 @@ D['2-4-2'] = {
 };
 
 D['2-5-1'] = {
-  book:'第 2 冊', ch:'第 5 章 統計圖表與統計數據', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 5 章 統計圖表與統計數據',
   name:'統計圖表', sub:'圖會說話，但要看得懂它在說什麼',
   key:[
     {t:'長條圖比大小，圓餅圖看比例', s:'圓餅圖每塊的角度 = 百分比 × 360°。'},
@@ -1765,7 +1827,7 @@ D['2-5-1'] = {
 };
 
 D['2-5-2'] = {
-  book:'第 2 冊', ch:'第 5 章 統計圖表與統計數據', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 2 冊', ch:'第 5 章 統計圖表與統計數據',
   name:'平均數、中位數與眾數', sub:'三個代表值，各有各的用途',
   key:[
     {t:'平均數 = 總和 ÷ 個數', s:'最常用，但容易被極端值拉走。'},
@@ -1810,7 +1872,7 @@ D['2-5-2'] = {
 };
 
 D['2-6-1'] = {
-  book:'第 2 冊', ch:'第 6 章 生活中的幾何', ver:'翰林（主）｜114 學年度自七上移入',
+  book:'第 2 冊', ch:'第 6 章 生活中的幾何',
   name:'垂直、線對稱與三視圖', sub:'對摺會重合，就是線對稱',
   key:[
     {t:'對稱軸是摺線：對摺後兩邊完全重合', s:'對稱點的連線會被對稱軸垂直平分。'},
@@ -1856,7 +1918,7 @@ D['2-6-1'] = {
 
 /* ================= 第 3 冊（續） ================= */
 D['3-2-1'] = {
-  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理',
   name:'二次方根的意義', sub:'平方還原：什麼數平方會變它',
   key:[
     {t:'√a 就是「平方等於 a 的正數」', s:'√9 = 3，因為 3² = 9。'},
@@ -1901,7 +1963,7 @@ D['3-2-1'] = {
 };
 
 D['3-2-2'] = {
-  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理',
   name:'根式的運算', sub:'同類的根才能加，乘除就整包放進去',
   try:{q:'① 3√2 + 5√2　② √2 × √8　③ 把 2/√3 有理化', btn:'我算完了，看規律 →', a:'① 8√2　② 4　③ 2√3/3', note:'同類的根才能加減；乘除整包放進同一個根號（√16 = 4）；分母有根號就上下同乘。'},
   key:[
@@ -1948,7 +2010,7 @@ D['3-2-2'] = {
 };
 
 D['3-2-3'] = {
-  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 2 章 二次方根與畢氏定理',
   name:'畢氏定理', sub:'兩股平方和等於斜邊平方',
   key:[
     {t:'直角三角形：兩股平方和 = 斜邊平方', s:'a² + b² = c²，c 一定是最長邊。'},
@@ -1993,7 +2055,7 @@ D['3-2-3'] = {
 };
 
 D['3-3-1'] = {
-  book:'第 3 冊', ch:'第 3 章 因式分解', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 3 章 因式分解',
   name:'提公因式與乘法公式作因式分解', sub:'把展開反過來，變回括號',
   key:[
     {t:'先找「大家都有」的，整包提出來', s:'6x² + 9x = 3x(2x + 3)。'},
@@ -2038,7 +2100,7 @@ D['3-3-1'] = {
 };
 
 D['3-3-2'] = {
-  book:'第 3 冊', ch:'第 3 章 因式分解', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 3 章 因式分解',
   name:'利用十字交乘法因式分解', sub:'湊出中間那一項',
   try:{q:'分解 x² + 5x + 6 與 x² − x − 6', btn:'我算完了，看規律 →', a:'(x+2)(x+3) 與 (x−3)(x+2)', note:'找兩數相乘得常數項、相加得一次項係數：2 與 3（積 6、和 5）；−3 與 2（積 −6、和 −1）。'},
   key:[
@@ -2085,7 +2147,7 @@ D['3-3-2'] = {
 };
 
 D['3-4-1'] = {
-  book:'第 3 冊', ch:'第 4 章 一元二次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 4 章 一元二次方程式',
   name:'因式分解法解一元二次方程式', sub:'兩個括號相乘等於 0',
   try:{q:'解 x² − 5x = 0 與 x² − 5x + 6 = 0', btn:'我算完了，看規律 →', a:'x = 0 或 5；x = 2 或 3', note:'第一題提出 x：x(x − 5) = 0，所以 x = 0 或 5（不能兩邊同除 x，會少一個解）；第二題分解成 (x−2)(x−3) = 0。'},
   key:[
@@ -2132,7 +2194,7 @@ D['3-4-1'] = {
 };
 
 D['3-4-2'] = {
-  book:'第 3 冊', ch:'第 4 章 一元二次方程式', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 4 章 一元二次方程式',
   name:'配方法與公式解', sub:'分解不出來，就把它配成完全平方',
   try:{q:'用配方法解 x² + 6x − 7 = 0', btn:'我算完了，看規律 →', a:'x = 1 或 −7', note:'x² + 6x = 7，兩邊加 9：(x + 3)² = 16，x + 3 = ±4，得 x = 1 或 −7。'},
   key:[
@@ -2180,7 +2242,7 @@ D['3-4-2'] = {
 };
 
 D['3-5-1'] = {
-  book:'第 3 冊', ch:'第 5 章 統計資料處理', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 5 章 統計資料處理',
   name:'次數分配表與直方圖', sub:'把一堆數字分成幾組來看',
   key:[
     {t:'組距 = 每組的寬度，組距要一樣才好比較', s:'例如 10 分一組。'},
@@ -2225,7 +2287,7 @@ D['3-5-1'] = {
 };
 
 D['3-5-2'] = {
-  book:'第 3 冊', ch:'第 5 章 統計資料處理', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 3 冊', ch:'第 5 章 統計資料處理',
   name:'累積次數分配表與折線圖', sub:'一路加上去，看「到這裡為止有多少」',
   key:[
     {t:'累積次數 = 把前面每一組的次數一直加起來', s:'像存錢筒，越存越多。'},
@@ -2271,7 +2333,7 @@ D['3-5-2'] = {
 
 /* ================= 第 4 冊 ================= */
 D['4-1-1'] = {
-  book:'第 4 冊', ch:'第 1 章 數列與級數', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 1 章 數列與級數',
   name:'認識數列與等差數列', sub:'每次加同一個數，就是等差',
   key:[
     {t:'數列就是排成一列的數，第 n 個叫 aₙ', s:'a₁ 是第一項，aₙ 是第 n 項。'},
@@ -2316,7 +2378,7 @@ D['4-1-1'] = {
 };
 
 D['4-1-2'] = {
-  book:'第 4 冊', ch:'第 1 章 數列與級數', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 1 章 數列與級數',
   name:'等差級數', sub:'頭尾配對，一次加完',
   try:{q:'1 + 3 + 5 + … + 19（共 10 項）等於多少？', btn:'我算完了，看規律 →', a:'100', note:'頭尾配對：(1+19)、(3+17)…每對都是 20，共 5 對 = 100。也就是 Sₙ = n(a₁+aₙ) ÷ 2 = 10 × 20 ÷ 2。'},
   key:[
@@ -2363,7 +2425,7 @@ D['4-1-2'] = {
 };
 
 D['4-1-3'] = {
-  book:'第 4 冊', ch:'第 1 章 數列與級數', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 1 章 數列與級數',
   name:'等比數列', sub:'每次乘同一個數，越乘越誇張',
   key:[
     {t:'等比：後項除以前項都一樣，叫公比 r（前項不能是 0）', s:'2, 6, 18, 54 → r = 3。'},
@@ -2408,7 +2470,7 @@ D['4-1-3'] = {
 };
 
 D['4-2-1'] = {
-  book:'第 4 冊', ch:'第 2 章 線型函數與其圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 2 章 線型函數與其圖形',
   name:'線型函數與其圖形', sub:'y = ax + b，畫出來是一條直線',
   key:[
     {t:'函數就是「給他一個 x，他回你一個 y」', s:'一個 x 只能對到一個 y。'},
@@ -2453,7 +2515,7 @@ D['4-2-1'] = {
 };
 
 D['4-3-1'] = {
-  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質',
   name:'內角與外角', sub:'三角形裡面 180，外面接起來 360',
   key:[
     {t:'三角形內角和 180°', s:'n 邊形內角和 = (n − 2) × 180°。'},
@@ -2498,7 +2560,7 @@ D['4-3-1'] = {
 };
 
 D['4-3-2'] = {
-  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質',
   name:'基本的尺規作圖', sub:'只有圓規和直尺，也能畫得很準',
   try:{q:'給你一條線段 AB，只用圓規和直尺，怎麼畫出它的中垂線？先自己試一次。', btn:'我算完了，看規律 →', a:'以 A、B 為圓心，取「大於 AB 一半」的同一個半徑各畫一弧，兩弧交於上下兩點，把兩點連起來就是中垂線。', note:'關鍵是同一個半徑、而且要大於 AB 的一半，半徑太小兩弧碰不到。'},
   key:[
@@ -2545,7 +2607,7 @@ D['4-3-2'] = {
 };
 
 D['4-3-3'] = {
-  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質',
   name:'三角形的全等性質', sub:'五種能證明全等的方法',
   key:[
     {t:'全等就是「完全重合」，對應邊、對應角都相等', s:'寫全等時字母要對應。'},
@@ -2590,7 +2652,7 @@ D['4-3-3'] = {
 };
 
 D['4-3-4'] = {
-  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質',
   name:'中垂線與角平分線性質', sub:'一個管距離、一個管等距',
   key:[
     {t:'中垂線上的點，到線段兩端點等距離', s:'反過來也成立：等距就在中垂線上。'},
@@ -2636,7 +2698,7 @@ D['4-3-4'] = {
 };
 
 D['4-3-5'] = {
-  book:'第 4 冊', ch:'第 3 章 三角形的基本性質', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 3 章 三角形的基本性質',
   name:'三角形的邊角關係', sub:'大邊對大角，兩邊和大於第三邊',
   key:[
     {t:'同一個三角形裡，大邊對大角、大角對大邊', s:'邊和角是「綁在一起」的。'},
@@ -2681,7 +2743,7 @@ D['4-3-5'] = {
 };
 
 D['4-4-1'] = {
-  book:'第 4 冊', ch:'第 4 章 平行與四邊形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 4 章 平行與四邊形',
   name:'平行線與截角性質', sub:'一條線切過去，角度就固定了',
   key:[
     {t:'同位角相等、內錯角相等、同側內角互補', s:'三句話解決大部分題目。'},
@@ -2726,7 +2788,7 @@ D['4-4-1'] = {
 };
 
 D['4-4-2'] = {
-  book:'第 4 冊', ch:'第 4 章 平行與四邊形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 4 章 平行與四邊形',
   name:'平行四邊形', sub:'兩雙對邊都平行',
   key:[
     {t:'兩雙對邊分別平行，就叫平行四邊形', s:'這是定義，其他性質都從這裡推。'},
@@ -2771,7 +2833,7 @@ D['4-4-2'] = {
 };
 
 D['4-4-3'] = {
-  book:'第 4 冊', ch:'第 4 章 平行與四邊形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 4 冊', ch:'第 4 章 平行與四邊形',
   name:'特殊四邊形', sub:'長方形、菱形、正方形、梯形',
   key:[
     {t:'長方形：四個角都是直角，對角線相等', s:'它是平行四邊形的一種。'},
@@ -2817,7 +2879,7 @@ D['4-4-3'] = {
 
 /* ================= 第 5 冊 ================= */
 D['5-1-1'] = {
-  book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 5 冊', ch:'第 1 章 相似形與三角比',
   name:'連比', sub:'三個一起比，中間那個要對齊',
   try:{q:'a : b = 2 : 3，b : c = 4 : 5，求 a : b : c', btn:'我算完了，看規律 →', a:'8 : 12 : 15', note:'b 在前一個比是 3、後一個是 4，取最小公倍數 12：2:3 放大 4 倍變 8:12；4:5 放大 3 倍變 12:15。'},
   key:[
@@ -2865,7 +2927,7 @@ D['5-1-1'] = {
 };
 
 D['5-1-2'] = {
-  book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 5 冊', ch:'第 1 章 相似形與三角比',
   name:'比例線段', sub:'平行線一畫，比例就跑出來',
   key:[
     {t:'三角形兩邊被平行線所截，對應段成比例', s:'AD:DB = AE:EC。'},
@@ -2910,7 +2972,7 @@ D['5-1-2'] = {
 };
 
 D['5-1-3'] = {
-  book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 5 冊', ch:'第 1 章 相似形與三角比',
   name:'相似多邊形', sub:'形狀一樣，大小可以不同',
   key:[
     {t:'相似：對應角相等、對應邊成比例', s:'兩個條件都要，少一個不算。'},
@@ -2955,7 +3017,7 @@ D['5-1-3'] = {
 };
 
 D['5-1-4'] = {
-  book:'第 5 冊', ch:'第 1 章 相似形與三角比', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 5 冊', ch:'第 1 章 相似形與三角比',
   name:'相似三角形的應用與三角比', sub:'sin、cos、tan 就是三個邊的比',
   key:[
     {t:'sin = 對邊 ÷ 斜邊，cos = 鄰邊 ÷ 斜邊，tan = 對邊 ÷ 鄰邊', s:'口訣：sin 對斜、cos 鄰斜、tan 對鄰。'},
@@ -3001,7 +3063,7 @@ D['5-1-4'] = {
 };
 
 D['5-2-1'] = {
-  book:'第 5 冊', ch:'第 2 章 圓形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 5 冊', ch:'第 2 章 圓形',
   name:'點、線、圓', sub:'看距離就知道在哪裡',
   key:[
     {t:'點到圓心距離 d：d > r 在外、d = r 在圓上、d < r 在內', s:'一個判準解決三種情況。'},
@@ -3046,7 +3108,7 @@ D['5-2-1'] = {
 };
 
 D['5-2-2'] = {
-  book:'第 5 冊', ch:'第 2 章 圓形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 5 冊', ch:'第 2 章 圓形',
   name:'圓心角與圓周角', sub:'圓周角永遠是圓心角的一半',
   key:[
     {t:'同弧所對的圓周角 = 圓心角 ÷ 2', s:'這是最核心的一條。'},
@@ -3091,7 +3153,7 @@ D['5-2-2'] = {
 };
 
 D['5-3-1'] = {
-  book:'第 5 冊', ch:'第 3 章 推理證明與三角形的心', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 5 冊', ch:'第 3 章 推理證明與三角形的心',
   name:'推理證明', sub:'從已知走到結論，每一步都要有理由',
   try:{q:'已知：兩直線被一直線所截，同位角相等。求證：這兩直線平行。先試著寫出已知、過程、結論三段。', btn:'我算完了，看規律 →', a:'假設兩線不平行，則必相交成三角形；三角形的外角大於不相鄰的內角，與同位角相等矛盾，故兩線平行。', note:'證明的骨架就是三段：已知 → 推理 → 結論，每一步都要說得出理由（這裡用的是反證法）。'},
   key:[
@@ -3139,7 +3201,7 @@ D['5-3-1'] = {
 };
 
 D['5-3-2'] = {
-  book:'第 5 冊', ch:'第 3 章 推理證明與三角形的心', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 5 冊', ch:'第 3 章 推理證明與三角形的心',
   name:'三角形的心', sub:'三條線交一點，就是心',
   key:[
     {t:'外心：三邊中垂線交點，到三頂點等距', s:'外接圓的圓心。'},
@@ -3186,7 +3248,7 @@ D['5-3-2'] = {
 
 /* ================= 第 6 冊 ================= */
 D['6-1-1'] = {
-  book:'第 6 冊', ch:'第 1 章 二次函數', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 6 冊', ch:'第 1 章 二次函數',
   name:'二次函數的圖形', sub:'a 決定開口，越大的越瘦',
   key:[
     {t:'y = ax² 的圖形是拋物線，頂點在原點', s:'a > 0 開口向上，a < 0 向下。'},
@@ -3232,7 +3294,7 @@ D['6-1-1'] = {
 };
 
 D['6-1-2'] = {
-  book:'第 6 冊', ch:'第 1 章 二次函數', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 6 冊', ch:'第 1 章 二次函數',
   name:'配方法與二次函數', sub:'配方就是把頂點找出來',
   try:{q:'把 y = x² − 4x + 1 配方，找出頂點和對稱軸。', btn:'我算完了，看規律 →', a:'y = (x−2)² − 3，頂點 (2, −3)，對稱軸 x = 2', note:'x² − 4x 要加 4 才配成 (x−2)²，加了要還回去：y = (x−2)² − 4 + 1。'},
   key:[
@@ -3279,7 +3341,7 @@ D['6-1-2'] = {
 };
 
 D['6-1-3'] = {
-  book:'第 6 冊', ch:'第 1 章 二次函數', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 6 冊', ch:'第 1 章 二次函數',
   name:'二次函數的應用問題', sub:'問「最多、最少」就是找頂點',
   try:{q:'一條 20 公尺的繩子圍成長方形，長 x、寬 10 − x。x 是多少時面積最大？', btn:'我算完了，看規律 →', a:'x = 5（圍成正方形），面積 25', note:'面積 = x(10 − x) = −x² + 10x，配方成 −(x−5)² + 25，x = 5 時最大 25。'},
   key:[
@@ -3326,7 +3388,7 @@ D['6-1-3'] = {
 };
 
 D['6-2-1'] = {
-  book:'第 6 冊', ch:'第 2 章 立體圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 6 冊', ch:'第 2 章 立體圖形',
   name:'角柱與圓柱', sub:'底面積乘以高，就是體積',
   key:[
     {t:'柱體體積 = 底面積 × 高', s:'不管底面是什麼形狀，都一樣。'},
@@ -3371,7 +3433,7 @@ D['6-2-1'] = {
 };
 
 D['6-2-2'] = {
-  book:'第 6 冊', ch:'第 2 章 立體圖形', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 6 冊', ch:'第 2 章 立體圖形',
   name:'角錐與圓錐', sub:'同樣的底和高，錐體只有柱體的三分之一',
   key:[
     {t:'錐體體積 = 底面積 × 高 ÷ 3', s:'記法：錐是柱的三分之一。'},
@@ -3416,7 +3478,7 @@ D['6-2-2'] = {
 };
 
 D['6-3-1'] = {
-  book:'第 6 冊', ch:'第 3 章 統計與機率', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 6 冊', ch:'第 3 章 統計與機率',
   name:'次數分配與資料展示', sub:'什麼資料配什麼圖',
   key:[
     {t:'比大小用長條圖，看趨勢用折線圖，看比例用圓餅圖', s:'選錯圖，訊息就傳錯。'},
@@ -3461,7 +3523,7 @@ D['6-3-1'] = {
 };
 
 D['6-3-2'] = {
-  book:'第 6 冊', ch:'第 3 章 統計與機率', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 6 冊', ch:'第 3 章 統計與機率',
   name:'資料的分析', sub:'四分位數把資料切成四段',
   key:[
     {t:'中位數把資料切成兩半，再各取中位數就是 Q1、Q3', s:'Q2 就是中位數。資料個數是奇數時，下半部不含中間那個。'},
@@ -3506,7 +3568,7 @@ D['6-3-2'] = {
 };
 
 D['6-3-3'] = {
-  book:'第 6 冊', ch:'第 3 章 統計與機率', ver:'翰林（主）｜康軒、南一節次不同',
+  book:'第 6 冊', ch:'第 3 章 統計與機率',
   name:'機率', sub:'有可能發生，不代表一定會發生',
   key:[
     {t:'機率 = 有利的結果數 ÷ 全部的結果數', s:'前提是每個結果機會均等。'},
@@ -3665,14 +3727,16 @@ function sfx(kind){
 window.muteHere = function(a){
   muted = !muted;
   localStorage.setItem(MUTEKEY, muted ? '1' : '0');
-  var ic = document.getElementById('muteIc');
-  if(ic){ ic.innerHTML = muted ? TIC.sndOff : TIC.snd; ic.className = 'i' + (muted ? '' : ' on'); }
+  var el = document.getElementById('muteIc');
+  if(el){ el.innerHTML = muted ? TIC.sndOff : TIC.snd; el.className = 'i' + (muted ? '' : ' on'); }
+  var el2 = document.getElementById('muteIc2');
+  if(el2){ el2.innerHTML = muted ? TIC.sndOff : TIC.snd; el2.className = (muted ? '' : 'on'); }
   if(!muted) sfx('pop');
 };
 window.toggleMute = function(btn){
   muted = !muted;
   localStorage.setItem(MUTEKEY, muted ? '1' : '0');
-  btn.textContent = muted ? '🔇' : '🔊';
+  btn.innerHTML = muted ? TIC.sndOff : TIC.snd;
   if(!muted) sfx('pop');
 };
 
@@ -3844,13 +3908,13 @@ function renderKey(L){
   var rows = L.key.map(function(k){
     return '<li><span class="t">'+k.t+'</span>'+(k.s?'<span class="s">'+k.s+'</span>':'')+'</li>';
   }).join('');
-  return '<div class="key"><div class="key-h">🔑 記法</div>'+
+  return '<div class="key"><div class="key-h">'+ic('key')+'記法</div>'+
     '<div class="key-tip">口訣先看，下面每一段都會用到它</div><ul>'+rows+'</ul></div>';
 }
 function renderTry(L,id){
   if(!L.try) return '';
   var t = L.try;
-  return '<div class="tryit"><div class="tryit-h">🧪 先算算看</div>'+
+  return '<div class="tryit"><div class="tryit-h">'+ic('flask')+'先算算看</div>'+
     '<p class="tryit-p">拿紙算，先不要看答案。</p>'+
     '<div class="tryit-q">'+t.q+'</div>'+
     '<button class="tryit-btn" type="button" onclick="tglLab(this,\''+id+'-try\')" data-off="收起來 ↑">'+t.btn+'</button>'+
@@ -3892,7 +3956,7 @@ function renderNumline(L,id){
 function renderDrag(L,id){
   if(!L.drag) return '';
   return '<div class="dragwrap">'+
-    '<p class="dragtip">👇 拉滑桿，看 b 變大變小，兩邊面積會不會不相等。</p>'+
+    '<p class="dragtip">'+ic('down')+'拉滑桿，看 b 變大變小，兩邊面積會不會不相等。</p>'+
     '<svg viewBox="0 0 362 190" role="img" aria-label="平方差互動圖">'+
       '<path id="'+id+'-lshape" fill="#e6dcff" stroke="#7c5cff" stroke-width="2" stroke-linejoin="round"/>'+
       '<rect id="'+id+'-hole" fill="#ffe08a" stroke="#c99a1e" stroke-width="1.4" rx="2"/>'+
@@ -3922,7 +3986,7 @@ function renderProof(L){
   var inner = (p.p||[]).map(function(x){ return '<p>'+x+'</p>'; }).join('');
   if(p.f) inner += '<div class="f">'+p.f+'</div>';
   if(p.ps) inner += '<p class="small">'+p.ps+'</p>';
-  return renderMis('📐', p.h, inner, true);
+  return renderMis(ICO.ruler, p.h, inner, true);
 }
 function renderEx(L){
   if(!L.ex) return '';
@@ -3931,7 +3995,7 @@ function renderEx(L){
       (e.calc?'<pre class="calc">'+e.calc+'</pre>':'')+
       (e.note?'<p class="step">'+e.note+'</p>':'')+'</div>';
   }).join('');
-  return renderMis('✏️','例題：'+L.ex.length+' 題就夠', body, true);
+  return renderMis(ICO.pen,'例題：'+L.ex.length+' 題就夠', body, true);
 }
 function renderErr(L){
   if(!L.err) return '';
@@ -3939,17 +4003,17 @@ function renderErr(L){
     return '<div class="err"><div class="x"><b>✕</b><span>'+e.x+'</span></div>'+
       '<div class="o"><b>✓</b><span>'+e.o+'</span></div><div class="m">'+e.m+'</div></div>';
   }).join('');
-  return renderMis('💥','易錯：'+L.err.length+' 個你一定會犯', body);
+  return renderMis(ICO.alert,'易錯：'+L.err.length+' 個你一定會犯', body);
 }
 function renderConcept(L){
   if(!L.key || !L.key.length) return '';
-  return renderMis('💡','觀念：一句話講完',
+  return renderMis(ICO.bulb,'觀念：一句話講完',
     '<p>整節只講一件事：<b>'+L.key[0].t+'</b></p>'+
     '<p class="small">記不住就拉回上面看記法，三句以內就會想起來。</p>');
 }
 function renderDo(L,id){
   var d = L['do']; if(!d) return '';
-  return '<div class="docard"><div class="do-h">✍️ 換你算 <em>自己算，別按計算機</em></div>'+
+  return '<div class="docard"><div class="do-h">'+ic('write')+'換你算 <em>自己算，別按計算機</em></div>'+
     '<div class="do-q">'+d.q+'</div>'+
     '<div class="do-row"><input class="do-in" type="text" data-do="'+id+'" placeholder="打答案，例：-4 或 3/2" autocomplete="off">'+
     '<button class="do-btn" type="button" onclick="doCheck(this,\''+id+'\')">送出</button></div>'+
@@ -3963,13 +4027,13 @@ function renderQuiz(L,id){
     }).join('');
     return '<div class="q" data-a="'+q.a+'"><div class="qh">Q'+(qi+1)+'　'+q.q+'</div>'+opts+'</div>';
   }).join('');
-  return '<div class="quiz" data-quiz="'+id+'"><div class="quiz-h">🎯 小試身手 <em>三題答對就過關</em></div>'+
+  return '<div class="quiz" data-quiz="'+id+'"><div class="quiz-h">'+ic('target')+'小試身手 <em>三題答對就過關</em></div>'+
     qs+'<div class="res"><div class="big">☆☆☆</div><div class="msg"></div><div class="sub"></div>'+
     '<button class="again" type="button">再玩一次</button></div></div>';
 }
 function renderExam(L,id){
   if(!L.exam) return '';
-  return '<div class="exam"><div class="exam-h">🎲 出考題 <em>每次都不一樣</em></div>'+
+  return '<div class="exam"><div class="exam-h">'+ic('dice')+'出考題 <em>每次都不一樣</em></div>'+
     '<button class="exam-btn" type="button" onclick="newExam(\''+id+'\')">隨機出 5 題</button>'+
     '<div id="'+id+'-ex"></div></div>';
 }
@@ -4014,24 +4078,31 @@ window.doFind = function(v){
     return '<a href="#/L/'+x.id+'">'+x.id+'　'+x.sec.name+'<s>'+x.book.name+' ・ '+x.ch.name+'</s></a>';
   }).join('') + (hits.length>8 ? '<div class="none">還有 '+(hits.length-8)+' 筆，再打精確一點。</div>' : '');
 };
+function anyProgress(){
+  var k = Object.keys(stars); for(var i=0;i<k.length;i++){ if(stars[k[i]]>0) return true; }
+  if(LOG.w && LOG.w.length) return true;
+  var t = totalAnswered(); return (t.r + t.w) > 0;
+}
 function contCard(){
+  var started = anyProgress();
   var t=null;
   for(var i=0;i<ALL.length;i++){ if((stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } }
-  if(!t) return '<a class="cont" href="#/exam"><span class="c-ic">🏆</span><div><b>63 關全拿滿星了！</b><em>去考試模式驗收一下</em></div><span class="c-go">›</span></a>';
-  return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">▶</span><div><b>繼續上次：'+t.sec.name+'</b><em>'+t.book.name+' ・ '+t.ch.name+'</em></div><span class="c-go">›</span></a>';
+  if(!t) return '<a class="cont" href="#/exam"><span class="c-ic">'+ICO.trophy+'</span><div><b>63 關全拿滿星了！</b><em>去考試模式驗收一下</em></div><span class="c-go">›</span></a>';
+  if(!started) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>從第一關開始：'+t.sec.name+'</b><em>還沒開始，先破第一關（約 10 分鐘）</em></div><span class="c-go">›</span></a>';
+  return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>繼續上次：'+t.sec.name+'</b><em>'+t.book.name+' ・ '+t.ch.name+'</em></div><span class="c-go">›</span></a>';
 }
 function renderHome(){
   var d = doneCount(), pct = ALL.length ? (d/ALL.length*100) : 0;
   var totalReady = Object.keys(LESSONS).length;
   return '<div class="wrap">'+
-    '<div class="hero"><span class="dino">🦕</span><h1>歡迎來到<br><em>王元數學大冒險</em></h1>'+
+    '<div class="hero"><img class="hero-ico" alt="王元數學大冒險" src="'+LGICO+'"><h1>歡迎來到<br><em>王元數學大冒險</em></h1>'+
       '<p>六冊 '+ALL.length+' 關全部開放了。選一冊開始。</p>'+
       '<div class="chips"><span>✦ '+ALL.length+' 關全開</span><span>✦ 考試三種難度</span><span>✦ 口訣速查</span></div></div>'+
-    '<div class="findbox"><input id="findIn" type="search" placeholder="🔍 找單元，例如：平方差、圓周角、因式分解" autocomplete="off" oninput="doFind(this.value)"><div id="findOut"></div></div>'+
+    '<div class="findbox"><input id="findIn" type="search" placeholder="找單元，例如：平方差、圓周角、因式分解" autocomplete="off" oninput="doFind(this.value)"><span class="f-ic">'+ICO.search+'</span><div id="findOut"></div></div>'+
     contCard()+
     '<div class="pgbox"><div class="lab"><span>整趟冒險進度</span><span id="pgTxt">'+d+' / '+ALL.length+' 關</span></div>'+
       '<div class="track"><i id="pgBar" style="width:'+pct.toFixed(1)+'%"></i></div>'+
-      '<button class="sync-btn" type="button" onclick="syncToggle()">🔄 換手機？用進度碼接續</button>'+
+      '<button class="sync-btn" type="button" onclick="syncToggle()">'+ic('refresh')+' 換手機？用進度碼接續</button>'+
       '<div class="sync-panel" id="syncPanel" hidden>'+
         '<p class="sync-lb">你這台的進度碼</p><div class="sync-code" id="syncCode">—</div>'+
         '<p class="sync-lb">在另一台裝置把碼貼進來：</p>'+
@@ -4039,12 +4110,12 @@ function renderHome(){
         '<button type="button" onclick="syncLoad()">還原</button></div>'+
         '<p class="sync-hint" id="syncHint"></p></div></div>'+
     '<div class="quick">'+
-      '<a href="#/wrong">🩹 錯題本<b>'+(LOG.w.length? LOG.w.length+' 題':'空的')+'</b></a>'+
-      '<a href="#/exam">📝 考試模式<b>三種難度</b></a>'+
-      '<a href="#/keys">⚡ 口訣速查<b>63 節</b></a>'+
-      '<a href="#/log">📊 學習紀錄<b>看成果</b></a>'+
+      '<a href="#/wrong">'+ic('wrong')+'<span>錯題本</span><b>'+(LOG.w.length? LOG.w.length+' 題':'空的')+'</b></a>'+
+      '<a href="#/exam">'+ic('exam')+'<span>考試模式</span><b>三種難度</b></a>'+
+      '<a href="#/keys">'+ic('keys')+'<span>口訣速查</span><b>63 節</b></a>'+
+      '<a href="#/log">'+ic('chart')+'<span>學習紀錄</span><b>看成果</b></a>'+
     '</div>'+
-    '<div class="bkhead">📚 六冊分區<em>點一冊進去</em></div>'+
+    '<div class="bkhead">'+ic('books')+'六冊分區<em>點一冊進去</em></div>'+
     '<div class="bkgrid">'+bookCards()+'</div>'+
     '';
 }
@@ -4058,20 +4129,20 @@ function renderBook(bi){
       var ready = !!LESSONS[sec.id];
       var s2 = stars[sec.id]||0;
       var tail = ready ? '<span class="stars'+(s2?'':' dim')+'">'+starStr(s2)+'</span>'
-                       : '<span class="soon">🚧</span>';
+                       : '<span class="soon">'+ICO.cone+'</span>';
       if(!ready) return '<div class="node quiet"><span class="dot grey">'+(si+1)+'</span>'+
         '<span class="nm">'+sec.name+'<s>'+sec.sub+'</s></span>'+tail+'</div>';
       return '<a class="node" href="#/L/'+sec.id+'"><span class="dot">'+(si+1)+'</span>'+
         '<span class="nm">'+sec.name+'<s>'+sec.sub+'</s></span>'+tail+'</a>';
     }).join('');
-    return '<div class="isle on"><div class="isle-h"><span class="f">🏝️</span>'+
+    return '<div class="isle on"><div class="isle-h"><span class="f">'+ICO.pin+'</span>'+
       '<b>'+c.name+'</b><span class="bd open">'+c.sub+'</span></div>'+
       '<div class="path">'+nodes+'</div></div>';
   }).join('');
   var prev = bi>1 ? '<a href="#/b/'+(bi-1)+'">← '+BOOKS[bi-2].name+'</a>' : '<a class="dis">已是第一冊</a>';
   var next = bi<BOOKS.length ? '<a href="#/b/'+(bi+1)+'">'+BOOKS[bi].name+' →</a>' : '<a class="dis">已是最後一冊</a>';
   return '<div class="wrap book c'+bi+'">'+
-    '<div class="crumb"><a href="#/home">🗺️ 六冊總覽</a> ／ '+b.name+'</div>'+
+    '<div class="crumb"><a href="#/home">'+ic('map')+'六冊總覽</a> ／ '+b.name+'</div>'+
     '<div class="lv"><span class="no">'+b.name+'</span>'+
       '<h1>'+b.grade+'</h1><p>共 '+b.chs.length+' 章・'+st.total+' 節，已開放 '+st.ready+' 節</p>'+
       '<div class="st">⭐ '+st.got+' 顆星</div></div>'+
@@ -4088,7 +4159,7 @@ function renderLesson(id){
     ALL.forEach(function(x){ if(x.id===id) meta = x; });
     var nm = meta ? meta.sec.name : '這一關';
     return '<div class="wrap"><div class="lv"><span class="no">施工中</span>'+
-      '<h1>🚧 '+nm+'</h1><p>這關還在蓋，先把已開放的走完。</p></div>'+
+      '<h1>'+ic('cone')+nm+'</h1><p>這關還在蓋，先把已開放的走完。</p></div>'+
       '<div class="pager"><a href="#/home">← 回地圖<small>看看有哪些島</small></a></div></div>';
   }
   var idx = orderOf(id);
@@ -4100,7 +4171,7 @@ function renderLesson(id){
     '<small>'+(next?next.sec.name:'地圖')+'</small></a></div>';
 
   return '<div class="wrap" data-b="'+bookIdx(L.book)+'" data-lesson="'+id+'">'+
-    '<div class="crumb"><a href="#/home">🗺️ 總覽</a> ／ '+
+    '<div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ '+
       '<a href="#/b/'+bookIdx(L.book)+'">'+L.book+'</a> ／ '+L.ch+'</div>'+
     '<div class="lv"><span class="no">'+L.book+' ・ '+L.ch+'</span>'+
       '<h1>'+L.name+'</h1><p>'+L.sub+'</p>'+
@@ -4294,6 +4365,35 @@ function bindDrag(root, id){
 function paintTop(){
   var el = document.getElementById('starTotal'); if(el) el.textContent = totalStars();
 }
+var ICO = {
+  key:'<svg viewBox="0 0 24 24"><circle cx="7.6" cy="7.6" r="4"/><path d="M10.5 10.5 20 20"/><path d="M14.4 14.4l2.5-2.5"/><path d="M17.2 17.2l2.5-2.5"/></svg>',
+  flask:'<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.6 19A1.9 1.9 0 0 0 6.3 22h11.4a1.9 1.9 0 0 0 1.7-3L14 9V3"/><path d="M7.2 15h9.6"/></svg>',
+  down:'<svg viewBox="0 0 24 24"><path d="M12 4v13M6.5 11.5 12 17l5.5-5.5"/></svg>',
+  ruler:'<svg viewBox="0 0 24 24"><path d="M3.5 15.5 15.5 3.5l5 5L8.5 20.5z"/><path d="M7.5 11.5l2 2M11.5 7.5l2 2"/></svg>',
+  pen:'<svg viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
+  alert:'<svg viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 9.5v4.5M12 17.2h.01"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.4 10.9V16H8.6v-2.1A6 6 0 0 1 12 3Z"/></svg>',
+  write:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M3.5 20l1-4 9.5-9.5 3 3L7.5 19z"/></svg>',
+  target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9"/></svg>',
+  dice:'<svg viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.2"/><path d="M8.4 8.4h.01M15.6 8.4h.01M8.4 15.6h.01M15.6 15.6h.01M12 12h.01"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24"><path d="M8 3.5h8V9a4 4 0 0 1-8 0z"/><path d="M8 5H4.8v1.6A3.4 3.4 0 0 0 8 10M16 5h3.2v1.6A3.4 3.4 0 0 1 16 10"/><path d="M12 13v4M8.6 21h6.8"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.6 15.6 21 21"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24"><path d="M3.2 12a8.8 8.8 0 0 1 15-6.2M20.8 12a8.8 8.8 0 0 1-15 6.2"/><path d="M18.4 2.6v4h-4M5.6 21.4v-4h4"/></svg>',
+  wrong:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.2L6 21Z"/></svg>',
+  exam:'<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>',
+  keys:'<svg viewBox="0 0 24 24"><path d="M13 3 4 14h6l-1 7 9-11h-6l1-7Z"/></svg>',
+  chart:'<svg viewBox="0 0 24 24"><path d="M4.5 20V10M10.5 20V4M16.5 20v-6M2 20h20"/></svg>',
+  books:'<svg viewBox="0 0 24 24"><path d="M3.5 4.5h4.6V20H3.5z"/><path d="M9.9 4.5h4.6V20H9.9z"/><path d="M16.6 5.9l3.7 1-3.6 13.2-3.7-1z"/></svg>',
+  cone:'<svg viewBox="0 0 24 24"><path d="M12 3 5.6 20.5h12.8z"/><path d="M8.3 14.6h7.4"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s6.2-6.3 6.2-11A6.2 6.2 0 1 0 5.8 10c0 4.7 6.2 11 6.2 11Z"/><circle cx="12" cy="9.8" r="2.2"/></svg>',
+  map:'<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>',
+  cap:'<svg viewBox="0 0 24 24"><path d="M2.5 9 12 5l9.5 4L12 13z"/><path d="M6.5 11.4V17c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-5.6"/></svg>',
+  trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.2 7V4.2h5.6V7"/><path d="M6.4 7 7.4 21h9.2L17.6 7"/><path d="M10.2 11v6M13.8 11v6"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M4 4.6A2.6 2.6 0 0 1 6.6 2H20v18H6.6A2.6 2.6 0 0 0 4 22z"/><path d="M4 19.4A2.6 2.6 0 0 1 6.6 16.8H20"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M12 16V3.6M8 7.6 12 3.6l4 4"/><path d="M4.4 15.5V19a2.4 2.4 0 0 0 2.4 2.4h10.4A2.4 2.4 0 0 0 19.6 19v-3.5"/></svg>'
+};
+function ic(n){ return '<span class="icn">'+(ICO[n]||'')+'</span>'; }
+
 var TIC = {
   home:'<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>',
   keys:'<svg viewBox="0 0 24 24"><path d="M13 3 4 14h6l-1 7 9-11h-6l1-7Z"/></svg>',
@@ -4326,6 +4426,17 @@ function paintTabbar(h){
   html += '<button type="button" class="snd" onclick="muteHere(this)" aria-label="音效開關">'+
     '<span class="i'+(muted ? '' : ' on')+'" id="muteIc">'+(muted ? TIC.sndOff : TIC.snd)+'</span>音效</button>';
   document.getElementById('tabbar').innerHTML = html;
+  var tn = document.getElementById('topnav');
+  if(tn){
+    var std = [{h:'#/home',ic:'home',t:'總覽'},{h:'#/keys',ic:'keys',t:'口訣'},{h:'#/exam',ic:'exam',t:'考試'},{h:'#/wrong',ic:'wrong',t:'錯題'}];
+    var base = h.split('?')[0];
+    if(base.indexOf('#/') !== 0) base = '#/home';
+    tn.innerHTML = std.map(function(x){
+      var act = (base === x.h) ? ' class="act"' : '';
+      return '<a href="'+x.h+'"'+act+'>'+TIC[x.ic]+x.t+'</a>';
+    }).join('')+'<button type="button" class="snd" onclick="muteHere(this)" aria-label="音效開關">'+
+      '<span id="muteIc2" class="'+(muted ? '' : 'on')+'">'+(muted ? TIC.sndOff : TIC.snd)+'</span>音效</button>';
+  }
 }
 /* ===== 教師模式（隱藏入口） =====
    開啟方式任一：① 連點左上角 logo 5 下  ② 鍵盤依序打 t-e-a  ③ 網址加 ?teacher=1
@@ -4358,7 +4469,7 @@ function renderTea(L){
     return '<div class="row"><span class="k">'+e.k+'</span><span>'+e.v+'</span></div>';
   }).join('');
   var ver = L.ver ? '<div class="vs">教材對照：'+L.ver+'</div>' : '';
-  return renderMis('🎓','教師：本職學能（只有你看得到）', '<div class="tea">'+ver+body+'</div>');
+  return renderMis(ICO.cap,'教師：本職學能（只有你看得到）', '<div class="tea">'+ver+body+'</div>');
 }
 (function hookTeacher(){
   function bind(){
@@ -4412,6 +4523,7 @@ function _route(){
   else {
     app.innerHTML = renderHome();
   }
+  document.body.classList.remove('examing');
   paintTop();
   paintTabbar(location.hash || '#/home');
   window.scrollTo(0,0);
@@ -4422,7 +4534,9 @@ route();
 
 /* ---------- 錯題本 ---------- */
 function wrongListHtml(){
-  if(!LOG.w.length) return '<div class="empty">目前沒有錯題。<br>去練幾關，答錯的會自動收進來。</div>';
+  if(!LOG.w.length) return '<div class="emptyc"><div class="eic">'+ICO.wrong+'</div>'+
+    '<b>目前沒有錯題</b><p>去練幾關，答錯的題會自動收進來。<br>考前只看這一頁就好。</p>'+
+    '<div class="erow"><a class="p" href="#/b/1">從第一冊開始</a><a class="s" href="#/exam">直接去考試</a></div></div>';
   return LOG.w.map(function(it,i){
     var L = LESSONS[it.id];
     var nm = L ? (L.book+' ・ '+L.name) : it.id;
@@ -4433,11 +4547,11 @@ function wrongListHtml(){
   }).join('');
 }
 function renderWrong(){
-  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none">← 回總覽</a>'+
-    '<div class="pgh">🩹 錯題本 <em>考前只看這頁</em></div>'+
+  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none;display:inline-flex;align-items:center;gap:.25rem">'+TIC.prev+' 回總覽</a>'+
+    '<div class="pgh">'+ic('wrong')+'錯題本 <em>考前只看這頁</em></div>'+
     '<p style="font-size:.82rem;font-weight:700;color:var(--soft);line-height:1.7;margin:.2rem 0 .8rem">你答錯過的題會自動收進來，懂了就按「刪掉」。</p>'+
     '<div id="wrlist">'+wrongListHtml()+'</div>'+
-    (LOG.w.length? '<button class="bigbtn gray" type="button" onclick="clearWrong()" style="margin-top:.8rem">🗑 全部清空</button>' : '')+
+    (LOG.w.length? '<button class="bigbtn gray" type="button" onclick="clearWrong()" style="margin-top:.8rem">'+ic('trash')+' 全部清空</button>' : '')+
     '</div>';
 }
 
@@ -4455,7 +4569,14 @@ function fracStr(n,d){
   var g=gcd(n,d); n=n/g; d=d/g;
   return n+'/'+d;
 }
-function fourOpts(q){
+function tidyExpr(t){
+  var x = String(t).replace(/[\u2212\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim();
+  x = x.replace(/(^|[^\d.a-zA-Z])1([xy])(?![a-zA-Z])/g,'$1$2');
+  x = x.replace(/-/g,'\u2212');
+  x = x.replace(/(\S)([+\u2212=<>])(\S)/g,'$1 $2 $3');
+  return x;
+}
+function fourOpts(q, ext){
   var o = q.o.slice(), a = q.a;
   if(o.length >= 4) return {o:o, a:a};
   var correct = String(o[a]);
@@ -4466,21 +4587,34 @@ function fourOpts(q){
   var fm = correct.replace(/[\u2212\u2013\u2014]/g,'-').replace(/\s/g,'').match(/^(-?\d+)\/(\d+)$/);
   if(fm){
     var n = parseInt(fm[1],10), d = parseInt(fm[2],10);
-    cands = [fracStr(n+1,d), fracStr(n-1,d), fracStr(n,d+1), fracStr(n+2,d+1), fracStr(d,n), fracStr(n,d-1)];
+    cands = [fracStr(n+1,d), fracStr(n-1,d), fracStr(n,d+1), fracStr(n+1,d+1), fracStr(n+2,d+1),
+             fracStr(n+2,d+2), fracStr(n,d+2), fracStr(n+1,d+2), fracStr(d,n), fracStr(n,d-1)];
   } else if(cv !== null && Math.abs(cv-Math.round(cv)) < 1e-9){
     cands = [cv+1, cv-1, cv+2, cv*2, cv-2, cv+3].map(function(x){ return String(x).replace('-','\u2212'); });
   } else if(cv !== null){
     cands = [cv+0.5, cv-0.5, cv*2, cv/2, cv+1].map(function(x){ return String(Math.round(x*100)/100).replace('-','\u2212'); });
   } else {
-    var tm = correct.replace(/[\u2212\u2013\u2014]/g,'-').match(/(-?\d+)([\s\S]*)$/);
-    if(tm){
-      var v0 = parseInt(tm[1],10), tail = tm[2];
-      cands = [v0+1, v0-1, v0+2, v0*2].map(function(x){ return String(x).replace('-','\u2212')+tail; });
+    var xx = correct.replace(/[\u2212\u2013\u2014]/g,'-');
+    var im = xx.match(/^([a-zA-Z])\s*([<>\u2264\u2265]=?)\s*(-?\d+)$/);
+    var cm = xx.match(/(^|[^\d.])(-?\d+)([xy])/);
+    var km = xx.match(/([+\-])\s*(\d+)\s*$/);
+    if(im){
+      var op = im[2], v = parseInt(im[3],10);
+      var flipMap = {'<':'>','>':'<','\u2264':'\u2265','\u2265':'\u2264','<=':'>=','>=':'<='};
+      var flip = flipMap[op] || op;
+      cands = [im[1]+' '+flip+' '+v, im[1]+' '+op+' '+(v+1), im[1]+' '+op+' '+(v-1), im[1]+' '+flip+' '+(v+1)];
+    } else if(cm){
+      var cv2 = parseInt(cm[2],10);
+      cands = [cv2+1, cv2-1, cv2+2, cv2*2].map(function(nv){ return xx.replace(cm[0], cm[1]+nv+cm[3]); });
+    } else if(km){
+      var kv = parseInt(km[2],10);
+      cands = [kv+1, kv-1, kv+2, kv*2].map(function(nv){ return xx.replace(km[0], km[1]+' '+nv); });
     }
   }
   var pick = null;
   for(var i=0;i<cands.length;i++){
-    var c = String(cands[i]).replace(/\s/g,'');
+    var cTidy = tidyExpr(cands[i]);
+    var c = cTidy.replace(/\s/g,'');
     if(c.indexOf('/') > 0){
       var pr = c.split('/');
       if(gcd(parseInt(pr[0],10),parseInt(pr[1],10)) !== 1 || parseInt(pr[1],10) === 1) continue;
@@ -4491,7 +4625,25 @@ function fourOpts(q){
     var dup = false;
     if(nv !== null){ for(var k=0;k<usedV.length;k++){ if(Math.abs(usedV[k]-nv) < 1e-9){ dup = true; break; } } if(cv !== null && Math.abs(cv-nv) < 1e-9) dup = true; }
     if(dup) continue;
-    pick = c; break;
+    pick = cTidy; break;
+  }
+  if(pick === null && ext && ext.length){
+    var shapeOf = function(t){
+      var u = String(t).replace(/\s/g,'');
+      if(/^[\u2212\-]?\d+(\.\d+)?$/.test(u)) return 'n';
+      if(/[\u4e00-\u9fff]/.test(u)) return 't';
+      return 'f';
+    };
+    var cs = shapeOf(correct);
+    var pool2 = ext.filter(function(t){
+      t = String(t);
+      if(t.length > 16) return false;
+      if(shapeOf(t) !== cs) return false;
+      if(usedS.indexOf(t.replace(/\s/g,'').replace(/[\u2212\u2013\u2014]/g,'-')) >= 0) return false;
+      if(t.indexOf('\u4ee5\u4e0a\u7686\u975e') >= 0) return false;
+      return true;
+    });
+    if(pool2.length) pick = pool2[Math.floor(Math.random()*pool2.length)];
   }
   if(pick === null) pick = '\u4ee5\u4e0a\u7686\u975e';
   var pos = Math.floor(Math.random()*(o.length+1));
@@ -4500,27 +4652,35 @@ function fourOpts(q){
   return {o:o, a:a};
 }
 function quizPool(scope){
-  var pool = [];
+  var pool = [], ext = [], extL = {};
   ALL.forEach(function(x){
     var L = LESSONS[x.id]; if(!L || !L.quiz) return;
     if(scope && bookIdx(L.book) !== scope) return;
+    extL[x.id] = [];
     L.quiz.forEach(function(q){
-      var f = fourOpts(q);
-      pool.push({kind:'mc', id:x.id, q:q.q, o:f.o, a:f.a, nm:L.name});
+      pool.push({q:q, id:x.id, nm:L.name});
+      q.o.forEach(function(t){ ext.push(String(t)); extL[x.id].push(String(t)); });
     });
   });
-  return pool;
+  return pool.map(function(it){
+    var f = fourOpts(it.q, (extL[it.id] && extL[it.id].length) ? extL[it.id] : ext);
+    return {kind:'mc', id:it.id, q:it.q.q, o:f.o, a:f.a, nm:it.nm};
+  });
 }
 function quizPoolCh(chid){
-  var pool = [];
+  var pool = [], ext = [], extL = {};
   ALL.forEach(function(x){
     var L = LESSONS[x.id]; if(!L || !L.quiz || x.ch.id !== chid) return;
+    extL[x.id] = [];
     L.quiz.forEach(function(q){
-      var f = fourOpts(q);
-      pool.push({kind:'mc', id:x.id, q:q.q, o:f.o, a:f.a, nm:L.name});
+      pool.push({q:q, id:x.id, nm:L.name});
+      q.o.forEach(function(t){ ext.push(String(t)); extL[x.id].push(String(t)); });
     });
   });
-  return pool;
+  return pool.map(function(it){
+    var f = fourOpts(it.q, (extL[it.id] && extL[it.id].length) ? extL[it.id] : ext);
+    return {kind:'mc', id:it.id, q:it.q.q, o:f.o, a:f.a, nm:it.nm};
+  });
 }
 function shuffle(a){
   for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
@@ -4560,13 +4720,13 @@ function renderExamMode(){
     return '<button class="diffb'+(DIFF===k?' on':'')+'" type="button" onclick="setDiff(\''+k+'\')">'+
       '<b>'+DCFG[k].lb+'</b><em>'+DCFG[k].sub+'</em></button>';
   }).join('');
-  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none">← 回總覽</a>'+
-    '<div class="pgh">📝 考試模式 <em>'+cfg.n+' 題・'+Math.round(cfg.sec/60)+' 分鐘</em></div>'+
+  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none;display:inline-flex;align-items:center;gap:.25rem">'+TIC.prev+' 回總覽</a>'+
+    '<div class="pgh">'+ic('exam')+'考試模式 <em>'+cfg.n+' 題・'+Math.round(cfg.sec/60)+' 分鐘</em></div>'+
     '<div class="difflb">選難度</div><div class="diffrow">'+drow+'</div>'+
     '<p style="font-size:.82rem;font-weight:700;color:var(--soft);line-height:1.7;margin:.6rem 0 .4rem">選一個範圍，隨機抽 '+cfg.n+' 題。交卷會批改給分，答錯的自動進錯題本。</p>'+
     btns+
-    '<button class="bigbtn" type="button" onclick="startExam(0)">🎲 六冊混合出題</button>'+
-    '<details class="exch"><summary>📖 或只考某一章</summary>'+
+    '<button class="bigbtn" type="button" onclick="startExam(0)">'+ic('dice')+' 六冊混合出題</button>'+
+    '<details class="exch"><summary>'+ic('book')+' 或只考某一章</summary>'+
       BOOKS.map(function(b,bi){
         return '<details class="exch-s"><summary>'+b.name+'<em>'+b.chs.length+' 章</em></summary><div class="exch-b">'+
           b.chs.map(function(c){
@@ -4594,6 +4754,7 @@ window.startExam = function(scope, chid){
     if(qi < wantFill) mix.push(fill[qi++]);
   }
   list = mix;
+  document.body.classList.add('examing');
   EXAM.list = list;
   EXAM.diff = DIFF;
   EXAM.ch = chid || null;
@@ -4646,6 +4807,7 @@ window.pickOpt = function(i,oi){
   sfx('pop');
 };
 window.submitExam = function(auto){
+  document.body.classList.remove('examing');
   var blank = 0;
   EXAM.list.forEach(function(it,i){
     if(it.kind === 'fill'){
@@ -4690,7 +4852,7 @@ window.submitExam = function(auto){
   saveExhis();
   sfx(score>=80 ? 'win' : 'pop');
   document.getElementById('app').innerHTML =
-    '<div class="wrap"><div class="pgh">📝 考試結果</div>'+
+    '<div class="wrap"><div class="pgh">'+ic('exam')+'考試結果</div>'+
     '<div style="background:#fff;border:2px solid #e3d8f7;border-radius:18px;padding:1rem;text-align:center;margin-bottom:.9rem">'+
     '<div style="font-size:2.2rem;font-weight:900;color:'+(score>=80?'#3ba36e':score>=60?'#b98a2e':'#d4607a')+'">'+score+' 分</div>'+
     '<div style="font-size:.82rem;font-weight:800;color:var(--soft);margin-top:.2rem">答對 '+right+' / '+EXAM.list.length+(auto?'　（時間到自動交卷）':'')+'</div>'+
@@ -4701,6 +4863,7 @@ window.submitExam = function(auto){
   window.scrollTo(0,0);
 };
 window.goExamMenu = function(){
+  document.body.classList.remove('examing');
   if(EXAM.timer){ clearInterval(EXAM.timer); EXAM.timer=null; }
   EXAM.list = []; EXAM.pick = [];
   if(location.hash === '#/exam'){ route(); } else { location.hash = '#/exam'; }
@@ -4721,8 +4884,8 @@ function renderKeys(){
       });
     });
   });
-  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none">← 回總覽</a>'+
-    '<div class="pgh">⚡ 口訣速查 <em>考前 5 分鐘掃一遍</em></div>'+html+'</div>';
+  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none;display:inline-flex;align-items:center;gap:.25rem">'+TIC.prev+' 回總覽</a>'+
+    '<div class="pgh">'+ic('keys')+'口訣速查 <em>考前 5 分鐘掃一遍</em></div>'+html+'</div>';
 }
 
 /* ---------- 學習紀錄 ---------- */
@@ -4755,23 +4918,25 @@ function renderLog(){
     if(!r && !w) return '';
     return '<div class="lgrow">第 '+(i+1)+' 冊<b>'+(r+w)+' 題・'+Math.round(r/(r+w)*100)+'%</b></div>';
   }).join('');
-  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none">← 回總覽</a>'+
-    '<div class="pgh">📊 學習紀錄 <em>存在這台手機</em></div>'+
+  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none;display:inline-flex;align-items:center;gap:.25rem">'+TIC.prev+' 回總覽</a>'+
+    '<div class="pgh">'+ic('chart')+'學習紀錄 <em>存在這台手機</em></div>'+
     '<div style="background:#fff;border:2px solid #e3d8f7;border-radius:18px;padding:1rem;text-align:center;margin-bottom:.9rem">'+
     '<div style="font-size:1.7rem;font-weight:900;color:var(--grape-deep)">'+rate+'%</div>'+
     '<div style="font-size:.8rem;font-weight:800;color:var(--soft)">整體正確率・共 '+tot+' 題</div></div>'+
     '<div class="lgrow">已破關<b>'+doneCount()+' / '+ALL.length+'</b></div>'+
     '<div class="lgrow">總星數<b>★ '+totalStars()+'</b></div>'+
     '<div class="lgrow">錯題本<b>'+LOG.w.length+' 題</b></div>'+
-    (rows || '<div class="empty">還沒有作答紀錄</div>')+
-    (EXHIS.length ? '<div class="pgh" style="font-size:.95rem;margin-top:1rem">📝 考試紀錄</div>'+
+    (rows || '<div class="emptyc"><div class="eic">'+ICO.chart+'</div><b>還沒有作答紀錄</b>'+
+      '<p>去練一關，這裡就會開始記錄你的正確率<br>和每一冊的熟練度。</p>'+
+      '<div class="erow"><a class="p" href="#/b/1">先去練第一冊</a></div></div>')+
+    (EXHIS.length ? '<div class="pgh" style="font-size:.95rem;margin-top:1rem">'+ic('exam')+'考試紀錄</div>'+
       EXHIS.slice().reverse().map(function(e){
         var d = new Date(e.t);
         var ds = (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
         return '<div class="lgrow" style="font-size:.78rem">'+ds+'・'+(e.sc? '第 '+e.sc+' 冊':'六冊混合')+((e.d&&DCFG[e.d])?'・'+DCFG[e.d].lb:'')+
           (e.n?'・'+e.n+' 題':'')+'<b>'+e.s+' 分</b></div>';
       }).join('') : '')+
-    '<button class="bigbtn" type="button" onclick="copyLog(this)">📤 產生給老師看的紀錄</button>'+
+    '<button class="bigbtn" type="button" onclick="copyLog(this)">'+ic('share')+' 產生給老師看的紀錄</button>'+
     '<p style="font-size:.72rem;color:var(--faint);font-weight:700;line-height:1.7;text-align:center">按下去會複製一段文字，貼到 LINE 給老師就好。</p>'+
     '<button class="bigbtn gray" type="button" onclick="clearLog()">清除這台手機的作答紀錄</button></div>';
 }
