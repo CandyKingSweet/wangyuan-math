@@ -752,6 +752,27 @@ body.examing{padding-bottom:1.2rem!important}
 .mastery .mbar i{display:block;height:100%;background:linear-gradient(90deg,#b79cff,#7c5cf0);border-radius:99px;
   transition:width .3s ease}
 
+/* 年級選擇 */
+.gcard{margin:.2rem 0 .9rem;background:linear-gradient(160deg,#fff8e6,#fffdf7);border:1.5px solid #ffe1a6;
+  border-radius:18px;padding:.9rem .95rem;box-shadow:0 6px 16px rgba(226,178,60,.13)}
+.gcard-h{display:flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:900;color:#8a5a12}
+.gcard-h em{font-style:normal;margin-left:auto;font-size:.66rem;color:#b58a45;font-weight:800}
+.gsel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem;margin-top:.6rem}
+.gsel button{background:#fff;border:1.5px solid #ffe1a6;border-radius:14px;padding:.58rem .3rem;cursor:pointer;
+  font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:.12rem;transition:.15s}
+.gsel button:active{transform:scale(.97)}
+.gsel b{font-size:1rem;font-weight:900;color:#6a4fd8}
+.gsel small{font-size:.62rem;font-weight:800;color:#b09a76}
+.gbar{display:flex;align-items:center;gap:.35rem;margin:.2rem 0 .8rem;background:#f7f3ff;border:1.5px solid #e6dbff;
+  border-radius:14px;padding:.45rem .7rem;font-size:.76rem;font-weight:800;color:#6553a0}
+.gbar b{color:#5b3fd0;font-size:.84rem}
+.gbar .gb-sw{margin-left:auto;background:#fff;border:1.5px solid #d9c8fb;border-radius:99px;padding:.2rem .58rem;
+  font-family:inherit;font-size:.7rem;font-weight:900;color:#6b4ad0;cursor:pointer}
+.bkcard.mine{border-color:#b79cff;box-shadow:0 8px 22px rgba(124,92,240,.16)}
+.mine-tag{position:absolute;top:.5rem;right:1.5rem;font-size:.58rem;font-weight:900;color:#fff;background:#7c5cf0;
+  border-radius:99px;padding:.1rem .4rem;letter-spacing:.02em}
+.mine-tag.ghost{background:#efe9fb;color:#7c5cf0}
+
 .daily{margin:.2rem 0 .9rem;background:linear-gradient(160deg,#0f1836,#22306b);border-radius:18px;
   padding:.85rem .95rem;color:#fff;box-shadow:0 8px 20px rgba(24,36,84,.22)}
 .daily-h{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:900;color:#ffd75e}
@@ -4332,8 +4353,12 @@ function bookStat(b){
 function bookCards(){
   return BOOKS.map(function(b,bi){
     var st = bookStat(b);
+    var cur = curBookNo(), same = gradeBooks(GRADE).indexOf(bi+1) >= 0;
+    var mine = same;
+    var tag = (cur===bi+1) ? '<span class="mine-tag">你現在這冊</span>' : (same ? '<span class="mine-tag ghost">同一年級</span>' : '');
     var pct = st.total ? (st.got/(st.total*3)*100) : 0;
-    return '<a class="bkcard c'+(bi+1)+(st.ready?'':' fresh')+'" href="#/b/'+(bi+1)+'">'+
+    return '<a class="bkcard c'+(bi+1)+(st.ready?'':' fresh')+(mine?' mine':'')+'" href="#/b/'+(bi+1)+'">'+
+      tag+
       '<span class="go">›</span>'+
       '<div class="bn">'+b.name+'</div>'+
       '<div class="bg">'+b.grade+'</div>'+
@@ -4369,11 +4394,73 @@ function anyProgress(){
 }
 function contCard(){
   var started = anyProgress();
-  var t=null;
-  for(var i=0;i<ALL.length;i++){ if((stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } }
+  var cb = curBookNo(), allow = cb ? curBookIds() : null, t=null, i;
+  if(allow){ for(i=0;i<ALL.length;i++){ if(allow[ALL[i].id] && (stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } } }
+  if(!t){ for(i=0;i<ALL.length;i++){ if((stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } } }
   if(!t) return '<a class="cont" href="#/exam"><span class="c-ic">'+ICO.trophy+'</span><div><b>63 關全拿滿星了！</b><em>去考試模式驗收一下</em></div><span class="c-go">›</span></a>';
+  if(!started && allow && allow[t.id]) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>從這冊第一關開始：'+t.sec.name+'</b><em>'+gradeName(GRADE)+termName()+'・約 10 分鐘</em></div><span class="c-go">›</span></a>';
   if(!started) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>從第一關開始：'+t.sec.name+'</b><em>還沒開始，先破第一關（約 10 分鐘）</em></div><span class="c-go">›</span></a>';
   return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>繼續上次：'+t.sec.name+'</b><em>'+t.book.name+' ・ '+t.ch.name+'</em></div><span class="c-go">›</span></a>';
+}
+
+/* ---------- 年級分流 ---------- */
+var GRADEKEY = 'wangyuan-grade-v1';
+var GRADE = '';
+try{ GRADE = localStorage.getItem(GRADEKEY)||''; }catch(e){ GRADE=''; }
+function gradeBooks(g){
+  if(g==='1') return [1,2];
+  if(g==='2') return [3,4];
+  if(g==='3') return [5,6];
+  return [1,2,3,4,5,6];
+}
+function gradeName(g){ return g==='1'?'國一':(g==='2'?'國二':(g==='3'?'國三':'')); }
+function gradeRange(g){ var b=gradeBooks(g); return '第 '+b[0]+'–'+b[b.length-1]+' 冊'; }
+function gradeAllow(){
+  var allow={};
+  gradeBooks(GRADE).forEach(function(bi){
+    var b=BOOKS[bi-1]; if(!b) return;
+    b.chs.forEach(function(c){ c.secs.forEach(function(s){ allow[s.id]=1; }); });
+  });
+  return allow;
+}
+function termOf(d){ d=d||new Date(); var m=d.getMonth()+1; return (m>=8||m===1)?'up':'down'; }
+function termName(t){ return (t||termOf())==='up'?'上學期':'下學期'; }
+function curBookNo(){
+  if(!GRADE) return null;
+  var b=gradeBooks(GRADE); if(b.length<2) return null;
+  return termOf()==='up' ? b[0] : b[1];
+}
+function curBookIds(){
+  var allow={}, n=curBookNo(); if(!n) return allow;
+  var b=BOOKS[n-1]; if(!b) return allow;
+  b.chs.forEach(function(c){ c.secs.forEach(function(x){ allow[x.id]=1; }); });
+  return allow;
+}
+function setGrade(g){
+  GRADE = g || '';
+  try{ if(GRADE) localStorage.setItem(GRADEKEY,GRADE); else localStorage.removeItem(GRADEKEY); }catch(e){}
+}
+function gradeCard(){
+  if(!GRADE){
+    return '<div class="gcard"><div class="gcard-h">'+ic('cap')+'你是幾年級？<em>學期依日期自動判定</em></div>'+
+      '<div class="gsel">'+
+        '<button type="button" data-g="1"><b>國一</b><small>第 1–2 冊</small></button>'+
+        '<button type="button" data-g="2"><b>國二</b><small>第 3–4 冊</small></button>'+
+        '<button type="button" data-g="3"><b>國三</b><small>第 5–6 冊</small></button>'+
+      '</div></div>';
+  }
+  var cb=curBookNo();
+  return '<div class="gbar">'+ic('cap')+'你在 <b>'+gradeName(GRADE)+'</b>'+
+    '<span>· '+termName()+(cb? ' · 第 '+cb+' 冊':'')+'</span>'+
+    '<button type="button" class="gb-sw" data-g="">換年級</button></div>';
+}
+function bindGrade(){
+  [].slice.call(document.querySelectorAll('button[data-g]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      setGrade(b.getAttribute('data-g')||'');
+      route();
+    });
+  });
 }
 
 /* ---------- 每日一題 ---------- */
@@ -4383,7 +4470,14 @@ try{ DAILY = JSON.parse(localStorage.getItem(DAILYKEY)||'null'); }catch(e){ DAIL
 function saveDaily(){ try{ localStorage.setItem(DAILYKEY, JSON.stringify(DAILY)); }catch(e){} }
 function todayStr(){ var t=new Date(); return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(); }
 function dailyPick(){
-  var ids=[]; Object.keys(LESSONS).forEach(function(k){ if(LESSONS[k].quiz && LESSONS[k].quiz.length) ids.push(k); });
+  var pools=[curBookIds(), gradeAllow(), null], ids=[], allow=null;
+  for(var i=0;i<pools.length;i++){
+    allow=pools[i]; ids=[];
+    Object.keys(LESSONS).forEach(function(k){
+      if(LESSONS[k].quiz && LESSONS[k].quiz.length && (!allow || allow[k])) ids.push(k);
+    });
+    if(ids.length) break;
+  }
   ids.sort();
   if(!ids.length) return null;
   var ds=todayStr(), h=0;
@@ -4394,8 +4488,9 @@ function dailyPick(){
 }
 function dailyState(){
   var p=dailyPick(); if(!p) return null;
-  if(!DAILY || DAILY.d !== p.d){
-    DAILY = {d:p.d, id:p.id, qi:p.qi, done:false, ok:false, hist:(DAILY&&DAILY.hist)||{}};
+  var cb=curBookNo();
+  if(!DAILY || DAILY.d !== p.d || (cb && DAILY.b !== cb)){
+    DAILY = {d:p.d, id:p.id, qi:p.qi, b:cb, done:false, ok:false, hist:(DAILY&&DAILY.hist)||{}};
     saveDaily();
   }
   if(!DAILY.hist) DAILY.hist={};
@@ -4474,8 +4569,9 @@ function renderHome(){
   var totalReady = Object.keys(LESSONS).length;
   return '<div class="wrap">'+
     '<div class="hero"><img class="hero-ico" alt="王元數學大冒險" src="'+LGICO+'"><h1>歡迎來到<br><em>王元數學大冒險</em></h1>'+
-      '<p>六冊 '+ALL.length+' 關全部開放了。選一冊開始。</p>'+
+      '<p>'+(GRADE? '你在 '+gradeName(GRADE)+termName()+'，先從第 '+curBookNo()+' 冊開始。' : '六冊 '+ALL.length+' 關全部開放了。選一冊開始。')+'</p>'+
       '<div class="chips"><span>✦ '+ALL.length+' 關全開</span><span>✦ 考試三種難度</span><span>✦ 口訣速查</span></div></div>'+
+    gradeCard()+
     '<div class="findbox"><input id="findIn" type="search" placeholder="找單元，例如：平方差、圓周角、因式分解" autocomplete="off" oninput="doFind(this.value)"><span class="f-ic">'+ICO.search+'</span><div id="findOut"></div></div>'+
     contCard()+dailyCard()+weakCard()+
     '<div class="pgbox"><div class="lab"><span>整趟冒險進度</span><span id="pgTxt">'+d+' / '+ALL.length+' 關</span></div>'+
@@ -4965,6 +5061,7 @@ function _route(){
   else if(h === 'log'){ app.innerHTML = renderLog(); }
   else {
     app.innerHTML = renderHome();
+    bindGrade();
     bindDaily();
   }
   document.body.classList.remove('examing');
