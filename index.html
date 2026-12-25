@@ -697,7 +697,8 @@ body{padding-bottom:94px;letter-spacing:.005em}
 .quick a:nth-child(2) .icn{color:#5b3fd6}
 .quick a:nth-child(3) .icn{color:#c08a00;background:linear-gradient(135deg,#fff7e0,#fffdf6);box-shadow:inset 0 0 0 1.5px #ffe8b8}
 .quick a:nth-child(4) .icn{color:#2b6fb8;background:linear-gradient(135deg,#eaf3ff,#fbfdff);box-shadow:inset 0 0 0 1.5px #cfe2fa}
-.quick a{line-height:1.1;gap:.42rem}
+.quick a{line-height:1.1;gap:.42rem;flex-wrap:wrap;row-gap:.28rem}
+.quick a b{margin-left:auto}
 .quick a>span{white-space:nowrap}
 .quick a b{flex:none;white-space:nowrap}
 .quick a .icn{width:1.85rem;height:1.85rem;font-size:.95rem}
@@ -912,7 +913,7 @@ body.examing{padding-bottom:1.2rem!important}
 <footer class="ft"><div class="ft-in">
   <div class="ft-brand"><img class="ft-ico" alt=""><div><b>王元數學大冒險</b><span>國中數學六冊 63 關・免費・不用登入</span></div></div>
   <div class="ft-links"><a href="#/keys">口訣速查</a><a href="#/exam">考試模式</a><a href="#/wrong">錯題本</a><a href="#/log">學習紀錄</a></div>
-  <p class="ft-note">進度、星星與錯題只存在這台裝置；換手機請回首頁用「進度碼」接續。</p>
+  <p class="ft-note">登入班級後，進度會跟著你到每台裝置；沒登入就只留在這台手機。</p>
 </div></footer>
 <nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
 
@@ -4698,7 +4699,7 @@ function renderHome(){
     hwCard()+contCard()+dailyCard()+weakCard()+
     '<div class="pgbox"><div class="lab"><span>整趟冒險進度</span><span id="pgTxt">'+d+' / '+ALL.length+' 關</span></div>'+
       '<div class="track"><i id="pgBar" style="width:'+pct.toFixed(1)+'%"></i></div>'+
-      '<button class="sync-btn" type="button" onclick="syncToggle()">'+ic('refresh')+' 換手機？用進度碼接續</button>'+
+      '<button class="sync-btn" type="button" onclick="syncToggle()">'+ic('refresh')+' 沒登入？用進度碼換手機</button>'+
       '<div class="sync-panel" id="syncPanel" hidden>'+
         '<p class="sync-lb">你這台的進度碼</p><div class="sync-code" id="syncCode">—</div>'+
         '<p class="sync-lb">在另一台裝置把碼貼進來：</p>'+
