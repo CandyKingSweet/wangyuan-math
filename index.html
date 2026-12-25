@@ -34,8 +34,10 @@ b,strong{font-weight:800}
 .tb{position:sticky;top:0;z-index:30;background:rgba(253,249,241,.94);
   backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
 .tb-in{max-width:900px;margin:0 auto;padding:.55rem .9rem;display:flex;align-items:center;gap:.5rem}
-.logo{display:flex;align-items:center;gap:.35rem;font-weight:900;font-size:1rem;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+.logo{display:flex;align-items:center;gap:.35rem;font-weight:900;font-size:1rem;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-touch-callout:none;transition:transform .12s}
 .logo .dino{font-size:1.25rem}
+.logo.hold{transform:scale(.94)}
+.logo.hold .lg-ico{box-shadow:0 0 0 4px rgba(76,135,72,.25)}
 .logo .lg-ico{width:1.7rem;height:1.7rem;border-radius:50%;object-fit:cover;flex:none;border:2px solid #ffe0a3;background:#fff8ec;box-shadow:0 2px 6px rgba(124,92,255,.18);-webkit-touch-callout:none;pointer-events:none}
 .logo small{font-weight:700;font-size:.62rem;color:var(--faint);letter-spacing:.04em}
 .starpill{margin-left:auto;background:#fff;border:2px solid #ffe6a8;border-radius:999px;
@@ -1228,7 +1230,7 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 <main id="app"></main>
 <footer class="ft"><div class="ft-in">
   <div class="ft-brand"><img class="ft-ico" alt=""><div><b>王元數學大冒險</b><span>國中數學六冊 63 關・免費・免登入也能玩</span></div></div>
-  <div class="ft-links"><a href="#/keys">口訣速查</a><a href="#/exam">考試模式</a><a href="#/wrong">錯題本</a><a href="#/log">學習紀錄</a></div>
+  <div class="ft-links"><a href="#/keys">口訣速查</a><a href="#/exam">考試模式</a><a href="#/wrong">錯題本</a><a href="#/log">學習紀錄</a><a href="#/t" onclick="window.enterTeacher();return false;" style="opacity:.55">教師登入</a></div>
   <p class="ft-note">登入班級後，進度會跟著你到每台裝置；沒登入就只留在這台手機。</p>
 </div></footer>
 <nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
@@ -5422,6 +5424,13 @@ function paintTeacherBadge(){
     document.body.appendChild(b);
   } else if(!TEACHER && b){ b.remove(); }
 }
+window.enterTeacher = function(){
+  TEACHER = true;
+  try{ localStorage.setItem('wangyuan-teacher','1'); }catch(e){}
+  paintTeacherBadge();
+  if(location.hash !== '#/t'){ location.hash = '#/t'; }
+  route();
+};
 window.toggleTeacher = function(){
   TEACHER = !TEACHER;
   try{ localStorage.setItem('wangyuan-teacher', TEACHER ? '1' : '0'); }catch(e){}
@@ -5442,42 +5451,57 @@ function renderTea(L){
     var lg = document.querySelector('.logo');
     if(!lg || lg._tbound) return;
     lg._tbound = true;
-    var n = 0, tm = null, lastTouch = 0, holdT = null, suppress = 0;
-    function hit(){
-      n++;
-      clearTimeout(tm);
+    var n = 0, tm = null, start = 0, holdT = null, suppress = 0, longDone = false;
+    var HOLD = 1200;
+    function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+    function taps(){
+      n++; clearTimeout(tm);
       tm = setTimeout(function(){ n = 0; }, 1600);
-      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+      buzz(8);
       if(n >= 5){ n = 0; clearTimeout(tm); window.toggleTeacher(); }
     }
-    /* 手機：長按 1.4 秒開關教師模式（不會觸發瀏覽器雙擊放大） */
-    lg.addEventListener('touchstart', function(e){
-      lastTouch = Date.now();
-      if(e.cancelable) e.preventDefault();
+    function fire(){
+      if(longDone) return;
+      longDone = true; suppress = Date.now() + 1000; n = 0; clearTimeout(tm);
+      lg.classList.remove('hold');
+      buzz([12,40,12]);
+      window.toggleTeacher();
+    }
+    function begin(e){
+      if(e && e.type === 'touchstart' && e.cancelable){ try{ e.preventDefault(); }catch(_){} }
+      start = Date.now(); longDone = false;
       clearTimeout(holdT);
-      holdT = setTimeout(function(){
-        suppress = Date.now() + 900;
-        n = 0; clearTimeout(tm);
-        try{ if(navigator.vibrate) navigator.vibrate([12,40,12]); }catch(err){}
-        window.toggleTeacher();
-      }, 1400);
-    }, {passive:false});
-    lg.addEventListener('touchend', function(e){
-      lastTouch = Date.now();
-      clearTimeout(holdT);
-      if(e.cancelable) e.preventDefault();
+      lg.classList.add('hold');
+      holdT = setTimeout(fire, HOLD);
+    }
+    function finish(cancelled){
+      var dt = start ? (Date.now() - start) : 0;
+      clearTimeout(holdT); lg.classList.remove('hold');
+      if(longDone){ longDone = false; start = 0; return; }
+      start = 0;
+      /* iOS 可能在長按途中送 touchcancel：只要按夠久就照算 */
+      if(cancelled && dt >= HOLD - 200){ fire(); return; }
       if(Date.now() < suppress) return;
-      hit();
-    }, {passive:false});
-    lg.addEventListener('touchcancel', function(){ clearTimeout(holdT); suppress = 0; });
-    lg.addEventListener('touchmove', function(){ clearTimeout(holdT); }, {passive:true});
-    /* 滑鼠／鍵盤：走 click */
-    lg.addEventListener('click', function(e){
-      if(Date.now() - lastTouch < 1000) return;
-      hit();
-    });
+      taps();
+    }
+    function abort(){ clearTimeout(holdT); lg.classList.remove('hold'); start = 0; }
+    /* 觸控：包一層，確保 iOS Safari 也吃得到 */
+    lg.addEventListener('touchstart', begin, {passive:false});
+    lg.addEventListener('touchend', function(e){ if(e.cancelable){ try{ e.preventDefault(); }catch(_){} } finish(false); }, {passive:false});
+    lg.addEventListener('touchcancel', function(){ finish(true); });
+    lg.addEventListener('touchmove', abort, {passive:true});
+    /* 滑鼠／觸控板：直接算按住時間 */
+    if(window.PointerEvent){
+      lg.addEventListener('pointerdown', function(e){ if(e.pointerType === 'touch') return; begin(e); });
+      lg.addEventListener('pointerup', function(e){ if(e.pointerType === 'touch') return; finish(false); });
+      lg.addEventListener('pointercancel', function(e){ if(e.pointerType === 'touch') return; finish(true); });
+    } else {
+      lg.addEventListener('mousedown', begin);
+      lg.addEventListener('mouseup', function(){ finish(false); });
+    }
     lg.addEventListener('contextmenu', function(e){ e.preventDefault(); });
     lg.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+    lg.addEventListener('selectstart', function(e){ e.preventDefault(); });
   }
   var keybuf = '';
   document.addEventListener('keydown', function(e){
