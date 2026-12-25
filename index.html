@@ -5330,11 +5330,8 @@ window.enterTeacher = function(){
   if(location.hash !== '#/t'){ location.hash = '#/t'; } else { route(); }
 };
 window.toggleTeacher = function(){
-  TEACHER = !TEACHER;
-  try{ localStorage.setItem('wangyuan-teacher', TEACHER ? '1' : '0'); }catch(e){}
-  paintTeacherBadge();
-  ytoast(TEACHER ? '教師模式已開啟：單元頁多出「本職學能」' : '教師模式已關閉，回到學生版');
-  sfx('pop'); route();
+  /* 一律只帶到密碼頁，任何人都不能靠快捷鍵直接打開教師模式 */
+  window.enterTeacher();
 };
 function renderTea(L){
   if(!TEACHER || !L.tea || !L.tea.length) return '';
