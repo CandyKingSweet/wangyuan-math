@@ -457,10 +457,10 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .exm-q .opt.on{border-color:#9a7dff;background:#f6f1ff}
 .ex-timer{position:sticky;top:.3rem;z-index:5;background:#fff;border:2px solid #e3d8f7;border-radius:14px;padding:.5rem .8rem;display:flex;align-items:center;gap:.5rem;font-weight:900;font-size:.85rem;margin-bottom:.7rem}
 .kc{background:#fffaf0;border:2px solid #ffe0a3;border-radius:14px;padding:.65rem .8rem;margin-bottom:.5rem}
-.kc .kt{font-size:.85rem;font-weight:900;color:#8a5f00;line-height:1.5}
+.kc .kt{font-size:.85rem;font-weight:900;color:#8a5f00;line-height:1.75;text-wrap:pretty}
 .kc .kt.kitem{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed #ffe6bd}
 .kc .kt.kitem+.ks{margin-top:.2rem}
-.kc .ks{font-size:.75rem;font-weight:700;color:var(--soft);margin-top:.18rem;line-height:1.5}
+.kc .ks{font-size:.75rem;font-weight:700;color:var(--soft);margin-top:.22rem;line-height:1.72;text-wrap:pretty}
 .wr-item .wm button.wrdel{margin-left:auto;background:#fff;border:1.5px solid #ffcdbb;color:#d1553a;font-size:.7rem;font-weight:900;
   padding:.22rem .6rem;border-radius:999px;cursor:pointer}
 .wrdel:active{transform:scale(.95)}
@@ -636,7 +636,7 @@ body{padding-bottom:94px;letter-spacing:.005em}
   background:none!important;box-shadow:none!important;padding:.4rem 0!important}
 .key ul.kc li:first-child{border-top:0!important;padding-top:.1rem!important}
 .key ul.kc li:before{display:none!important}
-.key ul.kc li .t{display:block;font-size:.86rem!important;font-weight:800!important;color:#5f5680!important;line-height:1.55!important}
+.key ul.kc li .t{display:block;font-size:.86rem!important;font-weight:800!important;color:#5f5680!important;line-height:1.7!important;text-wrap:pretty}
 .key ul.kc li .s{display:block;font-size:.79rem!important;font-weight:700!important;color:#9a92ab!important;line-height:1.7!important;margin-top:.12rem}
 .key .key-tip{margin:.1rem 0 .5rem}
 .ro{display:flex;flex-direction:column;gap:.42rem;margin-top:.55rem}
@@ -968,7 +968,7 @@ D['1-1-2'] = {
   try:{q:'① (−4) + (−6)　② (−9) + 5　③ 7 − (−3)', btn:'我算完了，看規律 →', a:'① −10　② −4　③ 10', note:'同號就把數字加起來、符號照抄；異號用大的減小的、跟大的同號；減一個負數等於加正數。'},
   key:[
     {t:'同號相加：數字相加，符號照抄', s:'(−3) + (−4) = −7。'},
-    {t:'異號相加：絕對值大的減小的，答案跟絕對值大的同號', s:'(−7) + 3：7 比 3 大又是負的，所以 7 − 3 = 4 取負 → −4。'},
+    {t:'異號相加：大減小，符號跟大的', s:'(−7) + 3：7 比 3 大又是負的，所以 7 − 3 = 4 取負 → −4。'},
     {t:'減一個數，就是加它的相反數', s:'(−5) − (−3) = (−5) + 3 = −2。'}
   ],
   slide:{type:'numline', title:'從起點出發，往右是加、往左是減',
@@ -1046,7 +1046,7 @@ D['1-1-4'] = {
   key:[
     {t:'底數在下面，指數在上面；指數是連乘幾次', s:'2³ = 2×2×2 = 8。'},
     {t:'科學記號：一個 1 到 10 的數 × 10 的次方', s:'5200 = 5.2 × 10³。'},
-    {t:'小數點往左移幾位，次方正幾；往右移幾位，次方負幾', s:'0.0036 → 3.6 是往右 3 位，所以 = 3.6 × 10⁻³。'}
+    {t:'左移幾位＝正幾次方，右移＝負幾次方', s:'0.0036 → 3.6 是往右 3 位，所以 = 3.6 × 10⁻³。'}
   ],
   try:{q:'2³ ＝ ?　　2⁴ ＝ ?　　2⁵ ＝ ?', btn:'我算完了，看規律 →',
     a:'8　16　32', note:'每多一個 2，就是上一個再乘 2。所以次方不是新東西，它只是在數「乘了幾次」。'},
@@ -1120,7 +1120,7 @@ D['1-2-2'] = {
   book:'第 1 冊', ch:'第 2 章 標準分解式與分數運算',
   name:'最大公因數與最小公倍數', sub:'公因數取小、公倍數取大',
   key:[
-    {t:'最大公因數：只取「兩邊都有」的質因數，次方取小的', s:'像是兩人的共同點。'},
+    {t:'最大公因數：兩邊都有的質因數，次方取小的', s:'像是兩人的共同點。'},
     {t:'最小公倍數：每個質因數都拿，次方取大的', s:'像是要湊出兩邊都裝得下的箱子。'},
     {t:'互質：公因數只有 1', s:'例如 8 和 9 互質。'}
   ],
@@ -1198,7 +1198,7 @@ D['1-2-4'] = {
   key:[
     {t:'分數相乘：分子乘分子、分母乘分母', s:'可以先約分再乘，數字比較小。'},
     {t:'分數相除：把後面的分數顛倒，變成乘法', s:'除以 2/3 就是乘以 3/2。'},
-    {t:'指數律：同底相乘次方相加、相除相減、次方再乘次方', s:'2³×2⁴ = 2⁷。'}
+    {t:'同底：相乘相加、相除相減、次方再相乘', s:'2³×2⁴ = 2⁷。'}
   ],
   try:{q:'(2/3) × (3/4) ＝ ?　　(2/3) ÷ (3/4) ＝ ?', btn:'我算完了，看規律 →',
     a:'1/2　8/9', note:'乘法直接分子乘分子；除法把後面那個顛倒再乘。除越大，結果越小；除比 1 小的，結果反而變大。'},
@@ -2666,8 +2666,8 @@ D['4-3-2'] = {
   try:{q:'給你一條線段 AB，只用圓規和直尺，怎麼畫出它的中垂線？先自己試一次。', btn:'我算完了，看規律 →', a:'以 A、B 為圓心，取「大於 AB 一半」的同一個半徑各畫一弧，兩弧交於上下兩點，把兩點連起來就是中垂線。', note:'關鍵是同一個半徑、而且要大於 AB 的一半，半徑太小兩弧碰不到。'},
   key:[
     {t:'尺規作圖只能用「沒有刻度的直尺」和圓規', s:'不能用尺量長度。'},
-    {t:'作中垂線：以兩端點為圓心，同半徑畫弧交兩點，連線', s:'半徑要大於一半，否則弧不會交。'},
-    {t:'作角平分線：以頂點畫弧，再從兩交點各畫弧，連頂點', s:'兩段弧的半徑要一樣。'}
+    {t:'中垂線：兩端點各畫弧，交兩點連起來', s:'半徑要大於一半，否則弧不會交。'},
+    {t:'角平分線：頂點畫弧，交點再畫弧，連頂點', s:'兩段弧的半徑要一樣。'}
   ],
   steps:{title:'作 AB 的中垂線',
     list:['以 A 為圓心，取大於 AB 一半的半徑畫弧','以 B 為圓心，用同樣半徑畫弧，兩弧交於 P、Q',
@@ -3120,9 +3120,9 @@ D['5-1-4'] = {
   book:'第 5 冊', ch:'第 1 章 相似形與三角比',
   name:'相似三角形的應用與三角比', sub:'sin、cos、tan 就是三個邊的比',
   key:[
-    {t:'sin = 對邊 ÷ 斜邊，cos = 鄰邊 ÷ 斜邊，tan = 對邊 ÷ 鄰邊', s:'口訣：sin 對斜、cos 鄰斜、tan 對鄰。'},
+    {t:'sin=對/斜、cos=鄰/斜、tan=對/鄰', s:'口訣：sin 對斜、cos 鄰斜、tan 對鄰。'},
     {t:'30-60-90 的邊比是 1 : √3 : 2', s:'45-45-90 是 1 : 1 : √2。'},
-    {t:'常用近似值：sin30° = 1/2、cos60° = 1/2、tan45° = 1', s:'這幾個要背熟。'}
+    {t:'sin30°=1/2、cos60°=1/2、tan45°=1', s:'這幾個要背熟。'}
   ],
   try:{q:'直角三角形，對邊 3、斜邊 5，sin 是多少？', btn:'我算完了 →',
     a:'3/5 = 0.6', note:'sin 就是對邊除以斜邊。'},
@@ -3166,7 +3166,7 @@ D['5-2-1'] = {
   book:'第 5 冊', ch:'第 2 章 圓形',
   name:'點、線、圓', sub:'看距離就知道在哪裡',
   key:[
-    {t:'點到圓心距離 d：d > r 在外、d = r 在圓上、d < r 在內', s:'一個判準解決三種情況。'},
+    {t:'d>r 在外、d=r 在圓上、d<r 在內', s:'一個判準解決三種情況。'},
     {t:'切線與半徑垂直，而且只交一點', s:'看到切線就畫半徑，一定垂直。'},
     {t:'弦的垂直平分線一定通過圓心', s:'找圓心的方法。'}
   ],
@@ -3258,7 +3258,7 @@ D['5-3-1'] = {
   try:{q:'已知：兩直線被一直線所截，同位角相等。求證：這兩直線平行。先試著寫出已知、過程、結論三段。', btn:'我算完了，看規律 →', a:'假設兩線不平行，則必相交成三角形；三角形的外角大於不相鄰的內角，與同位角相等矛盾，故兩線平行。', note:'證明的骨架就是三段：已知 → 推理 → 結論，每一步都要說得出理由（這裡用的是反證法）。'},
   key:[
     {t:'證明三段：已知、推理過程、結論', s:'每一行都要寫「為什麼」。'},
-    {t:'常用理由：定義、性質、已知條件、之前證過的定理', s:'不能寫「看起來就是」。'},
+    {t:'常用理由：定義、性質、已知條件、證過的定理', s:'不能寫「看起來就是」。'},
     {t:'反證法：先假設結論不成立，推到矛盾', s:'矛盾就代表原假設錯。'}
   ],
   steps:{title:'證明：等腰三角形兩底角相等',
@@ -3580,7 +3580,7 @@ D['6-3-1'] = {
   book:'第 6 冊', ch:'第 3 章 統計與機率',
   name:'次數分配與資料展示', sub:'什麼資料配什麼圖',
   key:[
-    {t:'比大小用長條圖，看趨勢用折線圖，看比例用圓餅圖', s:'選錯圖，訊息就傳錯。'},
+    {t:'比大小長條圖、看趨勢折線圖、看比例圓餅圖', s:'選錯圖，訊息就傳錯。'},
     {t:'長條要相連，中間不能有縫', s:'分數、身高這種連續資料才用。'},
     {t:'同一份資料換圖，結論可能完全不同', s:'看圖要先看刻度與單位。'}
   ],
