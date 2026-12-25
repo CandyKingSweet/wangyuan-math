@@ -36,7 +36,6 @@ b,strong{font-weight:800}
 .tb-in{max-width:900px;margin:0 auto;padding:.55rem .9rem;display:flex;align-items:center;gap:.5rem}
 .logo{display:flex;align-items:center;gap:.35rem;font-weight:900;font-size:1rem;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-touch-callout:none;transition:transform .12s}
 .logo .dino{font-size:1.25rem}
-.logo.hold{transform:scale(.94)}
 .hhd{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.35rem 0 .45rem}
 .hhd-l{display:flex;align-items:center;gap:.55rem;min-width:0}
 .hhd-l .hero-ico{width:2.5rem;height:2.5rem;border-radius:50%;flex:none;border:2px solid #ffe0a3;background:#fff8ec;box-shadow:0 2px 6px rgba(124,92,255,.16)}
@@ -60,7 +59,6 @@ b,strong{font-weight:800}
 .gline button:active{transform:scale(.96)}
 .gline em{font-style:normal;color:var(--faint);font-weight:800}
 
-.logo.hold .lg-ico{box-shadow:0 0 0 4px rgba(76,135,72,.25)}
 .logo .lg-ico{width:1.7rem;height:1.7rem;border-radius:50%;object-fit:cover;flex:none;border:2px solid #ffe0a3;background:#fff8ec;box-shadow:0 2px 6px rgba(124,92,255,.18);-webkit-touch-callout:none;pointer-events:none}
 .logo small{font-weight:700;font-size:.62rem;color:var(--faint);letter-spacing:.04em}
 .starpill{margin-left:auto;background:#fff;border:2px solid #ffe6a8;border-radius:999px;
@@ -794,6 +792,13 @@ body.examing{padding-bottom:1.2rem!important}
 .daily-o button.ok{background:rgba(55,201,139,.28);border-color:#37c98b}
 .daily-o button.no{background:rgba(240,80,80,.26);border-color:#ef6b6b}
 .daily-f{font-size:.74rem;font-weight:800;color:#bfe6d2;margin-top:.55rem;line-height:1.7}
+.daily-f:empty{display:none}
+.loginbar{display:flex;align-items:center;gap:.5rem;margin:.15rem 0 .5rem;padding:.52rem .8rem;
+  background:#fff;border:1.5px dashed #D9BE8C;border-radius:12px;text-decoration:none;color:#3A6B38}
+.loginbar .icn{width:1.05rem;height:1.05rem;flex:none;color:#4C8748}
+.loginbar b{font-size:.82rem;font-weight:900}
+.loginbar em{margin-left:auto;font-style:normal;font-size:.72rem;font-weight:800;color:var(--faint)}
+.loginbar>svg:last-child{width:.85rem;height:.85rem;flex:none;color:var(--faint)}
 .daily-f a{color:#ffd75e;font-weight:900}
 
 .weakc{margin:.1rem 0 .9rem;background:#fff6f4;border:1.5px solid #ffd3c6;border-radius:16px;padding:.8rem .9rem}
@@ -4697,7 +4702,7 @@ function bookCards(){
     var st = bookStat(b);
     var cur = curBookNo(), same = gradeBooks(GRADE).indexOf(bi+1) >= 0;
     var mine = same;
-    var tag = (cur===bi+1) ? '<span class="mine-tag">現在這冊</span>' : (same ? '<span class="mine-tag ghost">同一年級</span>' : '');
+    var tag = (cur===bi+1) ? '<span class="mine-tag">現在這冊</span>' : '';
     var pct = st.total ? (st.got/(st.total*3)*100) : 0;
     return '<a class="bkcard c'+(bi+1)+(st.ready?'':' fresh')+(mine?' mine':'')+'" href="#/b/'+(bi+1)+'">'+
       tag+
@@ -4705,18 +4710,19 @@ function bookCards(){
       '<div class="bn">'+b.name+'</div>'+
       '<div class="bg">'+b.grade+'</div>'+
 
-      '<div class="bar"><i style="width:'+pct.toFixed(0)+'%"></i></div>'+
-      '<div class="bmeta"><span>共 '+b.chs.length+' 章・'+(st.ready===st.total? st.total+' 節' : '開放 '+st.ready+' / '+st.total+' 節')+'</span><span>'+(function(){
-          var r=0,w=0;
-          b.chs.forEach(function(c){ c.secs.forEach(function(x){ var d=LOG.d[x.id]; if(d){ r+=d.r; w+=d.w; } }); });
-          return (r+w>0) ? Math.round(r/(r+w)*100)+'% ' : '';
-        })()+'⭐'+st.got+'</span></div>'+
+      (st.got ? '<div class="bar"><i style="width:'+pct.toFixed(0)+'%"></i></div>'+
+        '<div class="bmeta"><span>⭐'+st.got+'</span></div>' : '')+
       '</a>';
   }).join('');
 }
 window.doFind = function(v){
   var el = document.getElementById('findOut'); if(!el) return;
   v = (v||'').trim();
+  /* 老師入口：搜尋欄打 8011 */
+  if(v === '8011'){
+    var inp = document.getElementById('findIn'); if(inp) inp.value = '';
+    el.innerHTML = ''; window.enterTeacher(); return;
+  }
   if(!v){ el.innerHTML = ''; return; }
   var hits = [];
   ALL.forEach(function(x){
@@ -4873,7 +4879,7 @@ function dailyCard(){
   var shortOpt = q.o.every(function(o){ return String(o).replace(/<[^>]+>/g,'').length <= 8; });
   return '<div class="daily" data-daily="1"><div class="daily-h">'+ic('bulb')+'今日一題<em>30 秒就好</em></div>'+
     '<div class="daily-q">'+q.q+'</div><div class="daily-o'+(shortOpt?' row':'')+'">'+opts+'</div>'+
-    '<div class="daily-f" id="dailyF">答完才知道對錯，連續答對會累積天數。</div></div>';
+    '<div class="daily-f" id="dailyF"></div></div>';
 }
 function bindDaily(){
   var box=document.querySelector('[data-daily]'); if(!box) return;
@@ -4922,7 +4928,7 @@ function weakCard(){
 function renderHome(){
   var d = doneCount(), pct = ALL.length ? (d/ALL.length*100) : 0;
   var cb = curBookNo();
-  var sub = GRADE ? (gradeName(GRADE)+' · '+termName()+(cb? ' · 第 '+cb+' 冊':'')) : ('六冊 '+ALL.length+' 關 · 免費');
+  var sub = GRADE ? (gradeName(GRADE)+' · '+termName()+(cb? ' · 第 '+cb+' 冊':'')) : ('六冊 '+ALL.length+' 關');
   return '<div class="wrap">'+
     '<div class="hhd">'+
       '<div class="hhd-l"><b>'+sub+'</b></div>'+
@@ -4932,9 +4938,9 @@ function renderHome(){
     contCard()+
     hwCard()+
     gradeCard()+
-    '<div class="findbox"><input id="findIn" type="search" placeholder="找單元，例如：平方差、圓周角" autocomplete="off" oninput="doFind(this.value)"><span class="f-ic">'+ICO.search+'</span><div id="findOut"></div></div>'+
+    '<div class="findbox"><input id="findIn" type="search" placeholder="找單元，例如：平方差" autocomplete="off" oninput="doFind(this.value)"><span class="f-ic">'+ICO.search+'</span><div id="findOut"></div></div>'+
     dailyCard()+
-    '<div class="bkhead">'+ic('books')+'六冊分區<em>點一冊進去</em></div>'+
+    '<div class="bkhead">'+ic('books')+'六冊分區</div>'+
     '<div class="bkgrid">'+bookCards()+'</div>'+
     '<div class="hlinks">'+
       (ACC ? '<a href="#/me" id="accLb">'+esc(ACC.name)+'</a>' : '')+
@@ -5309,9 +5315,8 @@ function paintTabbar(h){
   }
 }
 /* ===== 教師模式（隱藏入口＋老師密碼） =====
-   手機：長按左上角 logo 1.4 秒　電腦：連點 logo 5 下、鍵盤 t-e-a
-   任何裝置：網址加 ?teacher=1
-   以上全部只會帶到 #/t 的老師密碼頁；密碼驗過才有後台與本職學能
+   唯一入口：在首頁搜尋欄打 8011（學生不會知道）
+   只會帶到 #/t 的老師密碼頁；密碼驗過才有後台與本職學能
    關閉：後台「登出後台」 */
 var TEACHER = false;
 try{ TEACHER = localStorage.getItem('wangyuan-teacher') === '1' && !!localStorage.getItem('wangyuan-tkey'); }catch(e){}
@@ -5329,10 +5334,6 @@ window.enterTeacher = function(){
   /* 只負責帶到老師密碼頁；真的進得去是密碼驗過之後的事 */
   if(location.hash !== '#/t'){ location.hash = '#/t'; } else { route(); }
 };
-window.toggleTeacher = function(){
-  /* 一律只帶到密碼頁，任何人都不能靠快捷鍵直接打開教師模式 */
-  window.enterTeacher();
-};
 function renderTea(L){
   if(!TEACHER || !L.tea || !L.tea.length) return '';
   var body = L.tea.map(function(e){
@@ -5342,78 +5343,23 @@ function renderTea(L){
   return renderMis(ICO.cap,'教師：本職學能（只有你看得到）', '<div class="tea">'+ver+body+'</div>');
 }
 (function hookTeacher(){
+  /* 教師入口只有一個：首頁搜尋欄打 8011（見 doFind）。這裡只管「點標題回首頁」。 */
   function bind(){
     var lg = document.querySelector('.logo');
     if(!lg || lg._tbound) return;
     lg._tbound = true;
-    var n = 0, tm = null, start = 0, holdT = null, suppress = 0, longDone = false;
-    var HOLD = 1200;
-    function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
-    function taps(){
-      n++; clearTimeout(tm);
-      tm = setTimeout(function(){ n = 0; }, 1600);
-      buzz(8);
-      if(n >= 5){ n = 0; clearTimeout(tm); window.enterTeacher(); }
-    }
-    function fire(){
-      if(longDone) return;
-      longDone = true; suppress = Date.now() + 1000; n = 0; clearTimeout(tm);
-      lg.classList.remove('hold');
-      buzz([12,40,12]);
-      window.enterTeacher();
-    }
-    function begin(e){
-      if(e && e.type === 'touchstart' && e.cancelable){ try{ e.preventDefault(); }catch(_){} }
-      start = Date.now(); longDone = false;
-      clearTimeout(holdT);
-      lg.classList.add('hold');
-      holdT = setTimeout(fire, HOLD);
-    }
-    function finish(cancelled){
-      var dt = start ? (Date.now() - start) : 0;
-      clearTimeout(holdT); lg.classList.remove('hold');
-      if(longDone){ longDone = false; start = 0; return; }
-      start = 0;
-      /* iOS 可能在長按途中送 touchcancel：只要按夠久就照算 */
-      if(cancelled && dt >= HOLD - 200){ fire(); return; }
-      if(Date.now() < suppress) return;
-      /* 點一下標題＝回首頁（長按仍是教師模式，連點 5 下也照算） */
+    lg.addEventListener('click', function(){
       var h = location.hash || '#/home';
       if(h.indexOf('#/home') !== 0){ location.hash = '#/home'; }
-      taps();
-    }
-    function abort(){ clearTimeout(holdT); lg.classList.remove('hold'); start = 0; }
-    /* 觸控：包一層，確保 iOS Safari 也吃得到 */
-    lg.addEventListener('touchstart', begin, {passive:false});
-    lg.addEventListener('touchend', function(e){ if(e.cancelable){ try{ e.preventDefault(); }catch(_){} } finish(false); }, {passive:false});
-    lg.addEventListener('touchcancel', function(){ finish(true); });
-    lg.addEventListener('touchmove', abort, {passive:true});
-    /* 滑鼠／觸控板：直接算按住時間 */
-    if(window.PointerEvent){
-      lg.addEventListener('pointerdown', function(e){ if(e.pointerType === 'touch') return; begin(e); });
-      lg.addEventListener('pointerup', function(e){ if(e.pointerType === 'touch') return; finish(false); });
-      lg.addEventListener('pointercancel', function(e){ if(e.pointerType === 'touch') return; finish(true); });
-    } else {
-      lg.addEventListener('mousedown', begin);
-      lg.addEventListener('mouseup', function(){ finish(false); });
-    }
+    });
     lg.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-    lg.addEventListener('gesturestart', function(e){ e.preventDefault(); });
-    lg.addEventListener('selectstart', function(e){ e.preventDefault(); });
   }
-  var keybuf = '';
-  document.addEventListener('keydown', function(e){
-    if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))) return;
-    if(e.key && e.key.length === 1) keybuf = (keybuf + e.key.toLowerCase()).slice(-3);
-    if(keybuf === 'tea'){ keybuf = ''; window.toggleTeacher(); }
-  });
   try{
     if(/[?&]teacher=1/.test(location.search)){ if(localStorage.getItem('wangyuan-tkey')){ TEACHER = true; localStorage.setItem('wangyuan-teacher','1'); } else { setTimeout(function(){ window.enterTeacher(); }, 60); } }
   }catch(e){}
   document.addEventListener('DOMContentLoaded', function(){ paintTeacherBadge(); });
   window.addEventListener('load', function(){ paintTeacherBadge(); bind(); });
   setTimeout(function(){ paintTeacherBadge(); bind(); }, 300);
-  /* 不再自動彈年級視窗（見 askGrade 說明） */
 })();
 
 /* ===== 帳號／班級／作業（Supabase） ===== */
@@ -5780,9 +5726,7 @@ function renderHw(){
 
 function hwCard(){
   if(!ACC){
-    return '<a class="cont ac-inv" href="#/me"><span class="c-ic">'+ic('cap')+'</span>'+
-      '<span><b>登入班級，進度帶著走</b><em>班級碼＋姓名＋密碼，換手機接得回來</em></span>'+
-      '<span class="c-go">'+ic('next')+'</span></a>';
+    return '<a class="loginbar" href="#/me">'+ic('cap')+'<b>登入班級</b><em>進度跨裝置接得回來</em>'+ic('next')+'</a>';
   }
   var n = hwOpenCount();
   return '<a class="cont ac-inv'+(n?' hot':'')+'" href="#/hw"><span class="c-ic">'+ic('exam')+'</span>'+
