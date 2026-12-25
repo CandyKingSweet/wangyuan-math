@@ -832,6 +832,72 @@ body.examing{padding-bottom:1.2rem!important}
 .retry-item .ro button.ok{background:#e9fbf1;border-color:#37c98b;color:#17864f}
 .retry-item .ro button.no{background:#fff1ef;border-color:#ef6b6b;color:#c2402a}
 .retry-item.done{opacity:.55}
+/* ===== 帳號／班級／作業 ===== */
+.ac-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:.9rem;margin:.9rem 0}
+.ac-lb{display:block;font-size:.78rem;font-weight:900;color:var(--soft);margin:.55rem 0}
+.ac-lb small{display:block;font-weight:700;font-size:.68rem;color:var(--faint);margin-top:.1rem}
+.ac-in{display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;border:2px solid var(--line);border-radius:12px;
+  background:#fffdf8;font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);outline:none}
+.ac-in:focus{border-color:var(--grape);box-shadow:0 0 0 3px var(--grape-soft)}
+.ac-go{display:block;width:100%;margin-top:.8rem;border:0;border-radius:12px;padding:.7rem;font:inherit;font-weight:900;font-size:.92rem;
+  color:#fff;background:linear-gradient(135deg,#7c5cff,#5b3fd6);box-shadow:0 6px 16px rgba(92,63,214,.24);cursor:pointer}
+.ac-go.sm{display:inline-block;width:auto;padding:.45rem .9rem;font-size:.8rem;margin-top:0}
+.ac-go:active{transform:translateY(1px)}
+.ac-out{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.45rem .9rem;font:inherit;font-size:.8rem;font-weight:900;color:var(--soft);cursor:pointer}
+.ac-hint{font-size:.75rem;font-weight:800;color:var(--mint);margin:.5rem 0 0;min-height:1rem}
+.ac-hint.bad{color:#d1553a}
+.ac-note{font-size:.75rem;font-weight:700;color:var(--faint);text-align:center;margin-top:.9rem;line-height:1.8}
+.ac-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.ac-hw{background:#fff;border:2px solid var(--line);border-radius:16px;padding:.8rem .9rem;margin:.9rem 0}
+.ac-hw>b{display:block;font-size:.8rem;color:var(--soft);margin-bottom:.4rem}
+.ac-hwrow{display:flex;align-items:center;gap:.5rem;padding:.5rem .1rem;border-top:1px dashed var(--line);font-size:.85rem;font-weight:800}
+.ac-hwrow:first-of-type{border-top:0}
+.ac-hwrow .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-hwrow .b{flex:none;font-size:.72rem;color:var(--coral);font-weight:900}
+.ac-hwrow .b.ok{color:var(--mint)}
+.ac-hwc{background:#fff;border:2px solid var(--line);border-radius:16px;padding:.8rem .9rem;margin:.7rem 0}
+.ac-hwc.done{border-color:#c8f0dd;background:#fbfffd}
+.ac-hwc .hd{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.ac-hwc .hd b{font-size:.95rem}
+.ac-hwc .due{font-size:.7rem;font-weight:800;color:var(--faint);margin-left:auto}
+.ac-hwc .meta{font-size:.72rem;font-weight:800;color:var(--soft);margin-top:.35rem}
+.bar{height:8px;border-radius:99px;background:#efeaf7;overflow:hidden;margin-top:.5rem}
+.bar.sm{height:6px;margin-top:.35rem}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#37c98b)}
+.ac-less{list-style:none;margin:.6rem 0 0;padding:0}
+.ac-less li{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:800;color:var(--soft);padding:.28rem 0}
+.ac-less li b{margin-left:auto;color:var(--faint);font-size:.75rem}
+.ac-less li.ok{color:var(--mint)}
+.ac-less li.ok b{color:var(--mint)}
+.cont.ac-inv.hot{background:linear-gradient(135deg,#ff9c7a,#f2634b);box-shadow:0 8px 20px rgba(242,99,75,.24)}
+.tch-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:.85rem .9rem;margin:.9rem 0}
+.tch-h{display:flex;align-items:center;gap:.5rem;font-weight:900;font-size:.95rem;margin-bottom:.5rem}
+.tch-h .t-btn{margin-left:auto}
+.tch-row{display:flex;align-items:center;gap:.45rem;padding:.55rem 0;border-top:1px dashed var(--line);flex-wrap:wrap}
+.tch-row:first-of-type{border-top:0}
+.t-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.t-main b{font-size:.9rem}
+.t-code{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;font-weight:900;letter-spacing:.18em;
+  background:var(--grape-soft);color:var(--grape-deep);border-radius:8px;padding:.1rem .45rem}
+.t-sub{font-size:.7rem;font-weight:800;color:var(--faint)}
+.tch-chips{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.15rem}
+.tch-chip{font-size:.66rem;font-weight:900;color:var(--soft);background:#f7f3ff;border-radius:99px;padding:.1rem .45rem}
+.t-btn{border:2px solid var(--line);background:#fff;border-radius:10px;padding:.32rem .6rem;font:inherit;font-size:.74rem;font-weight:900;color:var(--soft);cursor:pointer;flex:none}
+.t-btn.ghost{color:var(--faint);border-color:#f1ece2}
+.tch-none{font-size:.78rem;font-weight:800;color:var(--faint);padding:.7rem 0;line-height:1.8}
+.tch-add{display:flex;gap:.4rem;align-items:center;margin-top:.7rem;flex-wrap:wrap}
+.tch-add .ac-in{flex:1;min-width:9rem;margin-top:0}
+.tch-back{display:inline-block;font-size:.78rem;font-weight:900;color:var(--soft);margin:.4rem 0 .2rem}
+.hw-two{display:flex;gap:.5rem}
+.hw-two>*{flex:1;min-width:0}
+.hw-lsbox{border:2px solid var(--line);border-radius:12px;padding:.5rem .6rem;margin-top:.3rem;max-height:16rem;overflow:auto;background:#fffdf8}
+.hw-ch{margin-bottom:.45rem}
+.hw-chn{display:block;font-size:.72rem;font-weight:900;color:var(--faint);margin:.25rem 0 .15rem}
+.hw-l{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:800;color:var(--soft);
+  background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:.25rem .5rem;margin:0 .3rem .3rem 0;cursor:pointer}
+.hw-l input{accent-color:#7c5cff}
+.hw-l.dis{opacity:.45;cursor:not-allowed}
+
 </style>
 </head>
 <body>
@@ -3764,7 +3830,7 @@ try { stars = JSON.parse(localStorage.getItem(LSKEY) || '{}') || {}; } catch(e){
 var LOGKEY = 'wangyuan-log-v1';
 var LOG = {d:{}, w:[]};
 try{ var _lg = JSON.parse(localStorage.getItem(LOGKEY)||'null'); if(_lg && _lg.d && _lg.w) LOG = _lg; }catch(e){}
-function saveLog(){ try{ localStorage.setItem(LOGKEY, JSON.stringify(LOG)); }catch(e){} }
+function saveLog(){ try{ localStorage.setItem(LOGKEY, JSON.stringify(LOG)); }catch(e){}   cloudKick(); }
 function logAns(id, ok, q, ans){
   var d = LOG.d[id] || (LOG.d[id] = {r:0, w:0});
   if(ok){ d.r++; }
@@ -3782,7 +3848,7 @@ function logDel(i){ LOG.w.splice(i,1); saveLog(); var el=document.getElementById
 var EXKEY = 'wangyuan-exams-v1';
 var EXHIS = [];
 try{ var _eh = JSON.parse(localStorage.getItem(EXKEY)||'null'); if(_eh && _eh.length) EXHIS = _eh; }catch(e){}
-function saveExhis(){ try{ localStorage.setItem(EXKEY, JSON.stringify(EXHIS)); }catch(e){} }
+function saveExhis(){ try{ localStorage.setItem(EXKEY, JSON.stringify(EXHIS)); }catch(e){}   cloudKick(); }
 function clearWrong(){
   if(!LOG.w.length) return;
   if(!confirm('錯題本有 '+LOG.w.length+' 題，全部清空？')) return;
@@ -4629,7 +4695,7 @@ function renderHome(){
       '<div class="chips"><span>✦ '+ALL.length+' 關全開</span><span>✦ 考試三種難度</span><span>✦ 口訣速查</span></div></div>'+
     gradeCard()+
     '<div class="findbox"><input id="findIn" type="search" placeholder="找單元，例如：平方差、圓周角、因式分解" autocomplete="off" oninput="doFind(this.value)"><span class="f-ic">'+ICO.search+'</span><div id="findOut"></div></div>'+
-    contCard()+dailyCard()+weakCard()+
+    hwCard()+contCard()+dailyCard()+weakCard()+
     '<div class="pgbox"><div class="lab"><span>整趟冒險進度</span><span id="pgTxt">'+d+' / '+ALL.length+' 關</span></div>'+
       '<div class="track"><i id="pgBar" style="width:'+pct.toFixed(1)+'%"></i></div>'+
       '<button class="sync-btn" type="button" onclick="syncToggle()">'+ic('refresh')+' 換手機？用進度碼接續</button>'+
@@ -4644,6 +4710,7 @@ function renderHome(){
       '<a href="#/exam">'+ic('exam')+'<span>考試模式</span><b>三種難度</b></a>'+
       '<a href="#/keys">'+ic('keys')+'<span>口訣速查</span><b>63 節</b></a>'+
       '<a href="#/log">'+ic('chart')+'<span>學習紀錄</span><b>看成果</b></a>'+
+      '<a href="#/me">'+ic('cap')+'<span>我的帳號</span><b id="accLb">'+(ACC?esc(ACC.name):'未登入')+'</b></a>'+
     '</div>'+
     '<div class="bkhead">'+ic('books')+'六冊分區<em>點一冊進去</em></div>'+
     '<div class="bkgrid">'+bookCards()+'</div>'+
@@ -4790,7 +4857,7 @@ window.syncLoad = function(){
 var PROGKEY = 'wangyuan-prog-v1';
 var PROG = {};
 try{ PROG = JSON.parse(localStorage.getItem(PROGKEY)||'{}') || {}; }catch(e){ PROG = {}; }
-function saveProg(){ try{ localStorage.setItem(PROGKEY, JSON.stringify(PROG)); }catch(e){} }
+function saveProg(){ try{ localStorage.setItem(PROGKEY, JSON.stringify(PROG)); }catch(e){}   cloudKick(); }
 function progOf(id){ if(!PROG[id] || typeof PROG[id] !== 'object') PROG[id] = {s:0, lv:0}; return PROG[id]; }
 function bumpProg(id, ok){
   var p = progOf(id);
@@ -4869,7 +4936,7 @@ function bindQuiz(root, id){
     var p = progOf(id);
     res.querySelector('.big').textContent = starStr(right);
     var prev = stars[id]||0;
-    if(right > prev){ stars[id] = right; try{ localStorage.setItem(LSKEY, JSON.stringify(stars)); }catch(e){} }
+    if(right > prev){ stars[id] = right; try{ localStorage.setItem(LSKEY, JSON.stringify(stars)); }catch(e){} cloudKick(); }
     var msg, sub;
     if(right===3 && p.lv>=3){ msg='完美過關，這節精熟了'; sub='三次全對，這節可以放掉了。'; sfx('win'); }
     else if(right===3){ msg='完美過關，三顆星'; sub='熟練度加到 '+p.lv+'／3，再全對一次再升一級。'; sfx('win'); }
@@ -5047,7 +5114,7 @@ function ytoast(t){
 function paintTeacherBadge(){
   var b = document.getElementById('tbadge');
   if(TEACHER && !b){
-    b = document.createElement('div'); b.id='tbadge'; b.className='tbadge'; b.textContent='教師模式';
+    b = document.createElement('div'); b.id='tbadge'; b.className='tbadge'; b.textContent='教師模式 · 班級'; b.style.cursor='pointer'; b.onclick=function(){ location.hash = '#/t'; };
     document.body.appendChild(b);
   } else if(!TEACHER && b){ b.remove(); }
 }
@@ -5123,6 +5190,549 @@ function renderTea(L){
   setTimeout(function(){ if(typeof askGrade === 'function') askGrade(); }, 450);
 })();
 
+/* ===== 帳號／班級／作業（Supabase） ===== */
+var SUPA_URL = 'https://xnsregjaqfzzgjmfyxlw.supabase.co';
+var SUPA_KEY = 'sb_publishable_-6RZ9d-9lTrYj5epJXT1qQ_sGj7xWr_';
+var ACCKEY = 'wangyuan-account-v1', TKEY = 'wangyuan-tkey';
+var ACC = null;
+try{ ACC = JSON.parse(localStorage.getItem(ACCKEY) || 'null'); }catch(e){ ACC = null; }
+if(ACC && !ACC.sid) ACC = null;
+var HWLIST = [], _hwPulling = false;
+var TSH = {tab:'class', cls:null, hw:null, classes:[], hws:[], stu:[], det:[], busy:0, err:'',
+  form:{title:'', qc:'3', due:'', book:1, lessons:{}, codes:[], newName:''}};
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function supa(fn, body){
+  var opt = {
+    method:'POST',
+    headers:{'apikey':SUPA_KEY, 'Authorization':'Bearer '+SUPA_KEY, 'Content-Type':'application/json'},
+    body: JSON.stringify(body || {})
+  };
+  try{
+    if(typeof AbortController !== 'undefined'){
+      var ac = new AbortController();
+      opt.signal = ac.signal;
+      setTimeout(function(){ try{ ac.abort(); }catch(e){} }, 20000);
+    }
+  }catch(e){}
+  return fetch(SUPA_URL + '/rest/v1/rpc/' + fn, opt).then(function(r){ return r.json(); });
+}
+function accSave(){ try{ localStorage.setItem(ACCKEY, JSON.stringify(ACC)); }catch(e){} }
+function tkeyGet(){ try{ return localStorage.getItem(TKEY) || ''; }catch(e){ return ''; } }
+function tkeySet(v){ try{ localStorage.setItem(TKEY, v); }catch(e){} }
+
+/* ---- 進度合併：兩邊取大，不覆蓋掉任何一邊的努力 ---- */
+function mergeStar(remote){
+  if(!remote) return false;
+  var ch = false;
+  for(var k in remote){
+    var v = parseInt(remote[k],10) || 0;
+    if(v > (stars[k] || 0)){ stars[k] = v; ch = true; }
+  }
+  if(ch){ try{ localStorage.setItem(LSKEY, JSON.stringify(stars)); }catch(e){} }
+  return ch;
+}
+function mergeProg(remote){
+  if(!remote) return false;
+  var ch = false;
+  for(var k in remote){
+    var r = remote[k] || {}, p = progOf(k);
+    if((r.lv||0) > (p.lv||0)){ p.lv = r.lv; ch = true; }
+    if((r.s||0) > (p.s||0)){ p.s = r.s; ch = true; }
+  }
+  if(ch) saveProg();
+  return ch;
+}
+function mergeLog(remote){
+  if(!remote) return false;
+  var ch = false;
+  if(remote.d){
+    for(var k in remote.d){
+      var r = remote.d[k] || {}, l = LOG.d[k];
+      if(!l){ LOG.d[k] = {r:r.r||0, w:r.w||0}; ch = true; continue; }
+      if((r.r||0) > l.r){ l.r = r.r; ch = true; }
+      if((r.w||0) > l.w){ l.w = r.w; ch = true; }
+    }
+  }
+  if(remote.w && remote.w.length){
+    remote.w.forEach(function(it){
+      if(!it || !it.q) return;
+      var dup = false;
+      for(var i=0;i<LOG.w.length;i++){ if(LOG.w[i].id === it.id && LOG.w[i].q === it.q){ dup = true; break; } }
+      if(!dup){ LOG.w.push(it); ch = true; }
+    });
+    while(LOG.w.length > 200) LOG.w.shift();
+  }
+  if(ch) saveLog();
+  return ch;
+}
+function mergeExams(remote){
+  if(!remote || !remote.length) return false;
+  if(remote.length >= EXHIS.length){
+    var a = JSON.stringify(remote), b = JSON.stringify(EXHIS);
+    if(a !== b){ EXHIS = remote.slice(-10); saveExhis(); return true; }
+  }
+  return false;
+}
+
+/* ---- 上傳（去抖動） ---- */
+var _pushT = null, _pushBusy = false, _pushDirty = false;
+function cloudKick(){
+  if(!ACC) return;
+  _pushDirty = true;
+  clearTimeout(_pushT);
+  _pushT = setTimeout(cloudPush, 4000);
+}
+function cloudPush(){
+  if(!ACC || _pushBusy) return;
+  _pushBusy = true; _pushDirty = false;
+  supa('wy_sync', {p_sid:ACC.sid, p_token:ACC.token,
+    p_stars:stars, p_prog:PROG, p_logs:{d:LOG.d, w:LOG.w}, p_exams:EXHIS})
+  .then(function(r){
+    _pushBusy = false;
+    if(r && r.ok){ ACC.at = Date.now(); accSave(); paintAccDot(); }
+    else if(r && r.err === 'auth'){ ACC = null; accSave(); paintAccDot(); }
+    if(_pushDirty) cloudKick();
+  }).catch(function(){ _pushBusy = false; });
+}
+
+/* ---- 作業進度 ---- */
+function hwDoneOf(h){
+  var done = 0, need = 0, per = Math.max(1, h.qcount || 3);
+  (h.lessons || []).forEach(function(id){
+    var d = LOG.d[id];
+    done += Math.min(d ? (d.r || 0) : 0, per);
+    need += per;
+  });
+  return {done:done, need:need};
+}
+function hwReload(){
+  if(!ACC) return Promise.resolve([]);
+  return supa('wy_hw_mine', {p_sid:ACC.sid, p_token:ACC.token}).then(function(list){
+    HWLIST = Array.isArray(list) ? list : [];
+    hwPushAll();
+    return HWLIST;
+  }).catch(function(){ HWLIST = []; return HWLIST; });
+}
+function hwPushAll(){
+  HWLIST.forEach(function(h){
+    var c = hwDoneOf(h);
+    if(c.done > (h.done || 0)){
+      h.done = c.done;
+      supa('wy_hw_touch', {p_sid:ACC.sid, p_token:ACC.token, p_hw:h.id, p_done:c.done});
+    }
+  });
+}
+function hwOpenCount(){ return HWLIST.filter(function(h){ var c = hwDoneOf(h); return c.done < c.need; }).length; }
+function hwFirstOpen(h){
+  var per = Math.max(1, h.qcount || 3);
+  for(var i=0;i<(h.lessons||[]).length;i++){
+    var id = h.lessons[i], d = LOG.d[id];
+    if(!d || (d.r||0) < per) return id;
+  }
+  return (h.lessons || [])[0] || '';
+}
+function lessonName(id){
+  var L = LESSONS[id];
+  if(L) return L.book + ' ' + L.name;
+  var nm = '';
+  ALL.forEach(function(x){ if(x.id === id) nm = x.sec.name; });
+  return nm || id;
+}
+
+/* ---- 學生登入 ---- */
+window.acLogin = function(){
+  var code = (document.getElementById('acCode')||{}).value || '';
+  var nm = (document.getElementById('acName')||{}).value || '';
+  var pw = (document.getElementById('acPw')||{}).value || '';
+  var h = document.getElementById('acHint');
+  function bad(t){ if(h){ h.textContent = t; h.className = 'ac-hint bad'; } sfx('no'); }
+  if(!code.trim()) return bad('先填班級碼（老師給你的 6 碼）。');
+  if(!nm.trim()) return bad('姓名要填，老師才對得上人。');
+  if(pw.length < 4) return bad('密碼至少 4 個字，自己記得就好。');
+  if(h){ h.textContent = '登入中…'; h.className = 'ac-hint'; }
+  supa('wy_student_enter', {p_code:code.trim().toUpperCase(), p_name:nm.trim(), p_pw:pw})
+  .then(function(d){
+    if(!d || d.err){
+      if(d && d.err === 'noclass') return bad('查不到這個班級碼，跟老師再確認一次。');
+      if(d && d.err === 'badpw') return bad('這個名字已經有人用了，密碼不對。忘記的話請老師幫你重設。');
+      if(d && d.err === 'shortpw') return bad('密碼至少 4 個字。');
+      return bad('連線失敗，稍後再試一次。');
+    }
+    ACC = {sid:d.sid, token:d.token, name:d.name, cls:d.cls, at:Date.now()};
+    accSave();
+    var got = mergeStar(d.stars) | mergeProg(d.prog) | mergeLog(d.logs) | mergeExams(d.exams);
+    if(d.new){ ytoast('帳號建好了，開始冒險'); } else { ytoast('歡迎回來，' + d.name); }
+    hwReload();
+    sfx(got ? 'pop' : 'win');
+    location.hash = '#/me';
+    route();
+  }).catch(function(){ bad('連線失敗，檢查一下網路。'); });
+};
+window.acLogout = function(){
+  if(!confirm('登出後這台手機的進度還是留著，下次登入會再合併。要登出嗎？')) return;
+  ACC = null; accSave(); HWLIST = []; ytoast('已登出'); sfx('pop');
+  location.hash = '#/me'; route();
+};
+window.acSync = function(){
+  if(!ACC) return;
+  cloudPush();
+  hwReload().then(function(){ ytoast('已同步'); });
+  sfx('pop');
+};
+function paintAccDot(){
+  var el = document.getElementById('accLb');
+  if(!el) return;
+  if(!ACC){ el.textContent = '未登入'; return; }
+  el.textContent = ACC.name;
+}
+
+function renderMe(){
+  if(!ACC){
+    return '<div class="wrap">'+
+      '<div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 我的帳號</div>'+
+      '<div class="lv"><span class="no">班級登入</span><h1>班級碼 ＋ 姓名 ＋ 密碼</h1>'+
+        '<p>登入之後，星星、錯題、考試成績會跟著你，換手機也接得上，老師也看得到你的作業。</p></div>'+
+      '<div class="ac-card">'+
+        '<label class="ac-lb">班級碼<small>老師給你的 6 碼</small>'+
+          '<input id="acCode" class="ac-in" maxlength="8" autocapitalize="characters" placeholder="例如 A7K3Q9" autocomplete="off"></label>'+
+        '<label class="ac-lb">姓名<small>用老師叫你的那個名字</small>'+
+          '<input id="acName" class="ac-in" maxlength="20" placeholder="王小明" autocomplete="off"></label>'+
+        '<label class="ac-lb">密碼<small>自己設，至少 4 個字</small>'+
+          '<input id="acPw" class="ac-in" type="password" maxlength="40" placeholder="只有你自己知道" autocomplete="off"></label>'+
+        '<button class="ac-go" type="button" onclick="acLogin()">登入　／　第一次就順便建帳號</button>'+
+        '<p class="ac-hint" id="acHint"></p>'+
+      '</div>'+
+      '<div class="ac-note">不登入也可以玩，只是進度只留在這台手機；<br>登入後換手機、換平板都接得回來。</div>'+
+      '</div>';
+  }
+  var at = ACC.at ? new Date(ACC.at) : null;
+  var hw = HWLIST.length ? '<div class="ac-hw"><b>我的作業</b>'+HWLIST.map(function(h){
+      var c = hwDoneOf(h), ok = c.done >= c.need;
+      return '<a class="ac-hwrow" href="'+(ok?'#/hw':'#/L/'+hwFirstOpen(h))+'"><span class="t">'+esc(h.title)+'</span>'+
+        '<span class="b'+(ok?' ok':'')+'">'+(ok?'完成':c.done+'／'+c.need)+'</span></a>';
+    }).join('')+'</div>' : '';
+  return '<div class="wrap">'+
+    '<div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 我的帳號</div>'+
+    '<div class="lv"><span class="no">'+esc(ACC.cls ? ACC.cls.name : '')+'</span><h1>'+esc(ACC.name)+'</h1>'+
+      '<p>班級碼 '+esc(ACC.cls ? ACC.cls.code : '')+'　・　'+(at ? ('上次同步 '+String(at.getHours()).padStart(2,'0')+':'+String(at.getMinutes()).padStart(2,'0')) : '還沒同步')+'</p></div>'+
+    '<div class="ac-card">'+
+      '<div class="ac-row"><button class="ac-go sm" type="button" onclick="acSync()">'+ic('refresh')+' 立刻同步</button>'+
+      '<button class="ac-out" type="button" onclick="acLogout()">登出</button></div>'+
+      '<p class="ac-hint">進度會自動備份到雲端；換手機用同一組班級碼、姓名、密碼登入就會接回來。</p>'+
+    '</div>'+
+    hw+
+    '</div>';
+}
+
+function renderHw(){
+  if(!ACC){
+    return '<div class="wrap"><div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 作業</div>'+
+      '<div class="emptyc"><div class="eic">'+ICO.exam+'</div><b>先登入才看得到作業</b>'+
+      '<p>用班級碼＋姓名＋密碼登入，老師出的作業就會出現在這裡。</p>'+
+      '<div class="erow"><a class="p" href="#/me">去登入</a></div></div></div>';
+  }
+  if(!HWLIST.length){
+    return '<div class="wrap"><div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 作業</div>'+
+      '<div class="emptyc"><div class="eic">'+ICO.trophy+'</div><b>目前沒有作業</b>'+
+      '<p>老師出作業之後，這裡會出現。先去練幾關也可以。</p>'+
+      '<div class="erow"><a class="p" href="#/home">回總覽</a></div></div></div>';
+  }
+  var items = HWLIST.map(function(h){
+    var c = hwDoneOf(h), ok = c.done >= c.need;
+    var pct = c.need ? Math.round(c.done / c.need * 100) : 0;
+    var due = h.due ? ('截止 ' + h.due) : '沒有截止日';
+    var less = (h.lessons||[]).map(function(id){
+      var per = Math.max(1,h.qcount||3), d = LOG.d[id], r = d ? (d.r||0) : 0;
+      return '<li class="'+(r>=per?'ok':'')+'"><span>'+esc(lessonName(id))+'</span><b>'+Math.min(r,per)+'／'+per+'</b></li>';
+    }).join('');
+    return '<div class="ac-hwc'+(ok?' done':'')+'">'+
+      '<div class="hd"><b>'+esc(h.title)+'</b><span class="due">'+esc(due)+'</span></div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="meta">每節答對 '+(h.qcount||3)+' 題　・　'+c.done+'／'+c.need+(ok?'　已完成 ✓':'')+'</div>'+
+      '<ol class="ac-less">'+less+'</ol>'+
+      (ok ? '' : '<a class="ac-go sm" href="#/L/'+hwFirstOpen(h)+'">繼續寫 →</a>')+
+      '</div>';
+  }).join('');
+  return '<div class="wrap"><div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 作業</div>'+
+    '<div class="lv"><span class="no">'+esc(ACC.cls ? ACC.cls.name : '')+'</span><h1>我的作業</h1>'+
+    '<p>每節答對指定題數就算完成，練習時自動記錄。</p></div>'+items+'</div>';
+}
+
+function hwCard(){
+  if(!ACC){
+    return '<a class="cont ac-inv" href="#/me"><span class="c-ic">'+ic('cap')+'</span>'+
+      '<span><b>登入班級，進度帶著走</b><em>班級碼＋姓名＋密碼，換手機接得回來</em></span>'+
+      '<span class="c-go">'+ic('next')+'</span></a>';
+  }
+  var n = hwOpenCount();
+  return '<a class="cont ac-inv'+(n?' hot':'')+'" href="#/hw"><span class="c-ic">'+ic('exam')+'</span>'+
+    '<span><b>'+(n? ('還有 '+n+' 份作業沒完成') : '作業都完成了')+'</b>'+
+    '<em>'+esc(ACC.cls ? ACC.cls.name : '')+'　・　'+esc(ACC.name)+'</em></span>'+
+    '<span class="c-go">'+ic('next')+'</span></a>';
+}
+
+/* ---- 老師後台 ---- */
+function tGate(){
+  return '<div class="wrap"><div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 班級管理</div>'+
+    '<div class="lv"><span class="no">老師</span><h1>班級管理</h1><p>第一次使用就現在設定一組老師密碼；之後在任何裝置都用同一組進來。</p></div>'+
+    '<div class="ac-card"><label class="ac-lb">老師密碼<small>第一次＝設定新密碼；之後＝輸入同一組（至少 4 個字）</small>'+
+      '<input id="tPw" class="ac-in" type="password" maxlength="40" autocomplete="off"></label>'+
+      '<button class="ac-go" type="button" onclick="tLogin()">進入後台</button>'+
+      '<p class="ac-hint" id="tHint">'+(TSH.err?esc(TSH.err):'')+'</p></div></div>';
+}
+window.tLogin = function(){
+  var pw = (document.getElementById('tPw')||{}).value || '';
+  var h = document.getElementById('tHint');
+  if(pw.length < 4){ if(h){ h.textContent='密碼至少 4 個字。'; h.className='ac-hint bad'; } return; }
+  if(h){ h.textContent='連線中…'; h.className='ac-hint'; }
+  supa('wy_teacher_open', {p_pw:pw}).then(function(d){
+    if(!d || d.err){
+      if(h){ h.textContent = (d && d.err==='badpw') ? '密碼不對。' : '連線失敗，再試一次。'; h.className='ac-hint bad'; }
+      sfx('no'); return;
+    }
+    tkeySet(d.key);
+    ytoast(d.created ? '老師密碼設好了' : '歡迎回來');
+    sfx('win'); tRefresh(true);
+  }).catch(function(){ if(h){ h.textContent='連線失敗，檢查網路。'; h.className='ac-hint bad'; } });
+};
+window.tLogout = function(){
+  if(!confirm('登出老師後台？（班級和作業都還在雲端，登入就回來）')) return;
+  tkeySet(''); TSH.classes=[]; TSH.hws=[]; TSH.cls=null; TSH.hw=null; ytoast('已登出後台'); route();
+};
+function tRefresh(force){
+  var k = tkeyGet();
+  if(!k) return;
+  TSH.busy++;
+  Promise.all([supa('wy_class_list', {p_key:k}), supa('wy_hw_board', {p_key:k})]).then(function(r){
+    TSH.classes = Array.isArray(r[0]) ? r[0] : [];
+    TSH.hws = Array.isArray(r[1]) ? r[1] : [];
+    if(TSH.cls){
+      var c = null;
+      TSH.classes.forEach(function(x){ if(x.id === TSH.cls) c = x; });
+      if(!c) TSH.cls = null;
+    }
+    TSH.busy--;
+    if(force || (location.hash||'').indexOf('#/t') === 0) route();
+  }).catch(function(){ TSH.busy--; });
+}
+function tClassesHtml(){
+  if(!TSH.classes.length) return '<div class="tch-none">還沒有班級。先建一個，系統會給你 6 碼班級碼，發給學生就能登入。</div>';
+  return TSH.classes.map(function(c){
+    return '<div class="tch-row"><div class="t-main"><b>'+esc(c.name)+'</b>'+
+      '<span class="t-code">'+esc(c.code)+'</span>'+
+      '<span class="t-sub">'+c.n+' 人　・　'+c.stars+' 顆星'+(c.last?'　・　最近 '+c.last.slice(5,10):'')+'</span></div>'+
+      '<button class="t-btn" type="button" onclick="tOpenClass(\''+c.id+'\')">看名單</button></div>';
+  }).join('');
+}
+window.tAddClass = function(){
+  var el = document.getElementById('tNewName');
+  var nm = el ? el.value.trim() : '';
+  if(!nm){ ytoast('先打班級名稱，例如「國二 A 班」'); sfx('no'); return; }
+  supa('wy_class_add', {p_key:tkeyGet(), p_name:nm}).then(function(d){
+    if(!d || d.err){ ytoast('建立失敗'); sfx('no'); return; }
+    TSH.form.newName = '';
+    if(el) el.value = '';
+    ytoast('班級碼：' + d.code); sfx('win'); tRefresh(true);
+  });
+};
+window.tOpenClass = function(id){ TSH.cls = id; TSH.stu = []; route(); tLoadStudents(id); };
+function tLoadStudents(id){
+  supa('wy_class_students', {p_key:tkeyGet(), p_class:id}).then(function(r){
+    TSH.stu = Array.isArray(r) ? r : [];
+    if((location.hash||'').indexOf('#/t') === 0) route();
+  });
+}
+window.tResetPw = function(sid, nm){
+  var pw = prompt('幫「' + nm + '」設一組新密碼（至少 4 個字）：', '1234');
+  if(pw === null) return;
+  if(pw.length < 4){ ytoast('太短了'); return; }
+  supa('wy_student_reset', {p_key:tkeyGet(), p_sid:sid, p_pw:pw}).then(function(d){
+    if(d && d.ok){ ytoast('已重設，記得跟學生說新密碼'); sfx('win'); } else { ytoast('重設失敗'); }
+  });
+};
+window.tDelStudent = function(sid, nm){
+  if(!confirm('刪掉「' + nm + '」的帳號和雲端進度？（本機進度不會動）')) return;
+  supa('wy_student_del', {p_key:tkeyGet(), p_sid:sid}).then(function(d){
+    if(d && d.ok){ ytoast('已刪除'); tRefresh(true); if(TSH.cls) tLoadStudents(TSH.cls); }
+  });
+};
+window.tDelClass = function(id, nm){
+  if(!confirm('刪掉班級「' + nm + '」？裡面學生的雲端進度會一起消失。')) return;
+  supa('wy_class_del', {p_key:tkeyGet(), p_class:id}).then(function(d){
+    if(d && d.ok){ TSH.cls = null; TSH.stu = []; ytoast('班級已刪除'); tRefresh(true); }
+  });
+};
+window.tBookChange = function(){
+  var sel = document.getElementById('hwBook');
+  var bi = sel ? parseInt(sel.value, 10) : 1;
+  var i;
+  for(i=1;i<=6;i++){
+    var box = document.getElementById('hwLessons' + i);
+    if(box) box.hidden = (i !== bi);
+  }
+};
+window.tAddHw = function(){
+  var title = (document.getElementById('hwTitle')||{}).value || '';
+  var sel = document.getElementById('hwBook');
+  var book = sel ? parseInt(sel.value, 10) : 1;
+  var qc = parseInt((document.getElementById('hwQc')||{}).value || '3', 10);
+  var due = (document.getElementById('hwDue')||{}).value || '';
+  var codes = [];
+  var cls = document.querySelectorAll('.hwCls:checked');
+  for(var i=0;i<cls.length;i++) codes.push(cls[i].value);
+  var lessons = [];
+  var ls = document.querySelectorAll('.hwLs' + book + ':checked');
+  for(var j=0;j<ls.length;j++) lessons.push(ls[j].value);
+  if(!title.trim()){ ytoast('作業要有標題'); sfx('no'); return; }
+  if(!lessons.length){ ytoast('至少勾一節'); sfx('no'); return; }
+  if(!codes.length){ ytoast('至少勾一個班級'); sfx('no'); return; }
+  supa('wy_hw_add', {p_key:tkeyGet(), p_title:title.trim(), p_book:book,
+    p_lessons:lessons, p_qcount:(qc||3), p_due:(due||null), p_codes:codes}).then(function(d){
+    if(!d || d.err){ ytoast('出作業失敗'); sfx('no'); return; }
+    ytoast('作業已發給 ' + codes.length + ' 個班'); sfx('win');
+    TSH.form = {title:'', qc:'3', due:'', book:1, lessons:{}, codes:[], newName:''};
+    tRefresh(true);
+  });
+};
+window.tDelHw = function(id, t){
+  if(!confirm('刪掉作業「' + t + '」？')) return;
+  supa('wy_hw_del', {p_key:tkeyGet(), p_hw:id}).then(function(d){
+    if(d && d.ok){ ytoast('已刪除'); tRefresh(true); }
+  });
+};
+window.tOpenHw = function(id){ TSH.hw = id; TSH.det = []; route();
+  supa('wy_hw_detail', {p_key:tkeyGet(), p_hw:id}).then(function(r){
+    TSH.det = Array.isArray(r) ? r : [];
+    if((location.hash||'').indexOf('#/t') === 0) route();
+  });
+};
+function tFormSnap(){
+  var el = document.getElementById('hwTitle');
+  if(!el) return;
+  var f = TSH.form;
+  f.title = el.value || '';
+  f.qc = ((document.getElementById('hwQc')||{}).value) || '3';
+  f.due = ((document.getElementById('hwDue')||{}).value) || '';
+  f.book = parseInt(((document.getElementById('hwBook')||{}).value) || '1', 10) || 1;
+  var i, j, q, arr;
+  for(i=1;i<=6;i++){
+    arr = []; q = document.querySelectorAll('.hwLs'+i+':checked');
+    for(j=0;j<q.length;j++) arr.push(q[j].value);
+    f.lessons[i] = arr;
+  }
+  var cs = document.querySelectorAll('.hwCls:checked'); arr = [];
+  for(i=0;i<cs.length;i++) arr.push(cs[i].value);
+  f.codes = arr;
+  var e2 = document.getElementById('tNewName');
+  if(e2) f.newName = e2.value || '';
+}
+function tHwForm(){
+  var f = TSH.form;
+  var today = new Date(Date.now() + 7*864e5);
+  var def = f.due || (today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0'));
+  var curBook = f.book || 1;
+  var bookSel = '<select id="hwBook" class="ac-in" onchange="tBookChange()">';
+  for(var i=1;i<=6;i++){
+    bookSel += '<option value="'+i+'"'+(i===curBook?' selected':'')+'>'+BOOKS[i-1].name+'</option>';
+  }
+  bookSel += '</select>';
+  var lessonBoxes = '';
+  for(var b=1;b<=6;b++){
+    var picked = f.lessons[b] || [];
+    var bx = '<div id="hwLessons'+b+'" class="hw-ls"'+(b===curBook?'':' hidden')+'>';
+    BOOKS[b-1].chs.forEach(function(ch){
+      bx += '<div class="hw-ch"><span class="hw-chn">'+esc(ch.name)+'</span>';
+      ch.secs.forEach(function(sec){
+        var ok = !!LESSONS[sec.id];
+        var on = picked.indexOf(sec.id) >= 0;
+        bx += '<label class="hw-l'+(ok?'':' dis')+'"><input type="checkbox" class="hwLs'+b+'" value="'+sec.id+'"'+(ok?(on?' checked':''):' disabled')+'> '+esc(sec.name)+'</label>';
+      });
+      bx += '</div>';
+    });
+    bx += '</div>';
+    lessonBoxes += bx;
+  }
+  var clsBoxes = TSH.classes.length ? TSH.classes.map(function(c){
+    var on = (f.codes||[]).indexOf(c.code) >= 0;
+    return '<label class="hw-l"><input type="checkbox" class="hwCls" value="'+esc(c.code)+'"'+(on?' checked':'')+'> '+esc(c.name)+'</label>';
+  }).join('') : '<span class="t-sub">先建班級</span>';
+  return '<div class="tch-card">'+
+    '<div class="tch-h">出作業</div>'+
+    '<label class="ac-lb">標題<input id="hwTitle" class="ac-in" maxlength="40" value="'+esc(f.title||'')+'" placeholder="例如：2-1 乘法公式 練習"></label>'+
+    '<div class="hw-two">'+
+      '<label class="ac-lb">哪一冊'+bookSel+'</label>'+
+      '<label class="ac-lb">每節要答對幾題<input id="hwQc" class="ac-in" type="number" min="1" max="20" value="'+esc(f.qc||'3')+'"></label>'+
+    '</div>'+
+    '<label class="ac-lb">截止日<input id="hwDue" class="ac-in" type="date" value="'+def+'"></label>'+
+    '<div class="ac-lb">勾選單元<div class="hw-lsbox">'+lessonBoxes+'</div></div>'+
+    '<div class="ac-lb">發給哪些班<div class="hw-lsbox">'+clsBoxes+'</div></div>'+
+    '<button class="ac-go" type="button" onclick="tAddHw()">發作業</button>'+
+    '</div>';
+}
+function tHwListHtml(){
+  if(!TSH.hws.length) return '<div class="tch-none">還沒出過作業。</div>';
+  return TSH.hws.map(function(h){
+    var cls = (h.classes||[]).map(function(c){
+      return '<span class="tch-chip">'+esc(c.name)+' '+c.ok+'／'+c.n+'</span>';
+    }).join('');
+    return '<div class="tch-row"><div class="t-main"><b>'+esc(h.title)+'</b>'+
+      '<span class="t-sub">'+(h.lessons||[]).length+' 節　・　每節 '+(h.qcount||3)+' 題'+(h.due?'　・　截止 '+h.due:'')+'</span>'+
+      '<span class="tch-chips">'+cls+'</span></div>'+
+      '<button class="t-btn" type="button" onclick="tOpenHw(\''+h.id+'\')">看完成度</button>'+
+      '<button class="t-btn ghost" type="button" onclick="tDelHw(\''+h.id+'\',\''+esc(h.title).replace(/'/g,'')+'\')">刪</button></div>';
+  }).join('');
+}
+function renderT(){
+  if(!tkeyGet()) return tGate();
+  var body = '';
+  if(TSH.cls){
+    var c = null; TSH.classes.forEach(function(x){ if(x.id===TSH.cls) c = x; });
+    var rows = TSH.stu.length ? TSH.stu.map(function(s){
+      return '<div class="tch-row"><div class="t-main"><b>'+esc(s.name)+'</b>'+
+        '<span class="t-sub">熟練 '+s.lvsum+' 級　・　'+ (s.stars && typeof s.stars==='object' ? Object.keys(s.stars).length : 0) +' 關有星　・　最近 '+(s.last? s.last.slice(5,16).replace('T',' ') : '—')+'</span></div>'+
+        '<button class="t-btn ghost" type="button" onclick="tResetPw(\''+s.id+'\',\''+esc(s.name)+'\')">重設密碼</button>'+
+        '<button class="t-btn ghost" type="button" onclick="tDelStudent(\''+s.id+'\',\''+esc(s.name)+'\')">刪</button></div>';
+    }).join('') : '<div class="tch-none">這個班還沒有人登入。把班級碼給學生，他們輸入姓名＋密碼就會出現在這裡。</div>';
+    body = '<a class="tch-back" href="#/t">← 回班級列表</a>'+
+      '<div class="tch-card"><div class="tch-h">'+esc(c?c.name:'')+
+        ' <span class="t-code">'+esc(c?c.code:'')+'</span>'+
+        '<button class="t-btn ghost" type="button" onclick="tDelClass(\''+TSH.cls+'\',\''+esc(c?c.name:'')+'\')">刪班級</button></div>'+
+      rows+'</div>';
+  } else if(TSH.hw){
+    var hh = null; TSH.hws.forEach(function(x){ if(x.id===TSH.hw) hh = x; });
+    var drows = TSH.det.length ? TSH.det.map(function(r){
+      var pct = r.need ? Math.round(r.done/r.need*100) : 0;
+      return '<div class="tch-row"><div class="t-main"><b>'+esc(r.name)+'</b><span class="t-sub">'+esc(r.cls)+'　・　'+r.done+'／'+r.need+'（'+pct+'%）</span>'+
+        '<div class="bar sm"><i style="width:'+pct+'%"></i></div></div></div>';
+    }).join('') : '<div class="tch-none">這個作業還沒有學生資料。</div>';
+    body = '<a class="tch-back" href="#/t">← 回列表</a>'+
+      '<div class="tch-card"><div class="tch-h">'+esc(hh?hh.title:'作業')+'</div>'+drows+'</div>';
+  } else {
+    body =
+      '<div class="tch-card"><div class="tch-h">我的班級<button class="t-btn ghost" type="button" onclick="tLogout()">登出後台</button></div>'+
+        tClassesHtml()+
+        '<div class="tch-add"><input id="tNewName" class="ac-in" maxlength="20" value="'+esc(TSH.form.newName||'')+'" placeholder="新班級名稱，例如 國二 A 班">'+
+        '<button class="ac-go sm" type="button" onclick="tAddClass()">建立班級</button></div>'+
+      '</div>'+
+      tHwForm()+
+      '<div class="tch-card"><div class="tch-h">已出的作業</div>'+tHwListHtml()+'</div>';
+  }
+  return '<div class="wrap"><div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 班級管理</div>'+
+    '<div class="lv"><span class="no">老師後台</span><h1>班級與作業</h1>'+
+    '<p>建立班級 → 拿到 6 碼班級碼 → 學生用「班級碼＋姓名＋密碼」登入 → 你在這裡看進度、出作業。</p></div>'+
+    body+'</div>';
+}
+
+/* 開場：已登入就抓作業；切到背景時把進度送上去 */
+window.addEventListener('load', function(){
+  /* 開站先敲一下資料庫：順便叫醒免費方案的專案，後面的請求就不用等冷啟動 */
+  supa('wy_ping', {}).catch(function(){});
+  if(ACC){ hwReload(); }
+});
+document.addEventListener('visibilitychange', function(){ if(document.hidden && ACC) cloudPush(); });
+setInterval(function(){ if(ACC && _pushDirty) cloudPush(); }, 25000);
+
 function route(){
   try{ _route(); }catch(e){
     document.getElementById('app').innerHTML = '<pre style="padding:1rem;font-size:11px;white-space:pre-wrap">'+((e&&e.stack)||e)+'</pre>';
@@ -5144,6 +5754,13 @@ function _route(){
       if(document.querySelector('[data-nla]')) bindNumline(root, id);
       if(document.querySelector('[data-drag]')) bindDrag(root, id);
     }
+  } else if(h === 'me'){ app.innerHTML = renderMe(); paintAccDot(); }
+  else if(h === 'hw'){ app.innerHTML = renderHw();
+    if(ACC && !HWLIST.length && !_hwPulling){ _hwPulling = true;
+      hwReload().then(function(){ _hwPulling = false; if((location.hash||'').indexOf('#/hw')===0) route(); }); } }
+  else if(h === 't'){
+    if(TEACHER){ tFormSnap(); app.innerHTML = renderT(); if(tkeyGet() && !TSH.init){ TSH.init = 1; tRefresh(true); } }
+    else { app.innerHTML = '<div class="wrap"><div class="emptyc"><div class="eic">'+ICO.cap+'</div><b>這裡是老師後台</b><p>手機長按左上角頭像 1.4 秒、電腦連點 logo 5 下，或網址加 ?teacher=1，就能開啟教師模式。</p><div class="erow"><a class="p" href="#/home">回總覽</a></div></div></div>'; }
   } else if(h === 'wrong'){ app.innerHTML = renderWrong(); }
   else if(h === 'retry'){ app.innerHTML = renderRetry(); bindRetry(); }
   else if(h === 'exam'){ app.innerHTML = renderExamMode(); }
