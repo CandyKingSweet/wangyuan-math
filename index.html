@@ -5493,6 +5493,9 @@ function renderTea(L){
       /* iOS 可能在長按途中送 touchcancel：只要按夠久就照算 */
       if(cancelled && dt >= HOLD - 200){ fire(); return; }
       if(Date.now() < suppress) return;
+      /* 點一下標題＝回首頁（長按仍是教師模式，連點 5 下也照算） */
+      var h = location.hash || '#/home';
+      if(h.indexOf('#/home') !== 0){ location.hash = '#/home'; }
       taps();
     }
     function abort(){ clearTimeout(holdT); lg.classList.remove('hold'); start = 0; }
