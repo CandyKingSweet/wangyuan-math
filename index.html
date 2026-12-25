@@ -6675,14 +6675,19 @@ function avatarSVG(id,size){
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 
+  function waitAcc(n){
+    if(window.ACC && window.ACC.sid){ avLoadCloud(); return; }
+    if(n > 0) setTimeout(function(){ waitAcc(n - 1); }, 500);
+  }
   var _login = window.acLogin;
   if(typeof _login === 'function'){
     window.acLogin = function(){
       var r = _login.apply(this, arguments);
-      setTimeout(avLoadCloud, 700);
+      waitAcc(40);
       return r;
     };
   }
+  if(window.ACC && window.ACC.sid) setTimeout(avLoadCloud, 400);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') avClose(); });
   setTimeout(mount, 300);
 })();
