@@ -884,7 +884,8 @@ body.examing{padding-bottom:1.2rem!important}
 .t-name .t-sel{font-size:.7rem;padding:.16rem .3rem;border-radius:9px}
 .t-name .t-sel:empty{display:none}
 .t-code{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;font-weight:900;letter-spacing:.18em;
-  background:var(--grape-soft);color:var(--grape-deep);border-radius:8px;padding:.1rem .45rem}
+  background:var(--grape-soft);color:var(--grape-deep);border-radius:8px;padding:.1rem .45rem;
+  align-self:flex-start;display:inline-block}
 .t-sub{font-size:.7rem;font-weight:800;color:var(--faint)}
 .tch-chips{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.15rem}
 .tch-chip{font-size:.66rem;font-weight:900;color:var(--soft);background:#FFF8E8;border-radius:99px;padding:.1rem .45rem}
@@ -6045,7 +6046,7 @@ function renderT(){
     body =
       '<div class="tch-card"><div class="tch-h">我的班級<button class="t-btn ghost" type="button" onclick="tLogout()">登出後台</button></div>'+
         tClassesHtml()+
-        '<div class="tch-add"><input id="tNewName" class="ac-in" maxlength="20" value="'+esc(TSH.form.newName||'')+'" placeholder="新班級名稱，例如 國二 A 班">'+
+        '<div class="tch-add"><input id="tNewName" class="ac-in" maxlength="20" value="'+esc(TSH.form.newName||'')+'" placeholder="班級名稱">'+
         '<select id="tNewGrade" class="t-sel" aria-label="這個班幾年級">'+
           '<option value="">年級</option><option value="1">國一</option><option value="2">國二</option><option value="3">國三</option>'+
         '</select>'+
