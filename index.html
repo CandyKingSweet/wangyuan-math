@@ -37,6 +37,29 @@ b,strong{font-weight:800}
 .logo{display:flex;align-items:center;gap:.35rem;font-weight:900;font-size:1rem;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-touch-callout:none;transition:transform .12s}
 .logo .dino{font-size:1.25rem}
 .logo.hold{transform:scale(.94)}
+.hhd{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.35rem 0 .45rem}
+.hhd-l{display:flex;align-items:center;gap:.55rem;min-width:0}
+.hhd-l .hero-ico{width:2.5rem;height:2.5rem;border-radius:50%;flex:none;border:2px solid #ffe0a3;background:#fff8ec;box-shadow:0 2px 6px rgba(124,92,255,.16)}
+.hhd-l b{font-size:.86rem;font-weight:900;color:var(--soft);letter-spacing:.01em}
+.daily-o button{padding:.55rem .7rem}
+.daily-o.row{grid-template-columns:repeat(3,1fr);gap:.4rem}
+.daily-o.row button{text-align:center;font-weight:900}
+.hhd-p{display:flex;align-items:baseline;gap:.1rem;flex:none;color:var(--grape-deep);font-weight:900}
+.hhd-p b{font-size:1.3rem;line-height:1}
+.hhd-p b s{font-size:.78rem;text-decoration:none;color:var(--faint)}
+.hhd-p span{font-size:.7rem;color:var(--faint);font-weight:800}
+.hbar{height:7px;border-radius:999px;background:#EFE2C8;overflow:hidden;margin:0 0 .85rem}
+.hbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8CC47A,#4C8748);transition:width .45s}
+.hlinks{display:flex;align-items:center;justify-content:center;gap:.35rem 1.1rem;flex-wrap:wrap;margin:1.1rem 0 .3rem}
+.hlinks a,.hlinks .sync-btn{font:inherit;font-size:.8rem;font-weight:800;color:var(--faint);background:none;border:0;padding:.2rem 0;text-decoration:none;display:inline-flex;align-items:center;gap:.22rem}
+.hlinks a:active,.hlinks .sync-btn:active{color:var(--grape-deep)}
+.hlinks svg{width:.92rem;height:.92rem}
+.gline{display:flex;align-items:center;gap:.42rem;flex-wrap:wrap;margin:.55rem 0 .1rem;font-size:.78rem;font-weight:800;color:var(--faint)}
+.gline span{color:var(--soft)}
+.gline button{font:inherit;font-size:.78rem;font-weight:900;color:var(--grape-deep);background:#fff;border:1.5px solid #E6D5B6;border-radius:999px;padding:.22rem .72rem;cursor:pointer}
+.gline button:active{transform:scale(.96)}
+.gline em{font-style:normal;color:var(--faint);font-weight:800}
+
 .logo.hold .lg-ico{box-shadow:0 0 0 4px rgba(76,135,72,.25)}
 .logo .lg-ico{width:1.7rem;height:1.7rem;border-radius:50%;object-fit:cover;flex:none;border:2px solid #ffe0a3;background:#fff8ec;box-shadow:0 2px 6px rgba(124,92,255,.18);-webkit-touch-callout:none;pointer-events:none}
 .logo small{font-weight:700;font-size:.62rem;color:var(--faint);letter-spacing:.04em}
@@ -668,9 +691,10 @@ body{padding-bottom:94px;letter-spacing:.005em}
 @media(max-width:420px){.sg{font-size:1.08rem;padding:.7rem .8rem}}
 
 /* 頁尾 */
-.ft{margin:1.6rem 0 0;padding:0 .9rem 5.9rem}
-.ft-in{max-width:900px;margin:0 auto;background:linear-gradient(180deg,#fffdf8,#fbf8ff);
-  border:1.5px solid #FFF3DC;border-radius:20px;padding:1.05rem 1rem;box-shadow:var(--sh1)}
+.ft{margin:1.4rem 0 0;padding:0 .9rem 5.9rem}
+.ft-in{max-width:900px;margin:0 auto;background:none;border:0;padding:0;box-shadow:none;text-align:center}
+.ft-in .ft-note{font-size:.74rem;color:var(--faint);margin:.2rem 0}
+.ft-in .ft-note a{color:var(--faint);font-weight:800;text-decoration:none}
 .ft-brand{display:flex;align-items:center;gap:.6rem;text-align:left}
 .ft-brand>div{text-align:left;min-width:0}
 .ft-brand img{width:2.3rem;height:2.3rem;border-radius:50%;object-fit:cover;border:2px solid #ffe2a8;background:#fff}
@@ -1145,8 +1169,9 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 .pgh em{color:#A28B72 !important}
 
 /* footer */
-.ft-in{background:#FFFDF6 !important;border:2px solid #33291F !important;border-radius:16px !important;
-  box-shadow:0 3px 0 rgba(51,41,31,.85) !important}
+.ft-in{background:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;
+  padding:0 !important;text-align:center}
+.ft-in .ft-note a{color:#A28B72 !important;font-weight:800;text-decoration:none}
 .ft-brand img{border:2px solid #33291F !important;background:#FFF5E0}
 .ft-links a{background:#FFF8E8 !important;border:1.5px solid #E6D5B6 !important;color:#3A6B38 !important;
   box-shadow:0 2px 0 #EFE0C6 !important}
@@ -1229,9 +1254,7 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 
 <main id="app"></main>
 <footer class="ft"><div class="ft-in">
-  <div class="ft-brand"><img class="ft-ico" alt=""><div><b>王元數學大冒險</b><span>國中數學六冊 63 關・免費・免登入也能玩</span></div></div>
-  <div class="ft-links"><a href="#/keys">口訣速查</a><a href="#/exam">考試模式</a><a href="#/wrong">錯題本</a><a href="#/log">學習紀錄</a><a href="#/t" onclick="window.enterTeacher();return false;" style="opacity:.55">教師登入</a></div>
-  <p class="ft-note">登入班級後，進度會跟著你到每台裝置；沒登入就只留在這台手機。</p>
+  <p class="ft-note"><a href="#/t" onclick="window.enterTeacher();return false;">教師登入</a></p>
 </div></footer>
 <nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
 
@@ -4772,7 +4795,7 @@ function bookCards(){
       '<span class="go">›</span>'+
       '<div class="bn">'+b.name+'</div>'+
       '<div class="bg">'+b.grade+'</div>'+
-      '<div class="bt">'+b.chs.map(function(c){ return c.name; }).join('、')+'</div>'+
+
       '<div class="bar"><i style="width:'+pct.toFixed(0)+'%"></i></div>'+
       '<div class="bmeta"><span>共 '+b.chs.length+' 章・'+(st.ready===st.total? st.total+' 節' : '開放 '+st.ready+' / '+st.total+' 節')+'</span><span>'+(function(){
           var r=0,w=0;
@@ -4861,20 +4884,14 @@ function setGrade(g){
   try{ if(GRADE) localStorage.setItem(GRADEKEY,GRADE); else localStorage.removeItem(GRADEKEY); }catch(e){}
 }
 function gradeCard(){
-  if(!GRADE){
-    return '<div class="gcard"><div class="gcard-h">'+ic('cap')+'先選年級，首頁就從你那冊開始<em>有帳號不用選，登入後跟班級走</em></div>'+
-      '<div class="gsel">'+
-        '<button type="button" data-g="1"><b>國一</b><small>第 1–2 冊</small></button>'+
-        '<button type="button" data-g="2"><b>國二</b><small>第 3–4 冊</small></button>'+
-        '<button type="button" data-g="3"><b>國三</b><small>第 5–6 冊</small></button>'+
-      '</div></div>';
-  }
-  var cb=curBookNo();
+  var cb = curBookNo();
   var lock = !!(typeof ACC!=='undefined' && ACC && ACC.cls && ACC.cls.grade);
-  return '<div class="gbar">'+ic('cap')+'你在 <b>'+gradeName(GRADE)+'</b>'+
-    '<span>· '+termName()+(cb? ' · 第 '+cb+' 冊':'')+'</span>'+
-    (lock ? '<span class="gb-lock">跟班級同步</span>'
-          : '<button type="button" class="gb-sw" data-g="">換年級</button>')+'</div>';
+  if(lock) return '';
+  if(!GRADE){
+    return '<div class="gline"><span>先選年級</span><button type="button" data-g="1">國一</button>'+
+      '<button type="button" data-g="2">國二</button><button type="button" data-g="3">國三</button></div>';
+  }
+  return '<div class="gline"><button type="button" data-g="">改年級</button></div>';
 }
 function bindGrade(){
   [].slice.call(document.querySelectorAll('button[data-g]')).forEach(function(b){
@@ -4944,8 +4961,9 @@ function dailyCard(){
       ' <a href="#/L/'+st.id+'">去練這一節</a></div></div>';
   }
   var opts=q.o.map(function(o,i){ return '<button type="button" data-i="'+i+'">'+o+'</button>'; }).join('');
+  var shortOpt = q.o.every(function(o){ return String(o).replace(/<[^>]+>/g,'').length <= 8; });
   return '<div class="daily" data-daily="1"><div class="daily-h">'+ic('bulb')+'今日一題<em>30 秒就好</em></div>'+
-    '<div class="daily-q">'+q.q+'</div><div class="daily-o">'+opts+'</div>'+
+    '<div class="daily-q">'+q.q+'</div><div class="daily-o'+(shortOpt?' row':'')+'">'+opts+'</div>'+
     '<div class="daily-f" id="dailyF">答完才知道對錯，連續答對會累積天數。</div></div>';
 }
 function bindDaily(){
@@ -4994,33 +5012,26 @@ function weakCard(){
 
 function renderHome(){
   var d = doneCount(), pct = ALL.length ? (d/ALL.length*100) : 0;
-  var totalReady = Object.keys(LESSONS).length;
+  var cb = curBookNo();
+  var sub = GRADE ? (gradeName(GRADE)+' · '+termName()+(cb? ' · 第 '+cb+' 冊':'')) : ('六冊 '+ALL.length+' 關 · 免費');
   return '<div class="wrap">'+
-    '<div class="hero"><img class="hero-ico" alt="王元數學大冒險" src="'+LGICO+'"><h1>歡迎來到<br><em>王元數學大冒險</em></h1>'+
-      '<p>'+(GRADE? '你在 '+gradeName(GRADE)+' · '+termName()+'，先從第 '+curBookNo()+' 冊開始。' : '六冊 '+ALL.length+' 關全部開放了。選一冊開始。')+'</p>'+
-      '<div class="chips"><span>✦ '+ALL.length+' 關全開</span><span>✦ 考試三種難度</span><span>✦ 口訣速查</span></div></div>'+
-    gradeCard()+
-    '<div class="findbox"><input id="findIn" type="search" placeholder="找單元，例如：平方差、圓周角、因式分解" autocomplete="off" oninput="doFind(this.value)"><span class="f-ic">'+ICO.search+'</span><div id="findOut"></div></div>'+
-    hwCard()+contCard()+dailyCard()+weakCard()+
-    '<div class="pgbox"><div class="lab"><span>整趟冒險進度</span><span id="pgTxt">'+d+' / '+ALL.length+' 關</span></div>'+
-      '<div class="track"><i id="pgBar" style="width:'+pct.toFixed(1)+'%"></i></div>'+
-      '<button class="sync-btn" type="button" onclick="syncToggle()">'+ic('refresh')+' 沒登入？用進度碼換手機</button>'+
-      '<div class="sync-panel" id="syncPanel" hidden>'+
-        '<p class="sync-lb">你這台的進度碼</p><div class="sync-code" id="syncCode">—</div>'+
-        '<p class="sync-lb">在另一台裝置把碼貼進來：</p>'+
-        '<div class="sync-row"><input id="syncIn" maxlength="80" placeholder="貼上進度碼" autocomplete="off">'+
-        '<button type="button" onclick="syncLoad()">還原</button></div>'+
-        '<p class="sync-hint" id="syncHint"></p></div></div>'+
-    '<div class="quick">'+
-      '<a href="#/wrong">'+ic('wrong')+'<span>錯題本</span><b>'+(LOG.w.length? LOG.w.length+' 題':'空的')+'</b></a>'+
-      '<a href="#/exam">'+ic('exam')+'<span>考試模式</span><b>三種難度</b></a>'+
-      '<a href="#/keys">'+ic('keys')+'<span>口訣速查</span><b>63 節</b></a>'+
-      '<a href="#/log">'+ic('chart')+'<span>學習紀錄</span><b>看成果</b></a>'+
-      '<a href="#/me">'+ic('cap')+'<span>我的帳號</span><b id="accLb">'+(ACC?esc(ACC.name):'未登入')+'</b></a>'+
+    '<div class="hhd">'+
+      '<div class="hhd-l"><b>'+sub+'</b></div>'+
+      '<div class="hhd-p"><b id="pgTxt">'+d+'<s>/'+ALL.length+'</s></b><span>關</span></div>'+
     '</div>'+
+    '<div class="hbar"><i id="pgBar" style="width:'+pct.toFixed(1)+'%"></i></div>'+
+    contCard()+
+    hwCard()+
+    gradeCard()+
+    '<div class="findbox"><input id="findIn" type="search" placeholder="找單元，例如：平方差、圓周角" autocomplete="off" oninput="doFind(this.value)"><span class="f-ic">'+ICO.search+'</span><div id="findOut"></div></div>'+
+    dailyCard()+
     '<div class="bkhead">'+ic('books')+'六冊分區<em>點一冊進去</em></div>'+
     '<div class="bkgrid">'+bookCards()+'</div>'+
-    '';
+    '<div class="hlinks">'+
+      (ACC ? '<a href="#/me" id="accLb">'+esc(ACC.name)+'</a>' : '')+
+      '<a href="#/log">學習紀錄</a>'+
+    '</div>'+
+    '</div>';
 }
 
 function renderBook(bi){
