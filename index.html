@@ -879,8 +879,10 @@ body.examing{padding-bottom:1.2rem!important}
 .t-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
 .t-main b{font-size:.9rem}
 .t-sel{font-family:inherit;font-size:.78rem;font-weight:900;color:#3A6B38;background:#FFFBF2;border:2px solid #D6C3A6;
-  border-radius:12px;padding:.34rem .5rem;cursor:pointer;box-shadow:0 2px 0 rgba(51,41,31,.45)}
-.t-row .t-sel{margin-left:.3rem}
+  border-radius:12px;padding:.3rem .45rem;cursor:pointer;box-shadow:0 2px 0 rgba(51,41,31,.45)}
+.t-name{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.t-name .t-sel{font-size:.7rem;padding:.16rem .3rem;border-radius:9px}
+.t-name .t-sel:empty{display:none}
 .t-code{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;font-weight:900;letter-spacing:.18em;
   background:var(--grape-soft);color:var(--grape-deep);border-radius:8px;padding:.1rem .45rem}
 .t-sub{font-size:.7rem;font-weight:800;color:var(--faint)}
@@ -5833,7 +5835,7 @@ function tRefresh(force){
 function tClassesHtml(){
   if(!TSH.classes.length) return '<div class="tch-none">還沒有班級。先建一個，系統會給你 6 碼班級碼，發給學生就能登入。</div>';
   return TSH.classes.map(function(c){
-    return '<div class="tch-row"><div class="t-main"><b>'+esc(c.name)+'</b>'+tGradeSel(c)+
+    return '<div class="tch-row"><div class="t-main"><div class="t-name"><b>'+esc(c.name)+'</b>'+tGradeSel(c)+'</div>'+
       '<span class="t-code">'+esc(c.code)+'</span>'+
       '<span class="t-sub">'+c.n+' 人　・　'+c.stars+' 顆星'+(c.last?'　・　最近 '+c.last.slice(5,10):'')+'</span></div>'+
       '<button class="t-btn" type="button" onclick="tOpenClass(\''+c.id+'\')">看名單</button></div>';
