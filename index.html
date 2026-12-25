@@ -4451,11 +4451,14 @@ function bindDaily(){
 
 /* ---------- 弱點推薦 ---------- */
 function weakList(){
-  var c={};
-  (LOG.w||[]).forEach(function(it){ if(LESSONS[it.id]) c[it.id]=(c[it.id]||0)+1; });
-  var arr=Object.keys(c).map(function(k){ return {id:k, n:c[k], name:LESSONS[k].name}; });
+  var c={}, wc={};
+  Object.keys(LOG.d||{}).forEach(function(id){ var s=LOG.d[id]; if(s&&s.w) c[id]=(c[id]||0)+s.w; });
+  (LOG.w||[]).forEach(function(it){ if(it&&it.id) wc[it.id]=(wc[it.id]||0)+1; });
+  Object.keys(wc).forEach(function(id){ c[id]=Math.max(c[id]||0, wc[id]); });
+  var arr=Object.keys(c).filter(function(id){ return LESSONS[id] && c[id]>=2; })
+    .map(function(id){ return {id:id, n:c[id], name:LESSONS[id].name}; });
   arr.sort(function(a,b){ return b.n-a.n; });
-  return arr.filter(function(x){ return x.n>=2; }).slice(0,3);
+  return arr.slice(0,3);
 }
 function weakCard(){
   var arr=weakList(); if(!arr.length) return '';
