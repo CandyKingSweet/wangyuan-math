@@ -5660,9 +5660,11 @@ function acRenderGrades(){
   var pool = sc ? list.filter(function(c){ return (c.school || '') === sc; }) : list;
   var gs = acGradesOf(pool), keepG = grEl.value;
   var h = '<option value="">先選年級</option>';
-  gs.forEach(function(g){ h += '<option value="'+g+'">'+gradeName(String(g))+'</option>'; });
+  [1,2,3].forEach(function(g){
+    h += '<option value="'+g+'">'+gradeName(String(g))+'</option>';
+  });
   grEl.innerHTML = h;
-  if(keepG && gs.indexOf(Number(keepG)) >= 0) grEl.value = keepG; else grEl.value = '';
+  if(keepG && keepG !== '') grEl.value = keepG; else grEl.value = '';
 }
 function acRenderCls(){
   var sel = document.getElementById('acCls');
