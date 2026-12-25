@@ -330,13 +330,7 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .book.open .book-top .ar{transform:rotate(-135deg)}
 .book-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .book.open .book-b{grid-template-rows:1fr}
-.book-in{overflow:hidden}
-.beat{animation:pop .35s ease}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
-.mutebtn{background:#fff;border:2px solid var(--line);border-radius:999px;width:2rem;height:2rem;
-  display:grid;place-items:center;font-size:.9rem;cursor:pointer;padding:0}
-
-
 /* ===== 冒險感強化 ===== */
 .wrap>*{animation:up .45s cubic-bezier(.2,.75,.3,1) both}
 .wrap>*:nth-child(1){animation-delay:.02s}
@@ -460,7 +454,6 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .wr-item .wm{display:flex;gap:.7rem;margin-top:.5rem;font-size:.72rem;font-weight:800;align-items:center}
 .wr-item .wm a{color:var(--grape-deep);text-decoration:none}
 .wr-item .wm button{background:none;border:0;color:#bb9;font-family:inherit;font-weight:800;font-size:.72rem;padding:0}
-.empty{text-align:center;color:var(--faint);font-weight:800;font-size:.85rem;padding:2rem 0;line-height:1.8}
 .exm-q{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.7rem .8rem;margin-bottom:.55rem}
 .exm-q .qh{font-size:.86rem;font-weight:900;line-height:1.55;margin-bottom:.45rem}
 .exm-q .opt{display:block;width:100%;text-align:left;margin-bottom:.35rem}
@@ -490,7 +483,6 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .exch-s>summary:before{content:"▸";color:var(--grape);margin-right:.35rem;font-size:.72rem}
 .exch-s[open]>summary:before{content:"▾"}
 .exch-s>summary em{margin-left:auto;font-style:normal;font-size:.68rem;font-weight:700;color:var(--faint)}
-.exch-t{font-size:.72rem;font-weight:900;color:var(--faint);letter-spacing:.08em;margin:.3rem 0 .35rem}
 .exch-i{display:flex;align-items:center;gap:.4rem;width:100%;text-align:left;background:#fbf9ff;border:1px solid #E6D5B6;border-radius:10px;padding:.5rem .6rem;font-family:inherit;font-size:.85rem;font-weight:800;color:var(--ink);margin-bottom:.3rem;cursor:pointer}
 .exch-i em{margin-left:auto;font-style:normal;font-size:.7rem;color:var(--faint);font-weight:700}
 .difflb{font-size:.72rem;font-weight:900;color:var(--faint);letter-spacing:.08em;margin:.7rem 0 .35rem}
@@ -628,7 +620,6 @@ body{letter-spacing:.005em}
 .ex-timer{position:sticky;top:52px;z-index:20;backdrop-filter:blur(8px)}
 .exm-q .opt.on::before{background:#E6D5B6;color:#3A6B38}
 .exm-q .opt.on{border-color:#A6DA9D;background:#FFFDF7;box-shadow:0 2px 8px rgba(124,92,255,.12)}
-.crumbbar{display:flex;align-items:center;gap:.4rem}
 @media(min-width:900px){.ex-timer{top:54px}}
 
 /* 進場動效 */
@@ -749,38 +740,16 @@ body.examing{padding-bottom:1.2rem!important}
   transition:width .3s ease}
 
 /* 年級選擇 */
-.gcard{margin:.2rem 0 .9rem;background:linear-gradient(160deg,#fff8e6,#fffdf7);border:1.5px solid #ffe1a6;
-  border-radius:18px;padding:.9rem .95rem;box-shadow:0 6px 16px rgba(226,178,60,.13)}
 .gcard-h{display:flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:900;color:#8a5a12;flex-wrap:wrap}
 .gcard-h em{font-style:normal;flex-basis:100%;margin-left:1.55rem;font-size:.66rem;color:#b58a45;font-weight:800;line-height:1.5}
-.gsel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem;margin-top:.6rem}
-.gsel button{background:#fff;border:1.5px solid #ffe1a6;border-radius:14px;padding:.58rem .3rem;cursor:pointer;
-  font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:.12rem;transition:.15s}
-.gsel button:active{transform:scale(.97)}
-.gsel b{font-size:1rem;font-weight:900;color:#3A6B38}
-.gsel small{font-size:.62rem;font-weight:800;color:#b09a76}
 .bkcard.mine{border-color:#A6DA9D;box-shadow:0 8px 22px rgba(124,92,240,.16)}
 .mine-tag{position:absolute;top:.5rem;right:1.5rem;font-size:.58rem;font-weight:900;color:#fff;background:#4C8748;
   border-radius:99px;padding:.1rem .4rem;letter-spacing:.02em}
 .mine-tag.ghost{background:#EFE0C6;color:#4C8748}
 
 /* 首次進站：年級詢問彈窗 */
-.gmask{position:fixed;inset:0;z-index:90;background:rgba(52,44,80,.42);
-  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-  display:flex;align-items:center;justify-content:center;padding:1.1rem;animation:gfade .2s ease-out}
 @keyframes gfade{from{opacity:0}to{opacity:1}}
-.gmodal{width:100%;max-width:350px;background:#fffdf8;border-radius:20px;padding:1.15rem 1.05rem .9rem;
-  box-shadow:0 20px 50px rgba(50,40,90,.3);animation:gpop .26s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes gpop{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-.gmodal .gm-h{font-size:1.05rem;font-weight:900;color:#33291F;text-align:center}
-.gmodal .gm-s{font-size:.72rem;color:#8B7B62;text-align:center;margin-top:.25rem;line-height:1.55}
-.gmodal .gsel{margin-top:.85rem}
-.gmodal .gsel button{padding:.8rem .3rem}
-.gmodal .gsel b{font-size:1.05rem}
-.gm-skip{display:block;width:100%;margin-top:.6rem;background:none;border:none;font-family:inherit;
-  font-size:.74rem;font-weight:800;color:#A28B72;padding:.45rem;cursor:pointer;
-  text-decoration:underline;text-underline-offset:3px}
-
 .daily{margin:.2rem 0 .9rem;background:linear-gradient(160deg,#0f1836,#22306b);border-radius:18px;
   padding:.85rem .95rem;color:#fff;box-shadow:0 8px 20px rgba(24,36,84,.22)}
 .daily-h{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:900;color:#ffd75e}
@@ -1022,6 +991,7 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 .av-mask{position:fixed;inset:0;z-index:90;background:rgba(51,41,31,.45);animation:avfade .18s ease both}
 @keyframes avfade{from{opacity:0}to{opacity:1}}
 .av-sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:440px;z-index:91;
+  max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
   background:#FFFBF2;border:2px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;
   padding:.85rem .95rem calc(1.25rem + env(safe-area-inset-bottom));
   box-shadow:0 -6px 0 rgba(51,41,31,.1),0 -22px 40px -20px rgba(51,41,31,.6);
@@ -1050,17 +1020,6 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 
 .tb .logo .lg-ico{display:none}
 /* 年級彈窗 */
-.gmodal{border:2px solid #33291F !important;border-radius:24px !important;
-  box-shadow:0 6px 0 rgba(51,41,31,.85),0 24px 40px -22px rgba(51,41,31,.6) !important;background:#FFFBF2 !important}
-.gm-h{color:#33291F !important;font-weight:900}
-.gm-s{color:#6B5844 !important}
-.gsel button{border:2px solid #E0CDAC !important;background:#fff !important;border-radius:14px !important;
-  box-shadow:0 3px 0 #EBDCC2 !important;color:#33291F !important}
-.gsel button:active,.gsel button.on{border-color:#33291F !important;background:#FFF5E0 !important;box-shadow:0 3px 0 rgba(51,41,31,.85) !important}
-.gsel button b{color:#3A6B38 !important}
-.gsel button small{color:#A28B72 !important}
-.gm-skip{color:#A28B72 !important}
-
 /* 搜尋框 / 標籤 / 今日一題 修正 */
 .findbox input{border:2px solid #E0CDAC !important;background:#fff !important;
   box-shadow:0 3px 0 #EFE0C6 !important;color:#33291F !important;font-weight:700}
@@ -1139,6 +1098,36 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 .bkhead em{color:#A28B72 !important}
 </style>
 
+<style id="IOSFIX">
+/* ===== iOS Safari：表單不要自動放大、不要撐破版面 ===== */
+@media (max-width:600px){
+  input,select,textarea,.ac-in,.t-sel,.findbox input,.hw-lsbox input{font-size:16px !important}
+  input[type=date],input[type=number]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}
+  .ac-in,.t-sel{min-width:0;max-width:100%}
+  .hw-two{flex-wrap:wrap}
+  .hw-two>*{flex:1 1 45%}
+  .tch-add{flex-direction:column;align-items:stretch}
+  .tch-add .ac-in,.tch-add .t-sel{width:100%;min-width:0}
+  .tch-add .ac-go{width:100%}
+}
+/* 老師後台不要把學生底部導覽壓在內容上 */
+body.tview .tabbar{display:none}
+body.tview .wrap{padding-bottom:1.6rem}
+.hw-lsbox{max-width:100%}
+.tch-card{max-width:100%}
+</style>
+<style id="AVPHOTO">
+/* ===== 自己的照片當頭貼 ===== */
+.av-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av-up{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;margin-top:.55rem;
+  padding:.6rem .5rem;border:2px dashed #C7AE86;border-radius:13px;background:#FFFDF6;
+  font-size:.8rem;font-weight:900;color:#3A6B38;cursor:pointer;box-shadow:0 2px 0 #E6D8C1}
+.av-up:active{transform:translateY(2px);box-shadow:none}
+.av-up.on{border-style:solid;border-color:#33291F;background:#FFF5E0;color:#8A5C10;
+  box-shadow:0 2px 0 rgba(51,41,31,.85)}
+.av-up i{font-style:normal;font-size:.95rem;line-height:1}
+.av-grid button img{width:2.4rem;height:2.4rem;border-radius:50%;object-fit:cover;display:block}
+</style>
 <style id="SKIN2026B">
 /* ===== 2026 微調：把殘留的紫調全部收乾淨，順便把過小的字放大 ===== */
 /* 標題卡的角落光暈太像污漬，改成淡淡一圈 */
@@ -4225,12 +4214,6 @@ window.muteHere = function(a){
   if(el2){ el2.innerHTML = muted ? TIC.sndOff : TIC.snd; el2.className = (muted ? '' : 'on'); }
   if(!muted) sfx('pop');
 };
-window.toggleMute = function(btn){
-  muted = !muted;
-  localStorage.setItem(MUTEKEY, muted ? '1' : '0');
-  btn.innerHTML = muted ? TIC.sndOff : TIC.snd;
-  if(!muted) sfx('pop');
-};
 
 /* ---------- 出題生成器 ---------- */
 function ri(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
@@ -4772,7 +4755,6 @@ function gradeBooks(g){
   return [1,2,3,4,5,6];
 }
 function gradeName(g){ return g==='1'?'國一':(g==='2'?'國二':(g==='3'?'國三':'')); }
-function gradeRange(g){ var b=gradeBooks(g); return '第 '+b[0]+'–'+b[b.length-1]+' 冊'; }
 function gradeAllow(){
   var allow={};
   gradeBooks(GRADE).forEach(function(bi){
@@ -4817,7 +4799,6 @@ function bindGrade(){
   });
 }
 /* 年級不再自動彈窗：有帳號的人由班級決定，沒帳號的人用首頁那張選年級卡（可選、不擋畫面） */
-function askGrade(){ return; }
 function closeGrade(){
   var m = document.getElementById('gmask');
   if(m) m.remove();
@@ -4916,15 +4897,6 @@ function weakList(){
   arr.sort(function(a,b){ return b.n-a.n; });
   return arr.slice(0,3);
 }
-function weakCard(){
-  var arr=weakList(); if(!arr.length) return '';
-  return '<div class="weakc"><div class="weakc-h">'+ic('alert')+'你卡在這幾節</div>'+
-    '<p>同一節錯 2 次以上，照順序回去補，補完再考一次。</p>'+
-    arr.map(function(x){
-      return '<a href="#/L/'+x.id+'">'+x.name+'<span style="margin-left:auto;color:#c2552f;font-weight:900">錯 '+x.n+' 次</span></a>';
-    }).join('')+'</div>';
-}
-
 function renderHome(){
   var d = doneCount(), pct = ALL.length ? (d/ALL.length*100) : 0;
   var cb = curBookNo();
@@ -5012,8 +4984,6 @@ function renderLesson(id){
 
 /* ---------- 互動 ---------- */
 window.tglMis = function(b){ b.parentElement.classList.toggle('open'); sfx('pop'); };
-window.tglLoc = function(b){ b.parentElement.classList.toggle('open'); };
-window.tglBook = function(b){ b.parentElement.classList.toggle('open'); sfx('pop'); };
 window.tglLab = function(btn,id){
   var box = document.getElementById(id);
   var on = box.classList.toggle('open');
@@ -6036,6 +6006,7 @@ function _route(){
   /* 登入頁與老師後台不要被「幾年級」擋住 */
   if(h === 'me' || h.indexOf('t') === 0){ if(typeof closeGrade==='function') closeGrade(); }
   var app = document.getElementById('app');
+  document.body.classList.toggle('tview', h === 't');
   if(h.indexOf('b/') === 0){
     app.innerHTML = renderBook(parseInt(h.slice(2),10) || 1);
   } else if(h.indexOf('L/') === 0){
@@ -6653,24 +6624,75 @@ function avatarSVG(id,size){
 
 /* ===== 頭貼：本機記住 + 登入後跟著帳號 ===== */
 (function(){
-  var AVKEY = 'wangyuan-avatar-v1', cur = '';
-  try{ cur = localStorage.getItem(AVKEY) || ''; }catch(e){}
+  var AVKEY = 'wangyuan-avatar-v1', AVKEY_T = 'wangyuan-avatar-t1', cur = '';
+  function isTeacher(){ return !!(window.TEACHER && typeof tkeyGet === 'function' && tkeyGet()); }
+  function keyOf(){ return isTeacher() ? AVKEY_T : AVKEY; }
+  try{ cur = localStorage.getItem(keyOf()) || ''; }catch(e){}
   function valid(id){ for(var i=0;i<AVATARS.length;i++){ if(AVATARS[i].id===id) return true; } return false; }
-  if(!valid(cur)) cur = 'ey';
+  function isPhoto(v){ return typeof v === 'string' && v.indexOf('data:image/') === 0; }
+  if(!valid(cur) && !isPhoto(cur)) cur = 'ey';
 
-  function save(id){
-    cur = id;
-    try{ localStorage.setItem(AVKEY, id); }catch(e){}
+  function saveAny(v){
+    cur = v;
+    try{ localStorage.setItem(keyOf(), v); }catch(e){}
     paint();
-    if(window.ACC && window.ACC.sid && typeof supa === 'function'){
-      supa('wy_avatar_set', {p_sid:ACC.sid, p_token:ACC.token, p_avatar:id}).catch(function(){});
+    if(typeof supa !== 'function') return;
+    if(isTeacher()){
+      supa('wy_teacher_avatar_set', {p_key:tkeyGet(), p_avatar:v}).catch(function(){});
+    } else if(window.ACC && window.ACC.sid){
+      supa('wy_avatar_set', {p_sid:ACC.sid, p_token:ACC.token, p_avatar:v}).catch(function(){});
     }
   }
-  function paint(){
-    var f = document.getElementById('avFace'); if(f) f.innerHTML = avatarSVG(cur, 34);
+  function faceHTML(size){
+    return isPhoto(cur)
+      ? '<img src="'+cur+'" alt="我的頭貼">'
+      : avatarSVG(cur, size || 34);
   }
+  function paint(){
+    var f = document.getElementById('avFace'); if(f) f.innerHTML = faceHTML(34);
+  }
+  /* 選照片 → 正方形裁切、縮到 256px、轉 JPEG，避免檔案太大 */
+  function toPhoto(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        try{
+          var S = 256, cv = document.createElement('canvas');
+          cv.width = S; cv.height = S;
+          var g = cv.getContext('2d');
+          var m = Math.min(im.width, im.height);
+          g.fillStyle = '#FFFBF2'; g.fillRect(0,0,S,S);
+          g.drawImage(im, (im.width-m)/2, (im.height-m)/2, m, m, 0, 0, S, S);
+          var out = cv.toDataURL('image/jpeg', 0.82);
+          if(out.length > 90000) out = cv.toDataURL('image/jpeg', 0.6);
+          cb(out);
+        }catch(e){ cb(null); }
+      };
+      im.onerror = function(){ cb(null); };
+      im.src = fr.result;
+    };
+    fr.onerror = function(){ cb(null); };
+    fr.readAsDataURL(file);
+  }
+  window.avUpload = function(){
+    var i = document.getElementById('avFile');
+    if(i) i.click();
+  };
+  window.avFileChange = function(input){
+    var f = input && input.files && input.files[0];
+    if(!f) return;
+    if(f.size > 12 * 1024 * 1024){ try{ ytoast('這張太大，換一張小一點的'); }catch(e){} return; }
+    toPhoto(f, function(url){
+      if(!url){ try{ ytoast('這張讀不進來，換一張試試'); }catch(e){} return; }
+      saveAny(url);
+      avClose();
+      try{ sfx('pop'); }catch(e){}
+      try{ ytoast(window.ACC && ACC.sid ? '頭貼換好了，已存到你的帳號' : '頭貼換好了'); }catch(e){}
+    });
+  };
   window.avPick = function(id){
-    save(id);
+    saveAny(id);
     var g = document.getElementById('avGrid');
     if(g){ [].forEach.call(g.querySelectorAll('button'), function(b){ b.classList.toggle('on', b.dataset.id===id); }); }
     avClose();
@@ -6684,7 +6706,7 @@ function avatarSVG(id,size){
     h += '<div class="av-sheet" id="avSheet" role="dialog" aria-label="換頭貼">';
     h += '<div class="av-grab"></div>';
     h += '<div class="av-hd"><b>換一個頭貼</b><span onclick="avClose()">關閉</span></div>';
-    h += '<p class="av-hint">選一個你喜歡的，之後每次登入都會是這張。</p>';
+    h += '<p class="av-hint">選一個你喜歡的，或直接放你自己的照片，之後每次登入都會是這張。</p>';
     h += '<div class="av-grid" id="avGrid">';
     AVATARS.forEach(function(a){
       h += '<button type="button" data-id="'+a.id+'" class="'+(a.id===cur?'on':'')+'" onclick="avPick(\''+a.id+'\')">'
@@ -6694,7 +6716,9 @@ function avatarSVG(id,size){
         + '</button>';
     });
     h += '</div>';
-    h += '<div class="av-note">用自己的照片之後再開，現在先用這幾張。</div>';
+    h += '<button class="av-up'+(isPhoto(cur)?' on':'')+'" type="button" onclick="avUpload()"><i>＋</i>用我自己的照片</button>';
+    h += '<input type="file" id="avFile" accept="image/*" style="display:none" onchange="avFileChange(this)">';
+    h += '<div class="av-note">照片只會存在你自己的帳號裡，老師和同學看不到你的相簿。</div>';
     h += '</div>';
     var d = document.createElement('div');
     d.id = 'avWrap'; d.innerHTML = h;
@@ -6705,14 +6729,22 @@ function avatarSVG(id,size){
   };
 
   /* 從雲端讀回自己的頭貼（登入後） */
+  function applyCloud(v){
+    if(v && (valid(v) || isPhoto(v)) && v !== cur){
+      cur = v;
+      try{ localStorage.setItem(keyOf(), cur); }catch(e){}
+      paint();
+    }
+  }
   window.avLoadCloud = function(){
-    if(!window.ACC || !window.ACC.sid || typeof supa !== 'function') return;
+    if(typeof supa !== 'function') return;
+    if(isTeacher()){
+      supa('wy_teacher_avatar', {p_key:tkeyGet()}).then(function(d){ if(d) applyCloud(d.avatar); }).catch(function(){});
+      return;
+    }
+    if(!window.ACC || !window.ACC.sid) return;
     supa('wy_student_me', {p_sid:ACC.sid, p_token:ACC.token}).then(function(d){
-      if(d && d.avatar && valid(d.avatar) && d.avatar !== cur){
-        cur = d.avatar;
-        try{ localStorage.setItem(AVKEY, cur); }catch(e){}
-        paint();
-      }
+      if(d) applyCloud(d.avatar);
     }).catch(function(){});
   };
 
@@ -6743,7 +6775,32 @@ function avatarSVG(id,size){
       return r;
     };
   }
+  var _tlogin = window.tLogin;
+  if(typeof _tlogin === 'function'){
+    window.tLogin = function(){
+      var r = _tlogin.apply(this, arguments);
+      setTimeout(function(){
+        var v = ''; try{ v = localStorage.getItem(AVKEY_T) || ''; }catch(e){}
+        cur = v; if(!valid(cur) && !isPhoto(cur)) cur = 'ey';
+        paint(); avLoadCloud();
+      }, 900);
+      return r;
+    };
+  }
+  var _tlogout = window.tLogout;
+  if(typeof _tlogout === 'function'){
+    window.tLogout = function(){
+      var r = _tlogout.apply(this, arguments);
+      setTimeout(function(){
+        var v = ''; try{ v = localStorage.getItem(AVKEY) || ''; }catch(e){}
+        cur = v; if(!valid(cur) && !isPhoto(cur)) cur = 'ey';
+        paint();
+      }, 300);
+      return r;
+    };
+  }
   if(window.ACC && window.ACC.sid) setTimeout(avLoadCloud, 400);
+  if(isTeacher()) setTimeout(avLoadCloud, 500);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') avClose(); });
   setTimeout(mount, 300);
 })();
