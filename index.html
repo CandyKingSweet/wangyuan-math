@@ -4355,7 +4355,7 @@ function bookCards(){
     var st = bookStat(b);
     var cur = curBookNo(), same = gradeBooks(GRADE).indexOf(bi+1) >= 0;
     var mine = same;
-    var tag = (cur===bi+1) ? '<span class="mine-tag">你現在這冊</span>' : (same ? '<span class="mine-tag ghost">同一年級</span>' : '');
+    var tag = (cur===bi+1) ? '<span class="mine-tag">現在這冊</span>' : (same ? '<span class="mine-tag ghost">同一年級</span>' : '');
     var pct = st.total ? (st.got/(st.total*3)*100) : 0;
     return '<a class="bkcard c'+(bi+1)+(st.ready?'':' fresh')+(mine?' mine':'')+'" href="#/b/'+(bi+1)+'">'+
       tag+
@@ -4398,7 +4398,7 @@ function contCard(){
   if(allow){ for(i=0;i<ALL.length;i++){ if(allow[ALL[i].id] && (stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } } }
   if(!t){ for(i=0;i<ALL.length;i++){ if((stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } } }
   if(!t) return '<a class="cont" href="#/exam"><span class="c-ic">'+ICO.trophy+'</span><div><b>63 關全拿滿星了！</b><em>去考試模式驗收一下</em></div><span class="c-go">›</span></a>';
-  if(!started && allow && allow[t.id]) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>從這冊第一關開始：'+t.sec.name+'</b><em>'+gradeName(GRADE)+termName()+'・約 10 分鐘</em></div><span class="c-go">›</span></a>';
+  if(!started && allow && allow[t.id]) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>從這冊第一關開始：'+t.sec.name+'</b><em>'+gradeName(GRADE)+' · '+termName()+'・約 10 分鐘</em></div><span class="c-go">›</span></a>';
   if(!started) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>從第一關開始：'+t.sec.name+'</b><em>還沒開始，先破第一關（約 10 分鐘）</em></div><span class="c-go">›</span></a>';
   return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>繼續上次：'+t.sec.name+'</b><em>'+t.book.name+' ・ '+t.ch.name+'</em></div><span class="c-go">›</span></a>';
 }
@@ -4569,7 +4569,7 @@ function renderHome(){
   var totalReady = Object.keys(LESSONS).length;
   return '<div class="wrap">'+
     '<div class="hero"><img class="hero-ico" alt="王元數學大冒險" src="'+LGICO+'"><h1>歡迎來到<br><em>王元數學大冒險</em></h1>'+
-      '<p>'+(GRADE? '你在 '+gradeName(GRADE)+termName()+'，先從第 '+curBookNo()+' 冊開始。' : '六冊 '+ALL.length+' 關全部開放了。選一冊開始。')+'</p>'+
+      '<p>'+(GRADE? '你在 '+gradeName(GRADE)+' · '+termName()+'，先從第 '+curBookNo()+' 冊開始。' : '六冊 '+ALL.length+' 關全部開放了。選一冊開始。')+'</p>'+
       '<div class="chips"><span>✦ '+ALL.length+' 關全開</span><span>✦ 考試三種難度</span><span>✦ 口訣速查</span></div></div>'+
     gradeCard()+
     '<div class="findbox"><input id="findIn" type="search" placeholder="找單元，例如：平方差、圓周角、因式分解" autocomplete="off" oninput="doFind(this.value)"><span class="f-ic">'+ICO.search+'</span><div id="findOut"></div></div>'+
