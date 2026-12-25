@@ -1195,6 +1195,8 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 .hero .hero-ico{width:5.6rem !important;height:5.6rem !important;border:2.5px solid #33291F !important;
   box-shadow:0 4px 0 rgba(51,41,31,.75) !important;background:#FFFBF2 !important}
 .hero .dino{filter:none !important}
+/* 標題卡角落那團光暈直接收掉，看起來像污漬 */
+.lv:after{display:none !important}
 </style>
 </head>
 <body>
@@ -6593,7 +6595,7 @@ function faceEyes(){
 function avatarSVG(id,size){
   var w=size||44, body='';
   if(id==='ey'||id==='eb'||id==='ep'){
-    var hatC = id==='ey'?'#F9BE58': id==='eb'?'#A6DA9D':'#F0A0B4';
+    var hatC = id==='ey'?'#F9BE58': id==='eb'?'#8FCBF0':'#F0A0B4';
     body = '<circle cx="24" cy="26" r="14" fill="#FFF1D3"/>'
          + '<circle cx="24" cy="26" r="14" fill="none" stroke="#33291F" stroke-width="2.2"/>'
          + hat(hatC) + faceEyes();
