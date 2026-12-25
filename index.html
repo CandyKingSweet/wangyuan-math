@@ -878,6 +878,9 @@ body.examing{padding-bottom:1.2rem!important}
 .tch-row:first-of-type{border-top:0}
 .t-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
 .t-main b{font-size:.9rem}
+.t-sel{font-family:inherit;font-size:.78rem;font-weight:900;color:#3A6B38;background:#FFFBF2;border:2px solid #D6C3A6;
+  border-radius:12px;padding:.34rem .5rem;cursor:pointer;box-shadow:0 2px 0 rgba(51,41,31,.45)}
+.t-row .t-sel{margin-left:.3rem}
 .t-code{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;font-weight:900;letter-spacing:.18em;
   background:var(--grape-soft);color:var(--grape-deep);border-radius:8px;padding:.1rem .45rem}
 .t-sub{font-size:.7rem;font-weight:800;color:var(--faint)}
@@ -1153,6 +1156,7 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 .gbar b{color:#3A6B38 !important}
 .gbar .gb-sw{background:#FFFBF2 !important;border:1.5px solid #D9BE8C !important;color:#3A6B38 !important}
 .gbar .gb-sw:active{transform:scale(.97)}
+.gbar .gb-lock{margin-left:auto;font-size:.68rem;font-weight:900;color:#8A5C10;background:#FFF1D6;border:1.5px solid #E6D5B6;border-radius:99px;padding:.18rem .55rem}
 
 /* 標題卡的角落光暈太像污漬，改成淡淡一圈 */
 .lv:after{right:-46px !important;top:-46px !important;width:120px !important;height:120px !important;
@@ -4840,9 +4844,11 @@ function gradeCard(){
       '</div></div>';
   }
   var cb=curBookNo();
+  var lock = !!(typeof ACC!=='undefined' && ACC && ACC.cls && ACC.cls.grade);
   return '<div class="gbar">'+ic('cap')+'你在 <b>'+gradeName(GRADE)+'</b>'+
     '<span>· '+termName()+(cb? ' · 第 '+cb+' 冊':'')+'</span>'+
-    '<button type="button" class="gb-sw" data-g="">換年級</button></div>';
+    (lock ? '<span class="gb-lock">跟班級同步</span>'
+          : '<button type="button" class="gb-sw" data-g="">換年級</button>')+'</div>';
 }
 function bindGrade(){
   [].slice.call(document.querySelectorAll('button[data-g]')).forEach(function(b){
@@ -4855,6 +4861,10 @@ function bindGrade(){
 /* 第一次進來（還沒選年級）就用彈窗問，不會被首頁其他內容蓋掉 */
 function askGrade(){
   if(GRADE) return;
+  var hh = (location.hash||'');
+  if(hh.indexOf('#/me') === 0 || hh === '#/t' || hh.indexOf('#/t/') === 0) return;
+  if(typeof ACC !== 'undefined' && ACC) return;
+  if(typeof TEACHER !== 'undefined' && TEACHER) return;
   if(document.getElementById('gmask')) return;
   var m = document.createElement('div');
   m.id = 'gmask'; m.className = 'gmask';
@@ -5660,6 +5670,10 @@ window.acLogin = function(){
     }
     ACC = {sid:d.sid, token:d.token, name:d.name, cls:d.cls, at:Date.now()};
     accSave();
+    /* 班級有設年級就直接套用，學生不用再自己選 */
+    var cg = (d.cls && d.cls.grade) ? String(d.cls.grade) : '';
+    if(cg && cg !== GRADE){ setGrade(cg); }
+    if(cg){ closeGrade(); }
     var got = mergeStar(d.stars) | mergeProg(d.prog) | mergeLog(d.logs) | mergeExams(d.exams);
     if(d.new){ ytoast('帳號建好了，開始冒險'); } else { ytoast('歡迎回來，' + d.name); }
     hwReload();
@@ -5713,7 +5727,8 @@ function renderMe(){
     }).join('')+'</div>' : '';
   return '<div class="wrap">'+
     '<div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 我的帳號</div>'+
-    '<div class="lv"><span class="no">'+esc(ACC.cls ? ACC.cls.name : '')+'</span><h1>'+esc(ACC.name)+'</h1>'+
+    '<div class="lv"><span class="no">'+esc(ACC.cls ? ACC.cls.name : '')+
+      (ACC.cls && ACC.cls.grade ? ' · '+gradeName(String(ACC.cls.grade)) : '')+'</span><h1>'+esc(ACC.name)+'</h1>'+
       '<p>班級碼 '+esc(ACC.cls ? ACC.cls.code : '')+'　・　'+(at ? ('上次同步 '+String(at.getHours()).padStart(2,'0')+':'+String(at.getMinutes()).padStart(2,'0')) : '還沒同步')+'</p></div>'+
     '<div class="ac-card">'+
       '<div class="ac-row"><button class="ac-go sm" type="button" onclick="acSync()">'+ic('refresh')+' 立刻同步</button>'+
@@ -5818,21 +5833,38 @@ function tRefresh(force){
 function tClassesHtml(){
   if(!TSH.classes.length) return '<div class="tch-none">還沒有班級。先建一個，系統會給你 6 碼班級碼，發給學生就能登入。</div>';
   return TSH.classes.map(function(c){
-    return '<div class="tch-row"><div class="t-main"><b>'+esc(c.name)+'</b>'+
+    return '<div class="tch-row"><div class="t-main"><b>'+esc(c.name)+'</b>'+tGradeSel(c)+
       '<span class="t-code">'+esc(c.code)+'</span>'+
       '<span class="t-sub">'+c.n+' 人　・　'+c.stars+' 顆星'+(c.last?'　・　最近 '+c.last.slice(5,10):'')+'</span></div>'+
       '<button class="t-btn" type="button" onclick="tOpenClass(\''+c.id+'\')">看名單</button></div>';
   }).join('');
 }
+function tGradeSel(c){
+  var g = c.grade ? String(c.grade) : '';
+  function o(v,t){ return '<option value="'+v+'"'+(g===v?' selected':'')+'>'+t+'</option>'; }
+  return '<select class="t-sel" aria-label="班級年級" onchange="tSetGrade(\''+c.id+'\', this.value)">'+
+    o('','未設定年級')+o('1','國一')+o('2','國二')+o('3','國三')+'</select>';
+}
+window.tSetGrade = function(id, v){
+  var g = v ? parseInt(v,10) : null;
+  supa('wy_class_set_grade', {p_key:tkeyGet(), p_class:id, p_grade:g}).then(function(d){
+    if(!d || d.err){ ytoast('改年級失敗'); sfx('no'); return; }
+    TSH.classes.forEach(function(x){ if(x.id===id) x.grade = g; });
+    ytoast(g ? ('這個班設成'+gradeName(String(g))) : '已取消年級設定'); sfx('pop');
+    route();
+  }).catch(function(){ ytoast('連線失敗'); });
+};
 window.tAddClass = function(){
   var el = document.getElementById('tNewName');
+  var gs = document.getElementById('tNewGrade');
+  var gv = gs && gs.value ? parseInt(gs.value,10) : null;
   var nm = el ? el.value.trim() : '';
   if(!nm){ ytoast('先打班級名稱，例如「國二 A 班」'); sfx('no'); return; }
-  supa('wy_class_add', {p_key:tkeyGet(), p_name:nm}).then(function(d){
+  supa('wy_class_add', {p_key:tkeyGet(), p_name:nm, p_grade:gv}).then(function(d){
     if(!d || d.err){ ytoast('建立失敗'); sfx('no'); return; }
     TSH.form.newName = '';
     if(el) el.value = '';
-    ytoast('班級碼：' + d.code); sfx('win'); tRefresh(true);
+    ytoast('班級碼：' + d.code + (gv ? '（'+gradeName(String(gv))+'）' : '')); sfx('win'); tRefresh(true);
   });
 };
 window.tOpenClass = function(id){ TSH.cls = id; TSH.stu = []; route(); tLoadStudents(id); };
@@ -6012,6 +6044,9 @@ function renderT(){
       '<div class="tch-card"><div class="tch-h">我的班級<button class="t-btn ghost" type="button" onclick="tLogout()">登出後台</button></div>'+
         tClassesHtml()+
         '<div class="tch-add"><input id="tNewName" class="ac-in" maxlength="20" value="'+esc(TSH.form.newName||'')+'" placeholder="新班級名稱，例如 國二 A 班">'+
+        '<select id="tNewGrade" class="t-sel" aria-label="這個班幾年級">'+
+          '<option value="">年級</option><option value="1">國一</option><option value="2">國二</option><option value="3">國三</option>'+
+        '</select>'+
         '<button class="ac-go sm" type="button" onclick="tAddClass()">建立班級</button></div>'+
       '</div>'+
       tHwForm()+
@@ -6039,6 +6074,8 @@ function route(){
 }
 function _route(){
   var h = (location.hash || '#/home').replace(/^#\/?/,'') || 'home';
+  /* 登入頁與老師後台不要被「幾年級」擋住 */
+  if(h === 'me' || h.indexOf('t') === 0){ if(typeof closeGrade==='function') closeGrade(); }
   var app = document.getElementById('app');
   if(h.indexOf('b/') === 0){
     app.innerHTML = renderBook(parseInt(h.slice(2),10) || 1);
