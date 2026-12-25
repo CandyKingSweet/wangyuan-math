@@ -887,6 +887,7 @@ body.examing{padding-bottom:1.2rem!important}
   background:var(--grape-soft);color:var(--grape-deep);border-radius:8px;padding:.1rem .45rem;
   align-self:flex-start;display:inline-block}
 .t-sub{font-size:.7rem;font-weight:800;color:var(--faint)}
+.t-sub.t-up{color:var(--grape-deep);background:#EDF6E6;border-radius:99px;padding:.08rem .4rem;align-self:flex-start;display:inline-block}
 .tch-chips{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.15rem}
 .tch-chip{font-size:.66rem;font-weight:900;color:var(--soft);background:#FFF8E8;border-radius:99px;padding:.1rem .45rem}
 .t-btn{border:2px solid var(--line);background:#fff;border-radius:10px;padding:.32rem .6rem;font:inherit;font-size:.74rem;font-weight:900;color:var(--soft);cursor:pointer;flex:none}
@@ -4789,12 +4790,22 @@ function anyProgress(){
   if(LOG.w && LOG.w.length) return true;
   var t = totalAnswered(); return (t.r + t.w) > 0;
 }
+function bookTouched(allow){
+  if(!allow) return false;
+  for(var id in allow){
+    if((stars[id]||0)>0) return true;
+    var d = (typeof LOG!=='undefined' && LOG && LOG.d) ? LOG.d[id] : null;
+    if(d && ((d.r||0)+(d.w||0))>0) return true;
+  }
+  return false;
+}
 function contCard(){
   var started = anyProgress();
   var cb = curBookNo(), allow = cb ? curBookIds() : null, t=null, i;
   if(allow){ for(i=0;i<ALL.length;i++){ if(allow[ALL[i].id] && (stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } } }
   if(!t){ for(i=0;i<ALL.length;i++){ if((stars[ALL[i].id]||0)<3){ t=ALL[i]; break; } } }
   if(!t) return '<a class="cont" href="#/exam"><span class="c-ic">'+ICO.trophy+'</span><div><b>63 關全拿滿星了！</b><em>去考試模式驗收一下</em></div><span class="c-go">›</span></a>';
+  if(started && allow && allow[t.id] && !bookTouched(allow)) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>新學期，從這冊第一關開始：'+t.sec.name+'</b><em>'+gradeName(GRADE)+' · '+termName()+' · 第 '+cb+' 冊</em></div><span class="c-go">›</span></a>';
   if(!started && allow && allow[t.id]) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>從這冊第一關開始：'+t.sec.name+'</b><em>'+gradeName(GRADE)+' · '+termName()+'・約 10 分鐘</em></div><span class="c-go">›</span></a>';
   if(!started) return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>從第一關開始：'+t.sec.name+'</b><em>還沒開始，先破第一關（約 10 分鐘）</em></div><span class="c-go">›</span></a>';
   return '<a class="cont" href="#/L/'+t.id+'"><span class="c-ic">'+TIC.next+'</span><div><b>繼續上次：'+t.sec.name+'</b><em>'+t.book.name+' ・ '+t.ch.name+'</em></div><span class="c-go">›</span></a>';
@@ -5731,7 +5742,8 @@ function renderMe(){
   return '<div class="wrap">'+
     '<div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 我的帳號</div>'+
     '<div class="lv"><span class="no">'+esc(ACC.cls ? ACC.cls.name : '')+
-      (ACC.cls && ACC.cls.grade ? ' · '+gradeName(String(ACC.cls.grade)) : '')+'</span><h1>'+esc(ACC.name)+'</h1>'+
+      (ACC.cls && ACC.cls.grade ? ' · '+gradeName(String(ACC.cls.grade)) : '')+
+      (ACC.cls && ACC.cls.gbase && ACC.cls.grade && +ACC.cls.gbase !== +ACC.cls.grade ? '（自動升級）' : '')+'</span><h1>'+esc(ACC.name)+'</h1>'+
       '<p>班級碼 '+esc(ACC.cls ? ACC.cls.code : '')+'　・　'+(at ? ('上次同步 '+String(at.getHours()).padStart(2,'0')+':'+String(at.getMinutes()).padStart(2,'0')) : '還沒同步')+'</p></div>'+
     '<div class="ac-card">'+
       '<div class="ac-row"><button class="ac-go sm" type="button" onclick="acSync()">'+ic('refresh')+' 立刻同步</button>'+
@@ -5838,6 +5850,7 @@ function tClassesHtml(){
   return TSH.classes.map(function(c){
     return '<div class="tch-row"><div class="t-main"><div class="t-name"><b>'+esc(c.name)+'</b>'+tGradeSel(c)+'</div>'+
       '<span class="t-code">'+esc(c.code)+'</span>'+
+      ((c.gbase && c.grade && +c.gbase !== +c.grade) ? '<span class="t-sub t-up">每年 8/1 自動升級：'+gradeName(String(c.grade))+'</span>' : '')+
       '<span class="t-sub">'+c.n+' 人　・　'+c.stars+' 顆星'+(c.last?'　・　最近 '+c.last.slice(5,10):'')+'</span></div>'+
       '<button class="t-btn" type="button" onclick="tOpenClass(\''+c.id+'\')">看名單</button></div>';
   }).join('');
@@ -5852,7 +5865,7 @@ window.tSetGrade = function(id, v){
   var g = v ? parseInt(v,10) : null;
   supa('wy_class_set_grade', {p_key:tkeyGet(), p_class:id, p_grade:g}).then(function(d){
     if(!d || d.err){ ytoast('改年級失敗'); sfx('no'); return; }
-    TSH.classes.forEach(function(x){ if(x.id===id) x.grade = g; });
+    TSH.classes.forEach(function(x){ if(x.id===id){ x.grade = (d.eff!=null?d.eff:g); x.gbase = g; } });
     ytoast(g ? ('這個班設成'+gradeName(String(g))) : '已取消年級設定'); sfx('pop');
     route();
   }).catch(function(){ ytoast('連線失敗'); });
@@ -6785,6 +6798,36 @@ function avatarSVG(id,size){
   setTimeout(mount, 300);
 })();
 
+</script>
+<script id="GRADE2026">
+/* 年級自動升級：每次開站、回到分頁都跟雲端對一次（年級綁班級，8/1 自動升一級） */
+(function(){
+  function applyGrade(g){
+    if(g===null || g===undefined || g==='') return;
+    var s = String(g);
+    if(s === (typeof GRADE!=='undefined' ? GRADE : '')) { if(typeof closeGrade==='function') closeGrade(); return; }
+    try{ setGrade(s); }catch(e){ return; }
+    if(typeof ACC!=='undefined' && ACC && ACC.cls) ACC.cls.grade = +s;
+    if(typeof closeGrade==='function') closeGrade();
+    var hh = location.hash||'';
+    if(hh.indexOf('#/home')===0 || hh==='' || hh==='#/' || hh.indexOf('#/me')===0 || hh.indexOf('#/t')===0){
+      try{ route(); }catch(e){}
+    }
+  }
+  function syncGrade(){
+    if(typeof ACC==='undefined' || !ACC || !ACC.sid || typeof supa!=='function') return;
+    supa('wy_student_me', {p_sid:ACC.sid, p_token:ACC.token}).then(function(d){
+      if(d && d.class && d.class.grade!=null){
+        if(ACC.cls){ ACC.cls.gbase = d.class.gbase; }
+        applyGrade(d.class.grade);
+      }
+    }).catch(function(){});
+  }
+  window.wyGradeSync = syncGrade;
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(syncGrade, 500); });
+  else setTimeout(syncGrade, 500);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) syncGrade(); });
+})();
 </script>
 </body>
 </html>
