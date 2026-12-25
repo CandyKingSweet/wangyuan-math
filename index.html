@@ -1048,6 +1048,7 @@ body:before{
 .hero p,.crumb,.lv p{color:var(--soft)}
 h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 .ft{border-top:2px solid var(--ink);background:#FFFBF2}
+.ft-empty{border-top:0 !important;background:none !important}
 
 /* 頭貼按鈕 */
 .av-btn{width:2.15rem;height:2.15rem;flex:none;border-radius:50%;border:2px solid var(--ink);
@@ -1253,9 +1254,7 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.015em}
 </div></header>
 
 <main id="app"></main>
-<footer class="ft"><div class="ft-in">
-  <p class="ft-note"><a href="#/t" onclick="window.enterTeacher();return false;">教師登入</a></p>
-</div></footer>
+<footer class="ft ft-empty"></footer>
 <nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
 
 <script>
@@ -5415,13 +5414,13 @@ function paintTabbar(h){
       '<span id="muteIc2" class="'+(muted ? '' : 'on')+'">'+(muted ? TIC.sndOff : TIC.snd)+'</span>音效</button>';
   }
 }
-/* ===== 教師模式（隱藏入口） =====
-   手機：長按左上角 logo 1.4 秒（不會觸發瀏覽器放大）
-   電腦：連點 logo 5 下，或鍵盤依序打 t-e-a
+/* ===== 教師模式（隱藏入口＋老師密碼） =====
+   手機：長按左上角 logo 1.4 秒　電腦：連點 logo 5 下、鍵盤 t-e-a
    任何裝置：網址加 ?teacher=1
-   關閉：再長按 1.4 秒 / 再連點 5 下 */
+   以上全部只會帶到 #/t 的老師密碼頁；密碼驗過才有後台與本職學能
+   關閉：後台「登出後台」 */
 var TEACHER = false;
-try{ TEACHER = localStorage.getItem('wangyuan-teacher') === '1'; }catch(e){}
+try{ TEACHER = localStorage.getItem('wangyuan-teacher') === '1' && !!localStorage.getItem('wangyuan-tkey'); }catch(e){}
 function ytoast(t){
   var el = document.getElementById('ytoast');
   if(!el){ el = document.createElement('div'); el.id='ytoast'; document.body.appendChild(el); }
@@ -5429,18 +5428,12 @@ function ytoast(t){
   clearTimeout(ytoast._t); ytoast._t = setTimeout(function(){ el.classList.remove('on'); }, 1800);
 }
 function paintTeacherBadge(){
-  var b = document.getElementById('tbadge');
-  if(TEACHER && !b){
-    b = document.createElement('div'); b.id='tbadge'; b.className='tbadge'; b.textContent='教師模式 · 班級'; b.style.cursor='pointer'; b.onclick=function(){ location.hash = '#/t'; };
-    document.body.appendChild(b);
-  } else if(!TEACHER && b){ b.remove(); }
+  /* 不再顯示浮動徽章：老師自己看得到後台就夠了 */
+  var b = document.getElementById('tbadge'); if(b) b.remove();
 }
 window.enterTeacher = function(){
-  TEACHER = true;
-  try{ localStorage.setItem('wangyuan-teacher','1'); }catch(e){}
-  paintTeacherBadge();
-  if(location.hash !== '#/t'){ location.hash = '#/t'; }
-  route();
+  /* 只負責帶到老師密碼頁；真的進得去是密碼驗過之後的事 */
+  if(location.hash !== '#/t'){ location.hash = '#/t'; } else { route(); }
 };
 window.toggleTeacher = function(){
   TEACHER = !TEACHER;
@@ -5469,14 +5462,14 @@ function renderTea(L){
       n++; clearTimeout(tm);
       tm = setTimeout(function(){ n = 0; }, 1600);
       buzz(8);
-      if(n >= 5){ n = 0; clearTimeout(tm); window.toggleTeacher(); }
+      if(n >= 5){ n = 0; clearTimeout(tm); window.enterTeacher(); }
     }
     function fire(){
       if(longDone) return;
       longDone = true; suppress = Date.now() + 1000; n = 0; clearTimeout(tm);
       lg.classList.remove('hold');
       buzz([12,40,12]);
-      window.toggleTeacher();
+      window.enterTeacher();
     }
     function begin(e){
       if(e && e.type === 'touchstart' && e.cancelable){ try{ e.preventDefault(); }catch(_){} }
@@ -5524,7 +5517,7 @@ function renderTea(L){
     if(keybuf === 'tea'){ keybuf = ''; window.toggleTeacher(); }
   });
   try{
-    if(/[?&]teacher=1/.test(location.search)){ TEACHER = true; localStorage.setItem('wangyuan-teacher','1'); }
+    if(/[?&]teacher=1/.test(location.search)){ if(localStorage.getItem('wangyuan-tkey')){ TEACHER = true; localStorage.setItem('wangyuan-teacher','1'); } else { setTimeout(function(){ window.enterTeacher(); }, 60); } }
   }catch(e){}
   document.addEventListener('DOMContentLoaded', function(){ paintTeacherBadge(); });
   window.addEventListener('load', function(){ paintTeacherBadge(); bind(); });
@@ -5927,13 +5920,17 @@ window.tLogin = function(){
       sfx('no'); return;
     }
     tkeySet(d.key);
+    TEACHER = true; try{ localStorage.setItem('wangyuan-teacher','1'); }catch(e){}
+    paintTeacherBadge();
     ytoast(d.created ? '老師密碼設好了' : '歡迎回來');
-    sfx('win'); tRefresh(true);
+    sfx('win'); route(); tRefresh(true);
   }).catch(function(){ if(h){ h.textContent='連線失敗，檢查網路。'; h.className='ac-hint bad'; } });
 };
 window.tLogout = function(){
   if(!confirm('登出老師後台？（班級和作業都還在雲端，登入就回來）')) return;
-  tkeySet(''); TSH.classes=[]; TSH.hws=[]; TSH.cls=null; TSH.hw=null; ytoast('已登出後台'); route();
+  tkeySet(''); TSH.classes=[]; TSH.hws=[]; TSH.cls=null; TSH.hw=null;
+  TEACHER = false; try{ localStorage.setItem('wangyuan-teacher','0'); }catch(e){}
+  ytoast('已登出後台，回到學生版'); location.hash = '#/home'; route();
 };
 function tRefresh(force){
   var k = tkeyGet();
@@ -6228,8 +6225,9 @@ function _route(){
     if(ACC && !HWLIST.length && !_hwPulling){ _hwPulling = true;
       hwReload().then(function(){ _hwPulling = false; if((location.hash||'').indexOf('#/hw')===0) route(); }); } }
   else if(h === 't'){
-    if(TEACHER){ tFormSnap(); app.innerHTML = renderT(); if(tkeyGet() && !TSH.init){ TSH.init = 1; tRefresh(true); } }
-    else { app.innerHTML = '<div class="wrap"><div class="emptyc"><div class="eic">'+ICO.cap+'</div><b>這裡是老師後台</b><p>手機長按左上角頭像 1.4 秒、電腦連點 logo 5 下，或網址加 ?teacher=1，就能開啟教師模式。</p><div class="erow"><a class="p" href="#/home">回總覽</a></div></div></div>'; }
+    if(tkeyGet() && !TEACHER){ TEACHER = true; try{ localStorage.setItem('wangyuan-teacher','1'); }catch(e){} }
+    tFormSnap(); app.innerHTML = renderT();
+    if(tkeyGet() && !TSH.init){ TSH.init = 1; tRefresh(true); }
   } else if(h === 'wrong'){ app.innerHTML = renderWrong(); }
   else if(h === 'retry'){ app.innerHTML = renderRetry(); bindRetry(); }
   else if(h === 'exam'){ app.innerHTML = renderExamMode(); }
