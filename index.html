@@ -1277,8 +1277,8 @@ body.tview .wrap{padding-bottom:1.6rem}
 .mkeys button:active{transform:scale(.95)}
 .mkeys .nkey{background:#EAF3E6;border-color:#B9D6B0}
 .msup{display:none;margin-top:.35rem;padding-top:.35rem;border-top:1px dashed #D8E6D2}
-.msup.on{display:grid;grid-template-columns:repeat(4,1fr)}
-@media(min-width:768px){.mkeys{grid-template-columns:repeat(10,1fr);max-width:680px}.msup.on{grid-template-columns:repeat(8,1fr)}}
+.msup.on{display:grid;grid-template-columns:repeat(5,1fr)}
+@media(min-width:768px){.mkeys{grid-template-columns:repeat(10,1fr);max-width:680px}.msup.on{grid-template-columns:repeat(10,1fr)}}
 .calc-hint{font-size:.72rem;font-weight:800;color:#8A7A62;margin:.15rem 0 .4rem;line-height:1.6}
 .ex-short{margin:.1rem 0 .5rem;background:#FFF6E0;border:1.5px solid #F0DDB4;border-radius:12px;padding:.5rem .65rem;font-size:.76rem;font-weight:800;color:#8A5C10;line-height:1.6}
 @media print{
@@ -7236,7 +7236,7 @@ function paintExam(){
 }
 function mkeys(i){
   var ks = ['√','²','³','ⁿ','/','(',')','−','π','⌫'];
-  var sup = ['⁴','⁵','⁶','⁷','⁸','⁹','⁰','¹'];
+  var sup = ['¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹','⁰'];
   return '<div class="mkeys">'+ks.map(function(k){
     if(k === 'ⁿ') return '<button type="button" class="nkey" onclick="toggleSup('+i+')" title="更多次方">xⁿ</button>';
     return '<button type="button" onclick="insMath('+i+',\''+k+'\')">'+k+'</button>';
