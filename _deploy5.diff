@@ -1,0 +1,497 @@
+--- a/index.html
++++ b/index.html
+@@ -1200,6 +1200,41 @@
+   .wrap,.tb-in{max-width:1160px}
+ }
+ </style>
++<style id="EXAMPAGE">
++.expg{padding-bottom:1.4rem}
++.exback{font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none;display:inline-flex;align-items:center;gap:.25rem}
++.exsc{background:#fff;border:2px solid #DCC9AC;border-radius:18px;padding:.75rem .85rem .8rem;margin-bottom:.7rem;box-shadow:0 2px 0 rgba(51,41,31,.05)}
++.exsc-h{display:flex;align-items:baseline;gap:.4rem;font-size:.92rem;font-weight:900;color:var(--ink);padding-bottom:.5rem}
++.exsum{margin-left:auto;font-size:.72rem;font-weight:800;color:var(--faint)}
++.exsum b{font-size:.92rem;font-weight:900;color:var(--grape-deep)}
++.exnrow{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;border-top:1px dashed #EFE0C6}
++.exnrow:first-of-type{border-top:none}
++.exn-txt{display:flex;flex-direction:column;gap:.15rem;min-width:0}
++.exnlab{font-size:.88rem;font-weight:900;color:var(--ink)}
++.exnsub{font-size:.7rem;font-weight:700;color:var(--faint);line-height:1.4}
++.exstp{margin-left:auto;display:flex;align-items:center;gap:.15rem;background:#FFFDF6;border:2px solid #E6D5B6;border-radius:12px;padding:.12rem}
++.exstp button{width:2.1rem;height:2.1rem;border:none;background:transparent;font-family:inherit;font-size:1.05rem;font-weight:900;color:var(--grape-deep);cursor:pointer;border-radius:9px;line-height:1}
++.exstp button:active{background:#FFEFD0}
++.exstp b{min-width:1.9rem;text-align:center;font-size:1rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
++.exdiff{direction:ltr}
++.exscope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
++.exbk2{display:flex;flex-direction:column;gap:.12rem;text-align:left;background:#FFFDF6;border:2px solid #E6D5B6;border-radius:14px;padding:.6rem .7rem;font-family:inherit;cursor:pointer;box-shadow:0 2px 0 rgba(51,41,31,.06)}
++.exbk2 b{font-size:.85rem;font-weight:900;color:var(--ink)}
++.exbk2 span{font-size:.68rem;font-weight:700;color:var(--faint)}
++.exbk2:active{transform:translateY(2px);box-shadow:none}
++.exmix{display:flex;align-items:center;justify-content:center;gap:.35rem;width:100%;margin-top:.55rem;background:linear-gradient(135deg,#4C8748,#3A6B38);
++  color:#fff;border:none;border-top:1px solid rgba(255,255,255,.2);border-radius:14px;padding:.72rem .8rem;font-family:inherit;font-size:.92rem;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #2F5730}
++.exmix:active{transform:translateY(2px);box-shadow:none}
++.exm-work{margin:.5rem 0 .5rem}
++.ex-work textarea{width:100%;box-sizing:border-box;border:2px dashed #E6D5B6;border-radius:12px;background:#FFFDF6;padding:.5rem .6rem;font-family:inherit;font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.7;resize:vertical}
++.ex-work textarea:focus{outline:none;border-color:#A6DA9D;background:#fff}
++.ex-tag.calc{color:#3A6B38;background:#EAF6E7;margin-left:.35rem}
++.exm-q .qh .ex-tag{vertical-align:middle}
++@media(min-width:768px){
++  .exscope{grid-template-columns:repeat(3,minmax(0,1fr))}
++  .exsc{padding:.9rem 1rem 1rem}
++}
++</style>
+ </head>
+ <body>
+ 
+@@ -5251,6 +5286,97 @@
+     btn.textContent = '下一步 →';
+   }
+ };
++
++/* ---------- 出考題：把生成題轉成可點選的選擇題 ---------- */
++function qPlain(a){
++  var s = String(a==null?'':a).replace(/<[^>]*>/g,'');
++  s = s.split('\n')[0].replace(/&nbsp;/g,' ').trim();
++  return s;
++}
++function isP(n){ n=+n; if(n<2) return false; for(var i=2;i*i<=n;i++){ if(n%i===0) return false; } return true; }
++var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
++function supOf(d){ return SUP.charAt(d); }
++function mkGenOpts(ansRaw){
++  var ans = qPlain(ansRaw);
++  if(!ans || ans==='—' || ans.indexOf('題庫還在做')>-1) return null;
++  var cands = [], seen = {};
++  var mq = ans.match(/^第([一二三四])象限$/);
++  /* 標準分解式：只動指數與質數底，避免出現 2³ × 4 這種非質數 */
++  var primeRe = /^\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*( × \d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)+$/;
++  if(mq){
++    ['第一象限','第二象限','第三象限','第四象限'].forEach(function(t){ if(t!==ans) cands.push(t); });
++  } else if(/^(是|不是)/.test(ans)){
++    cands.push(ans.indexOf('不是')===0 ? '是' : '不是');
++  } else if(primeRe.test(ans)){
++    ans.split(' × ').forEach(function(part){
++      var m1 = part.match(/^(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)$/);
++      if(!m1) return;
++      var base = +m1[1], exps = m1[2];
++      if(exps){
++        for(var e=0;e<exps.length;e++){
++          var cur = SUP.indexOf(exps.charAt(e));
++          [cur+1, cur-1, cur+2, 2, 1].forEach(function(nv){
++            if(nv<1 || nv>9 || nv===cur) return;
++            var ne = exps.slice(0,e)+supOf(nv)+exps.slice(e+1);
++            var out = ans.replace(part, base+ne);
++            if(!seen[out]){ seen[out]=1; cands.push(out); }
++          });
++        }
++      }
++      var primes=[2,3,5,7,11,13].filter(function(pp){ return pp!==base && isP(pp) && pp>1; });
++      primes.forEach(function(pp){
++        var out = ans.replace(part, pp+exps);
++        if(!seen[out] && isP(pp)){ seen[out]=1; cands.push(out); }
++      });
++    });
++  } else {
++    var SUPCH = /[⁰¹²³⁴⁵⁶⁷⁸⁹]/;
++    var re = /[−-]?\d+(?:\.\d+)?/g, nums = [], mm;
++    while((mm = re.exec(ans))) nums.push({t:mm[0], i:mm.index});
++    var unit = /元|隻|年後|年前|杯|個|人|歲|公分|公尺|公斤|公克|次|枝|顆|倍|%|°|度/.test(ans);
++    nums.forEach(function(nk){
++      var tok = nk.t, num = parseFloat(tok.replace('−','-'));
++      if(!isFinite(num)) return;
++      var isInt = Math.abs(num-Math.round(num)) < 1e-9;
++      var variants = isInt ? [num*2, num+1, num-1, num+2, num-2, -num] : [num+0.5, num-0.5, num*2, -num];
++      variants.forEach(function(nv){
++        if(!isFinite(nv) || Math.abs(nv-num) < 1e-9) return;
++        if(unit && nv < 0) return;
++        if(num < 0 && nv > 0 && unit) return;
++        var str = isInt ? String(Math.round(nv)) : String(Math.round(nv*100)/100);
++        if(nv < 0) str = '−' + str.replace('-','');
++        var out = ans.slice(0, nk.i) + str + ans.slice(nk.i + tok.length);
++        if(out === ans || seen[out]) return;
++        seen[out] = 1; cands.push(out);
++      });
++    });
++    if(!cands.length){
++      var opp = {'右邊':'左邊','左邊':'右邊','正比':'反比','反比':'正比','增加':'減少','減少':'增加',
++                 '往上':'往下','往下':'往上','正的':'負的','負的':'正的','變大':'變小','變小':'變大'};
++      Object.keys(opp).forEach(function(k2){ if(ans.indexOf(k2)>-1){ cands.push(ans.replace(k2, opp[k2])); } });
++    }
++  }
++  for(var j=cands.length-1;j>0;j--){ var t2=Math.floor(Math.random()*(j+1)); var tmp=cands[j]; cands[j]=cands[t2]; cands[t2]=tmp; }
++  var opts = cands.slice(0, Math.min(2, cands.length)).concat([ans]);
++  if(opts.length < 2){ opts = ['以上皆非', ans]; }
++  for(var k=opts.length-1;k>0;k--){ var t3=Math.floor(Math.random()*(k+1)); var tm=opts[k]; opts[k]=opts[t3]; opts[t3]=tm; }
++  return {list:opts, idx:opts.indexOf(ans)};
++}
++window.genPick = function(btn, idx){
++  var wrap = btn.closest('.genopts'); if(!wrap) return;
++  var btns = wrap.querySelectorAll('.opt');
++  for(var i=0;i<btns.length;i++) btns[i].disabled = true;
++  var cor = parseInt(wrap.getAttribute('data-oa'), 10);
++  var ok = (cor === idx);
++  btn.classList.add(ok ? 'ok' : 'no');
++  if(!ok && btns[cor]) btns[cor].classList.add('ok');
++  var box = wrap.parentElement, v = box.querySelector('.ansv');
++  if(v && !v.classList.contains('show')){
++    v.classList.add('show');
++    var ab = box.querySelector('.ansbtn'); if(ab) ab.textContent = '收起答案';
++  }
++  sfx(ok ? 'ok' : 'no');
++};
+ window.newExam = function(id){
+   var L = LESSONS[id]; if(!L || !L.exam) return;
+   var box = document.getElementById(id+'-ex');
+@@ -5275,7 +5401,13 @@
+   }
+   if(!qs.length){ box.innerHTML = '<p class="dragnote">這一節的隨機題庫還在補。</p>'; return; }
+   box.innerHTML = qs.map(function(q,qi){
+-    return '<div class="qbox"><div class="qq"><i>'+(qi+1)+'.</i>'+q.q+'</div>'+
++    var g = mkGenOpts(q.a), body = '';
++    if(g){
++      body = '<div class="genopts" data-oa="'+g.idx+'">'+g.list.map(function(o,oi){
++        return '<button class="opt" type="button" onclick="genPick(this,'+oi+')">'+o+'</button>';
++      }).join('')+'</div>';
++    }
++    return '<div class="qbox"><div class="qq"><i>'+(qi+1)+'.</i>'+q.q+'</div>'+ body +
+       '<button class="ansbtn" type="button" onclick="showAns(this)">看答案</button>'+
+       '<div class="ansv">'+q.a+'</div></div>';
+   }).join('');
+@@ -5688,12 +5820,27 @@
+ }
+ 
+ /* ---- 作業進度 ---- */
++function hwDist(h){
++  var ls = h.lessons || [], n = ls.length || 1;
++  var tot = Math.max(n, Math.round(h.qcount || n*3));
++  var base = Math.floor(tot/n), rem = tot % n, out = [], got = {}, i;
++  for(i=0;i<n;i++) out.push(base);
++  for(i=0;i<rem;i++){
++    var idx = Math.floor((i+0.5)*n/rem);
++    if(idx >= n) idx = n-1;
++    var guard = 0;
++    while(got[idx] && guard < n*2){ idx = (idx+1)%n; guard++; }
++    if(got[idx]) continue;
++    got[idx] = 1; out[idx] = base + 1;
++  }
++  return out;
++}
+ function hwDoneOf(h){
+-  var done = 0, need = 0, per = Math.max(1, h.qcount || 3);
+-  (h.lessons || []).forEach(function(id){
+-    var d = LOG.d[id];
+-    done += Math.min(d ? (d.r || 0) : 0, per);
+-    need += per;
++  var per = hwDist(h), done = 0, need = 0;
++  (h.lessons || []).forEach(function(id,i){
++    var d = LOG.d[id], k = per[i] || 1;
++    done += Math.min(d ? (d.r || 0) : 0, k);
++    need += k;
+   });
+   return {done:done, need:need};
+ }
+@@ -5716,10 +5863,10 @@
+ }
+ function hwOpenCount(){ return HWLIST.filter(function(h){ var c = hwDoneOf(h); return c.done < c.need; }).length; }
+ function hwFirstOpen(h){
+-  var per = Math.max(1, h.qcount || 3);
++  var per = hwDist(h);
+   for(var i=0;i<(h.lessons||[]).length;i++){
+     var id = h.lessons[i], d = LOG.d[id];
+-    if(!d || (d.r||0) < per) return id;
++    if(!d || (d.r||0) < (per[i]||1)) return id;
+   }
+   return (h.lessons || [])[0] || '';
+ }
+@@ -5926,14 +6073,15 @@
+     var c = hwDoneOf(h), ok = c.done >= c.need;
+     var pct = c.need ? Math.round(c.done / c.need * 100) : 0;
+     var due = h.due ? ('截止 ' + h.due) : '沒有截止日';
+-    var less = (h.lessons||[]).map(function(id){
+-      var per = Math.max(1,h.qcount||3), d = LOG.d[id], r = d ? (d.r||0) : 0;
++    var perA = hwDist(h);
++    var less = (h.lessons||[]).map(function(id,ii){
++      var per = perA[ii]||1, d = LOG.d[id], r = d ? (d.r||0) : 0;
+       return '<li class="'+(r>=per?'ok':'')+'"><span>'+esc(lessonName(id))+'</span><b>'+Math.min(r,per)+'／'+per+'</b></li>';
+     }).join('');
+     return '<div class="ac-hwc'+(ok?' done':'')+'">'+
+       '<div class="hd"><b>'+esc(h.title)+'</b><span class="due">'+esc(due)+'</span></div>'+
+       '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+-      '<div class="meta">每節答對 '+(h.qcount||3)+' 題　・　難度 '+((LVOF[h.difficulty]?DCFG[h.difficulty].lb:'普通'))+'　・　'+c.done+'／'+c.need+(ok?'　已完成 ✓':'')+'</div>'+
++      '<div class="meta">共 '+(h.qcount||3)+' 題、平均分到 '+(h.lessons||[]).length+' 節　・　難度 '+((LVOF[h.difficulty]?DCFG[h.difficulty].lb:'普通'))+'　・　'+c.done+'／'+c.need+(ok?'　已完成 ✓':'')+'</div>'+
+       '<ol class="ac-less">'+less+'</ol>'+
+       (ok ? '' : '<a class="ac-go sm" href="#/L/'+hwFirstOpen(h)+'">繼續寫 →</a>')+
+       '</div>';
+@@ -6092,9 +6240,7 @@
+   var title = (document.getElementById('hwTitle')||{}).value || '';
+   var sel = document.getElementById('hwBook');
+   var book = sel ? parseInt(sel.value, 10) : 1;
+-  var qc = parseInt((document.getElementById('hwQc')||{}).value || '3', 10);
+-  if(!isFinite(qc) || qc < 1) qc = 3;
+-  if(qc > 6) qc = 6;
++  var qc = parseInt((document.getElementById('hwQc')||{}).value || '20', 10);
+   var dOn = document.querySelector('#hwDiffRow .dfb.on');
+   var diff = dOn ? (dOn.getAttribute('data-d') || 'normal') : ((TSH.form&&TSH.form.diff)||'normal');
+   var due = (document.getElementById('hwDue')||{}).value || '';
+@@ -6107,11 +6253,14 @@
+   if(!title.trim()){ ytoast('作業要有標題'); sfx('no'); return; }
+   if(!lessons.length){ ytoast('至少勾一節'); sfx('no'); return; }
+   if(!codes.length){ ytoast('至少勾一個班級'); sfx('no'); return; }
++  if(!isFinite(qc) || qc < 1) qc = 20;
++  if(qc < lessons.length){ qc = lessons.length; ytoast('每節至少 1 題，總題數改成 '+qc); }
++  if(qc > lessons.length*6){ qc = lessons.length*6; ytoast('每節最多 6 題，總題數改成 '+qc); }
+   supa('wy_hw_add', {p_key:tkeyGet(), p_title:title.trim(), p_book:book,
+-    p_lessons:lessons, p_qcount:(qc||3), p_due:(due||null), p_codes:codes, p_diff:diff}).then(function(d){
++    p_lessons:lessons, p_qcount:(qc||20), p_due:(due||null), p_codes:codes, p_diff:diff}).then(function(d){
+     if(!d || d.err){ ytoast('出作業失敗'); sfx('no'); return; }
+     ytoast('作業已發給 ' + codes.length + ' 個班'); sfx('win');
+-    TSH.form = {title:'', qc:'3', due:'', book:1, diff:'normal', lessons:{}, codes:[], newName:''};
++    TSH.form = {title:'', qc:'20', due:'', book:1, diff:'normal', lessons:{}, codes:[], newName:''};
+     tRefresh(true);
+   });
+ };
+@@ -6132,7 +6281,7 @@
+   if(!el) return;
+   var f = TSH.form;
+   f.title = el.value || '';
+-  f.qc = ((document.getElementById('hwQc')||{}).value) || '3';
++  f.qc = ((document.getElementById('hwQc')||{}).value) || '20';
+   f.due = ((document.getElementById('hwDue')||{}).value) || '';
+   f.book = parseInt(((document.getElementById('hwBook')||{}).value) || '1', 10) || 1;
+   var i, j, q, arr;
+@@ -6190,11 +6339,11 @@
+     '<label class="ac-lb">標題<input id="hwTitle" class="ac-in" maxlength="40" value="'+esc(f.title||'')+'" placeholder="例如：2-1 乘法公式 練習"></label>'+
+     '<div class="hw-two">'+
+       '<label class="ac-lb">哪一冊'+bookSel+'</label>'+
+-      '<label class="ac-lb">每節題數<input id="hwQc" class="ac-in" type="number" min="1" max="6" inputmode="numeric" oninput="if(this.value>6)this.value=6" value="'+esc(f.qc||'3')+'"></label>'+
++      '<label class="ac-lb">總題數<input id="hwQc" class="ac-in" type="number" min="1" max="120" inputmode="numeric" placeholder="例如 20" value="'+esc(f.qc||'20')+'"></label>'+
+     '</div>'+
+     '<label class="ac-lb">截止日<input id="hwDue" class="ac-in" type="date" value="'+def+'"></label>'+
+     '<div class="ac-lb">難度<div class="hw-diff" id="hwDiffRow">'+diffBtns+'</div>'+
+-      '<div class="t-sub" style="margin-top:.35rem">每節 1～6 題（題庫每節 6 題），答對才算完成；×節數＝總題數</div></div>'+
++      '<div class="t-sub" style="margin-top:.35rem">填總題數就好，系統會自己平均分散到勾選的每一節（每節最多 6 題），答對才算完成。</div></div>'+
+     '<div class="ac-lb">勾選單元<div class="hw-lsbox">'+lessonBoxes+'</div></div>'+
+     '<div class="ac-lb">發給哪些班<div class="hw-lsbox">'+clsBoxes+'</div></div>'+
+     '<button class="ac-go" type="button" onclick="tAddHw()">發作業</button>'+
+@@ -6207,7 +6356,7 @@
+       return '<span class="tch-chip">'+esc(c.name)+' '+c.ok+'／'+c.n+'</span>';
+     }).join('');
+     return '<div class="tch-row"><div class="t-main"><b>'+esc(h.title)+'</b>'+
+-      '<span class="t-sub">'+(h.lessons||[]).length+' 節　・　每節 '+(h.qcount||3)+' 題　・　'+((LVOF[h.difficulty]?DCFG[h.difficulty].lb:'普通'))+(h.due?'　・　截止 '+h.due:'')+'</span>'+
++      '<span class="t-sub">'+(h.lessons||[]).length+' 節　・　共 '+(h.qcount||3)+' 題　・　'+((LVOF[h.difficulty]?DCFG[h.difficulty].lb:'普通'))+(h.due?'　・　截止 '+h.due:'')+'</span>'+
+       '<span class="tch-chips">'+cls+'</span></div>'+
+       '<button class="t-btn" type="button" onclick="tOpenHw(\''+h.id+'\')">看完成度</button>'+
+       '<button class="t-btn ghost" type="button" onclick="tDelHw(\''+h.id+'\',\''+esc(h.title).replace(/'/g,'')+'\')">刪</button></div>';
+@@ -6561,10 +6710,10 @@
+ /* ---- 難度：以台灣考試「選擇題＋非選擇（手算）」的題型配比設計 ---- */
+ var DIFF = 'normal';
+ var DCFG = {
+-  easy:  {lb:'簡單', sub:'全部選擇', n:20, sec:20*60, mc:20, fill:0},
+-  normal:{lb:'普通', sub:'選擇 14＋手算 6', n:20, sec:20*60, mc:14, fill:6},
+-  mid:   {lb:'進階', sub:'選擇 10＋手算 10', n:20, sec:20*60, mc:10, fill:10},
+-  hard:  {lb:'困難', sub:'選擇 6＋手算 14', n:20, sec:20*60, mc:6, fill:14}
++  easy:  {lb:'簡單', sub:'基礎單步', n:20, sec:20*60},
++  normal:{lb:'普通', sub:'課本例題', n:20, sec:20*60},
++  mid:   {lb:'進階', sub:'兩步以上', n:20, sec:20*60},
++  hard:  {lb:'困難', sub:'會考後段', n:20, sec:20*60}
+ };
+ var DORDER = ['easy','normal','mid','hard'];
+ var LVOF = {easy:1, normal:2, mid:3, hard:4};
+@@ -6592,55 +6741,90 @@
+   });
+   return out;
+ }
++/* ---- 考試：題型題數自訂 ---- */
++var EXCN = {mc:10, fill:5, calc:5};
++try{
++  var _ec = JSON.parse(localStorage.getItem('wangyuan-examcnt')||'null');
++  if(_ec && isFinite(_ec.mc)) EXCN = {mc:Math.max(0,+_ec.mc||0), fill:Math.max(0,+_ec.fill||0), calc:Math.max(0,+_ec.calc||0)};
++}catch(e){}
++function exTotal(){ var t = (EXCN.mc|0)+(EXCN.fill|0)+(EXCN.calc|0); return t>0 ? t : 1; }
++function saveExcn(){ try{ localStorage.setItem('wangyuan-examcnt', JSON.stringify(EXCN)); }catch(e){} }
++window.exStep = function(k, dv){
++  if(!(k in EXCN)) return;
++  var v = (EXCN[k]|0) + dv;
++  if(v < 0) v = 0;
++  if(v > 30) v = 30;
++  var rest = 0; ['mc','fill','calc'].forEach(function(x){ if(x !== k) rest += (EXCN[x]|0); });
++  if(rest + v > 30) v = 30 - rest;
++  if(rest + v < 1) v = 1 - rest;
++  EXCN[k] = Math.max(0, v);
++  saveExcn();
++  var el = document.getElementById('cn-'+k); if(el) el.textContent = EXCN[k];
++  var tt = document.getElementById('cnTot'); if(tt) tt.textContent = exTotal();
++  var hd = document.getElementById('exHdEm'); if(hd) hd.textContent = '約 ' + exTotal() + ' 分鐘';
++  sfx('pop');
++};
+ function renderExamMode(){
+-  var cfg = DCFG[DIFF] || DCFG.normal;
+-  var btns = BOOKS.map(function(b,i){
+-    return '<button class="bigbtn gray exbk c'+(i+1)+'" type="button" onclick="startExam('+(i+1)+')" style="border-left:6px solid var(--c);text-align:left;justify-content:flex-start;padding-left:1rem">'+b.name+'・'+b.grade+'</button>';
++  var tot = exTotal();
++  var stepRow = function(k, lb, sub){
++    return '<div class="exnrow"><div class="exn-txt"><b class="exnlab">'+lb+'</b><span class="exnsub">'+sub+'</span></div>'+
++      '<div class="exstp"><button type="button" aria-label="減少" onclick="exStep(\''+k+'\',-1)">−</button>'+
++      '<b id="cn-'+k+'">'+(EXCN[k]|0)+'</b>'+
++      '<button type="button" aria-label="增加" onclick="exStep(\''+k+'\',1)">＋</button></div></div>';
++  };
++  var books = BOOKS.map(function(b,i){
++    return '<button class="exbk2" type="button" onclick="startExam('+(i+1)+')"><b>第 '+(i+1)+' 冊</b><span>'+b.grade+'</span></button>';
++  }).join('');
++  var chs = BOOKS.map(function(b){
++    return '<details class="exch-s"><summary>'+b.name+'<em>'+b.chs.length+' 章</em></summary><div class="exch-b">'+
++      b.chs.map(function(c){
++        var n = ALL.filter(function(x){ return x.ch.id===c.id; }).length;
++        return '<button class="exch-i" type="button" onclick="startExam(0,\''+c.id+'\')">'+c.name+'<em>'+n+' 節</em></button>';
++      }).join('')+'</div></details>';
+   }).join('');
+   var drow = DORDER.map(function(k){
+     return '<button class="diffb'+(DIFF===k?' on':'')+'" type="button" onclick="setDiff(\''+k+'\')">'+
+       '<b>'+DCFG[k].lb+'</b><em>'+DCFG[k].sub+'</em></button>';
+   }).join('');
+-  return '<div class="wrap"><a href="#/home" style="font-size:.78rem;font-weight:900;color:var(--grape-deep);text-decoration:none;display:inline-flex;align-items:center;gap:.25rem">'+TIC.prev+' 回總覽</a>'+
+-    '<div class="pgh">'+ic('exam')+'考試模式 <em>'+cfg.n+' 題・'+Math.round(cfg.sec/60)+' 分鐘</em></div>'+
+-    '<div class="difflb">選難度</div><div class="diffrow">'+drow+'</div>'+
+-    '<p style="font-size:.82rem;font-weight:700;color:var(--soft);line-height:1.7;margin:.6rem 0 .4rem">選一個範圍，隨機抽 '+cfg.n+' 題。交卷會批改給分，答錯的自動進錯題本。</p>'+
+-    btns+
+-    '<button class="bigbtn" type="button" onclick="startExam(0)">'+ic('dice')+' 六冊混合出題</button>'+
+-    '<details class="exch"><summary>'+ic('book')+' 或只考某一章</summary>'+
+-      BOOKS.map(function(b,bi){
+-        return '<details class="exch-s"><summary>'+b.name+'<em>'+b.chs.length+' 章</em></summary><div class="exch-b">'+
+-          b.chs.map(function(c){
+-            var n = ALL.filter(function(x){ return x.ch.id===c.id; }).length;
+-            return '<button class="exch-i" type="button" onclick="startExam(0,\''+c.id+'\')">'+c.name+
+-              '<em>'+n+' 節</em></button>';
+-          }).join('')+'</div></details>';
+-      }).join('')+
+-    '</details></div>';
++  return '<div class="wrap expg">'+
++    '<a class="exback" href="#/home">'+TIC.prev+' 回總覽</a>'+
++    '<div class="pgh">'+ic('exam')+'考試模式 <em id="exHdEm">約 '+tot+' 分鐘</em></div>'+
++    '<div class="exsc"><div class="exsc-h">題數<span class="exsum">合計 <b id="cnTot">'+tot+'</b> 題</span></div>'+
++      stepRow('mc','選擇題','四選一，按下去就算作答')+
++      stepRow('fill','非選・填空','短答，打數字或式子')+
++      stepRow('calc','非選・計算','留計算區，最後填答案')+
++    '</div>'+
++    '<div class="exsc"><div class="exsc-h">難度</div><div class="diffrow exdiff">'+drow+'</div></div>'+
++    '<div class="exsc"><div class="exsc-h">範圍<span class="exsum">選一個開始</span></div>'+
++      '<div class="exscope">'+books+'</div>'+
++      '<button class="exmix" type="button" onclick="startExam(0)">'+ic('dice')+' 六冊混合出題</button>'+
++      '<details class="exch"><summary>'+ic('book')+' 只考某一章</summary>'+chs+'</details>'+
++    '</div>'+
++    '</div>';
+ }
++
+ window.startExam = function(scope, chid){
+-  var cfg = DCFG[DIFF] || DCFG.normal;
+-  var mc = shuffle((chid ? quizPoolCh(chid) : quizPool(scope||0)).slice());
+-  var fill = shuffle(fillPool(scope||0, chid).slice());
+-  var wantFill = Math.min(cfg.fill, fill.length);
+-  var wantMC = Math.min(cfg.mc + (cfg.fill - wantFill), mc.length);
+-  if(wantFill + wantMC < 5){
+-    wantFill = Math.min(fill.length, Math.max(0, cfg.n - wantMC));
+-  }
+-  var list = mc.slice(0, wantMC).concat(fill.slice(0, wantFill));
+-  if(list.length < 5){ alert('這個範圍的題目還不夠，換個範圍試試。'); return; }
+-  var mix = [], pi = 0, qi = 0;
+-  while(pi < wantMC || qi < wantFill){
+-    if(pi < wantMC) mix.push(mc[pi++]);
+-    if(qi < wantFill) mix.push(fill[qi++]);
++  var mcAll = shuffle((chid ? quizPoolCh(chid) : quizPool(scope||0)).slice());
++  var nonAll = shuffle(fillPool(scope||0, chid).slice());
++  var needMC = EXCN.mc|0, needFill = EXCN.fill|0, needCalc = EXCN.calc|0;
++  var wantMC = Math.min(needMC, mcAll.length);
++  var wantFill = Math.min(needFill, nonAll.length);
++  var wantCalc = Math.min(needCalc, Math.max(0, nonAll.length - wantFill));
++  var short = (needMC-wantMC) + (needFill-wantFill) + (needCalc-wantCalc);
++  if(short > 0) wantMC = Math.min(mcAll.length, wantMC + short);
++  var list = mcAll.slice(0, wantMC), k;
++  var pick = nonAll.slice(0, wantFill + wantCalc);
++  for(k=0;k<pick.length;k++){
++    list.push({kind:(k < wantFill ? 'fill' : 'calc'), id:pick[k].id, q:pick[k].q, a:pick[k].a, nm:pick[k].nm});
+   }
+-  list = mix;
++  if(list.length < 3){ alert('這個範圍的題目還不夠，換個範圍或多一點題數試試。'); return; }
++  var sec = list.length * 60;
+   document.body.classList.add('examing');
+   EXAM.list = list;
+   EXAM.diff = DIFF;
+   EXAM.ch = chid || null;
+-  EXAM.pick = list.map(function(it){ return it.kind === 'fill' ? '' : null; });
+-  EXAM.left = cfg.sec; EXAM.scope = scope||0;
++  EXAM.pick = list.map(function(it){ return it.kind === 'mc' ? null : ''; });
++  EXAM.left = sec; EXAM.scope = scope||0;
+   if(EXAM.timer) clearInterval(EXAM.timer);
+   paintExam();
+   EXAM.timer = setInterval(function(){
+@@ -6652,10 +6836,16 @@
+ };
+ function paintExam(){
+   var html = EXAM.list.map(function(it,i){
++    if(it.kind === 'calc'){
++      return '<div class="exm-q" id="eq'+i+'"><div class="qh">'+(i+1)+'. '+it.q+'<span class="ex-tag calc">計算</span></div>'+
++        '<div class="ex-work"><textarea class="exm-work" rows="3" placeholder="算式寫在這裡（不計分，方便檢查）"></textarea></div>'+
++        '<div class="ex-fill"><input class="exm-in" type="text" data-i="'+i+'" placeholder="填最後答案" autocomplete="off" oninput="markFill()">'+
++        '<span class="ex-tag">答案</span></div></div>';
++    }
+     if(it.kind === 'fill'){
+-      return '<div class="exm-q" id="eq'+i+'"><div class="qh">'+(i+1)+'. '+it.q+'</div>'+
++      return '<div class="exm-q" id="eq'+i+'"><div class="qh">'+(i+1)+'. '+it.q+'<span class="ex-tag calc">填空</span></div>'+
+         '<div class="ex-fill"><input class="exm-in" type="text" data-i="'+i+'" placeholder="打答案，例：-4 或 3/2" autocomplete="off" oninput="markFill()">'+
+-        '<span class="ex-tag">手算</span></div></div>';
++        '<span class="ex-tag">答案</span></div></div>';
+     }
+     var opts = it.o.map(function(o,oi){
+       return '<button class="opt" type="button" onclick="pickOpt('+i+','+oi+')">'+o+'</button>';
+@@ -6673,10 +6863,12 @@
+ window.markFill = function(){
+   var done = 0;
+   EXAM.list.forEach(function(it,i){
+-    if(it.kind === 'fill'){
++    if(it.kind === 'mc'){
++      if(EXAM.pick[i] !== null) done++;
++    } else {
+       var inp = document.querySelector('[data-i="'+i+'"]');
+       if(inp && inp.value.trim()) done++;
+-    } else if(EXAM.pick[i] !== null) done++;
++    }
+   });
+   var d = document.getElementById('exdone'); if(d) d.textContent = done;
+ };
+@@ -6688,20 +6880,22 @@
+   sfx('pop');
+ };
+ window.submitExam = function(auto){
+-  document.body.classList.remove('examing');
++  document.body.classList.add('examing');
+   var blank = 0;
+   EXAM.list.forEach(function(it,i){
+-    if(it.kind === 'fill'){
++    if(it.kind === 'mc'){
++      if(EXAM.pick[i] === null) blank++;
++    } else {
+       var inp = document.querySelector('[data-i="'+i+'"]');
+       if(!inp || !inp.value.trim()) blank++;
+-    } else if(EXAM.pick[i] === null) blank++;
++    }
+   });
+   if(!auto && blank>0 && !confirm('還有 '+blank+' 題沒寫，確定交卷？')) return;
+   if(EXAM.timer){ clearInterval(EXAM.timer); EXAM.timer = null; }
+   var right = 0, rows = [];
+   EXAM.list.forEach(function(it,i){
+     var ok = false, mine = '';
+-    if(it.kind === 'fill'){
++    if(it.kind !== 'mc'){
+       var inp = document.querySelector('[data-i="'+i+'"]');
+       var u = normAns(inp ? inp.value : '');
+       var pool = [].concat(it.a);
+@@ -6721,9 +6915,9 @@
+       });
+     }
+     if(ok) right++;
+-    var ansTxt = it.kind === 'fill' ? [].concat(it.a).join(' 或 ') : it.o[it.a];
++    var ansTxt = it.kind === 'mc' ? it.o[it.a] : [].concat(it.a).join(' 或 ');
+     rows.push('<div class="exm-q"><div class="qh">'+(i+1)+'. '+it.q+
+-      (it.kind==='fill'?'<span class="ex-tag">手算</span>':'')+'</div>'+
++      (it.kind==='fill'?'<span class="ex-tag">填空</span>':it.kind==='calc'?'<span class="ex-tag">計算</span>':'')+'</div>'+
+       '<div style="font-size:.78rem;font-weight:800;color:'+(ok?'#3ba36e':'#d4607a')+'">'+(ok?'✓ 答對':'✗ 你答 '+mine)+'</div>'+
+       '<div style="font-size:.78rem;font-weight:800;color:var(--soft);margin-top:.2rem">正確：'+ansTxt+'　<span style="color:var(--faint)">'+it.nm+'</span></div></div>');
+   });

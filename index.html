@@ -403,6 +403,13 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .bkgrid{display:grid;grid-template-columns:1fr;gap:.6rem}
 @media(min-width:560px){.bkgrid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:900px){.bkgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:768px){
+  .bkcard{min-height:104px;padding:.95rem 1rem .85rem}
+  .bkcard .bn{font-size:1rem}
+  .bkcard .bg{font-size:.9rem}
+  .bkcard .bmeta{font-size:.74rem}
+  .bkcard .go{font-size:1rem;top:.7rem;right:.75rem}
+}
 .bkcard{position:relative;background:var(--cbg,#fff);border:2px solid var(--line);border-radius:18px;
   padding:.85rem .75rem .7rem;overflow:hidden;box-shadow:0 3px 0 rgba(180,168,205,.08);
   transition:transform .16s ease,box-shadow .16s ease}
@@ -415,7 +422,7 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .bkcard .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:999px;transition:width .5s ease}
 .bkcard .bmeta{display:flex;justify-content:space-between;font-size:.63rem;font-weight:800;color:var(--faint);margin-top:.3rem}
 .bkcard .go{position:absolute;right:.6rem;top:.55rem;font-size:.85rem;color:var(--c);opacity:.55}
-.bkcard.fresh{opacity:.75}
+.bkcard.fresh{opacity:1;border-color:rgba(59,53,80,.12)}
 .bkcard.fresh .bt{color:#8B7B62}
 
 .bknav{display:flex;gap:.5rem;margin:1rem 0 0}
@@ -505,11 +512,12 @@ footer{text-align:center;font-size:.7rem;color:var(--faint);font-weight:700;padd
 .diffb:active{transform:scale(.97)}
 .dtag{background:var(--grape-soft);color:var(--grape-deep);font-size:.68rem;font-weight:900;border-radius:999px;padding:.1rem .45rem;flex:none}
 .ex-fill{display:flex;align-items:center;gap:.45rem}
+.ex-fill .exm-in{flex:1 1 auto;width:auto;min-width:0}
 .exm-in{flex:1;min-width:0;border:2px solid #E6D5B6;border-radius:12px;padding:.5rem .6rem;font-family:inherit;font-size:.9rem;font-weight:800;color:var(--ink);background:#fdfbff}
 .exm-in:focus{outline:none;border-color:#A6DA9D;background:#fff}
 .exm-in.ok{border-color:#5cc08d;background:#f5fdf9}
 .exm-in.no{border-color:#e9a7b8;background:#fdf4f6}
-.ex-tag{flex:none;font-size:.62rem;font-weight:900;color:#8a5f00;background:#fff6e0;border-radius:999px;padding:.1rem .4rem}
+.ex-tag{flex:none;white-space:nowrap;letter-spacing:0;font-size:.62rem;font-weight:900;color:#8a5f00;background:#fff6e0;border-radius:999px;padding:.1rem .4rem}
 /* 教師模式（隱藏） */
 .tea{background:#fbf9ff;border:2px dashed #DCC9AC;border-radius:14px;padding:.7rem .85rem;margin-bottom:.5rem}
 .tea .k{font-size:.66rem;font-weight:900;color:#3A6B38;background:#EFE0C6;border-radius:999px;padding:.05rem .4rem;flex:none}
@@ -1229,7 +1237,8 @@ body.tview .wrap{padding-bottom:1.6rem}
 .ex-work textarea{width:100%;box-sizing:border-box;border:2px dashed #E6D5B6;border-radius:12px;background:#FFFDF6;padding:.5rem .6rem;font-family:inherit;font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.7;resize:vertical}
 .ex-work textarea:focus{outline:none;border-color:#A6DA9D;background:#fff}
 .ex-tag.calc{color:#3A6B38;background:#EAF6E7;margin-left:.35rem}
-.exm-q .qh .ex-tag{vertical-align:middle}
+.exm-q .qh{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+.exm-q .qh .ex-tag{vertical-align:middle;align-self:center}
 @media(min-width:768px){
   .exscope{grid-template-columns:repeat(3,minmax(0,1fr))}
   .exsc{padding:.9rem 1rem 1rem}
@@ -1258,6 +1267,46 @@ body.tview .wrap{padding-bottom:1.6rem}
 .exgo2{margin-left:auto;font-family:inherit;font-size:.85rem;font-weight:900;color:#fff;background:linear-gradient(135deg,#4C8748,#3A6B38);border:none;border-radius:12px;padding:.55rem .9rem;cursor:pointer;box-shadow:0 3px 0 #2F5730}
 .exgo2:active{transform:translateY(2px);box-shadow:none}
 @media(min-width:768px){.exgo2{padding:.6rem 1.2rem;font-size:.9rem}}
+</style>
+<style id="PRINTQ">
+.paperhead{margin:0 0 .75rem;background:#FFFDF6;border:1.5px solid #E6D5B6;border-radius:14px;padding:.7rem .85rem}
+.ph-t{font-size:.98rem;font-weight:900;color:#33291F;margin-bottom:.32rem}
+.ph-m{font-size:.76rem;font-weight:800;color:#6B5844;line-height:1.75}
+.mkeys{display:flex;flex-wrap:wrap;gap:.34rem;margin-top:.45rem}
+.mkeys button{font-family:inherit;font-size:.82rem;font-weight:900;color:#3A6B38;background:#F4F8F2;border:1.5px solid #CBE0C4;border-radius:10px;padding:.28rem .55rem;min-width:2.1rem;cursor:pointer;line-height:1.2}
+.mkeys button:active{transform:scale(.95)}
+.calc-hint{font-size:.72rem;font-weight:800;color:#8A7A62;margin:.15rem 0 .4rem;line-height:1.6}
+.ex-short{margin:.1rem 0 .5rem;background:#FFF6E0;border:1.5px solid #F0DDB4;border-radius:12px;padding:.5rem .65rem;font-size:.76rem;font-weight:800;color:#8A5C10;line-height:1.6}
+@media print{
+  @page{margin:14mm 12mm}
+  html, body{background:#fff !important}
+  body.examing .topnav, body.examing .tb, body.examing .tabbar, body.examing .bigbtn,
+  body.examing .ex-timer, body.examing .exback, body.examing .exsc,
+  body.examing .expg, body.examing .ex-short, body.examing .crumb{display:none !important}
+  body.examing .wrap{max-width:100% !important;padding:0 !important;margin:0 !important;background:#fff !important;box-shadow:none !important}
+  body.examing #app, body.examing .exm-q, body.examing .ex-fill, body.examing .ex-work{background:#fff !important;box-shadow:none !important}
+  body.examing *{box-shadow:none !important;text-shadow:none !important}
+  body.examing{padding:0 !important}
+  body.examing .paperhead{display:block !important;margin:0 0 8mm;background:#fff !important;border:none !important;border-bottom:1px solid #666 !important;border-radius:0 !important;padding:0 0 3mm !important}
+  body.examing .ph-t{font-size:15pt;font-weight:900;color:#000;margin-bottom:2mm}
+  body.examing .ph-m{font-size:9.5pt;font-weight:700;color:#333;line-height:1.8}
+  body.examing .exm-q{page-break-inside:avoid;break-inside:avoid;border:none;border-bottom:1px solid #ddd;padding:2.5mm 0;margin:0}
+  body.examing .qh{font-size:10.5pt;font-weight:800;color:#000;line-height:1.7}
+  body.examing .opt, body.examing .exm-in, body.examing .ex-work textarea{
+    border:1px solid #bbb !important;background:#fff !important;color:#000 !important;box-shadow:none !important;
+    font-size:10pt;font-weight:700;padding:1.6mm 2mm}
+  body.examing .opt{display:inline-block;width:auto;min-width:42%;margin:1mm 1.5mm 0 0;border:1px solid #999 !important;border-radius:5px !important;background:#fff !important;color:#000 !important;box-shadow:none !important}
+  body.examing .opt.ok, body.examing .opt.no{background:#fff !important;border-color:#444 !important;color:#000 !important}
+  body.examing .exm-in{width:62%;height:9mm;border:1px solid #999 !important;border-radius:5px !important;background:#fff !important;color:#000 !important}
+  body.examing .exm-in::placeholder{color:transparent !important}
+  body.examing .ex-work textarea{height:22mm;border-style:dashed !important;background:#fff !important;color:#000 !important}
+  body.examing .ex-work textarea::placeholder{color:transparent !important}
+  body.examing .ex-fill{position:relative;padding-left:9mm}
+  body.examing .ex-fill:before{content:'答：';position:absolute;left:0;top:1.5mm;font-size:10pt;font-weight:800;color:#000}
+  body.examing .ex-tag, body.examing .mkeys, body.examing .calc-hint{display:none !important}
+  body.examing .genopts .opt{width:auto}
+  body.examing a{text-decoration:none;color:#000}
+}
 </style>
 </head>
 <body>
@@ -4415,7 +4464,26 @@ function normAns(v){
   t = t.replace(/[\u2212\u2013\u2014\uFF0D]/g,'-');
   t = t.replace(/\uFF08/g,'(').replace(/\uFF09/g,')');
   t = t.replace(/^x=/,'').replace(/^y=/,'');
+  t = t.replace(/sqrt/g,'√').replace(/\*\*/g,'^').replace(/\^\{?2\}?/g,'²').replace(/\^\{?3\}?/g,'³').replace(/\^\{?4\}?/g,'⁴');
+  t = t.replace(/根號/g,'√').replace(/平方/g,'²');
   return t;
+}
+function ansNum(t){
+  t = String(t).replace(/[−–—]/g,'-').replace(/\s/g,'');
+  var m;
+  if((m = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/))) return parseFloat(m[1]) / parseFloat(m[2]);
+  if((m = t.match(/^(-?\d+(?:\.\d+)?)√(\d+(?:\.\d+)?)$/))) return parseFloat(m[1]) * Math.sqrt(parseFloat(m[2]));
+  if((m = t.match(/^√(\d+(?:\.\d+)?)$/))) return Math.sqrt(parseFloat(m[1]));
+  if((m = t.match(/^(-?\d+(?:\.\d+)?)$/))) return parseFloat(m[1]);
+  return null;
+}
+function ansEq(u, p){
+  var nu = normAns(u), np = normAns(p);
+  if(!nu) return false;
+  if(nu === np) return true;
+  var a = ansNum(nu), b = ansNum(np);
+  if(a !== null && b !== null && Math.abs(a-b) < 1e-6) return true;
+  return false;
 }
 window.doCheck = function(btn, id){
   var L = LESSONS[id]; if(!L || !L['do']) return;
@@ -5320,9 +5388,24 @@ function qPlain(a){
 function isP(n){ n=+n; if(n<2) return false; for(var i=2;i*i<=n;i++){ if(n%i===0) return false; } return true; }
 var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 function supOf(d){ return SUP.charAt(d); }
-function mkGenOpts(ansRaw){
-  var ans = qPlain(ansRaw);
+function mkGenOpts(ansRaw, qRaw){
+  if(Object.prototype.toString.call(ansRaw) === '[object Array]') ansRaw = ansRaw[0];
+  var ans = qPlain(ansRaw).replace(/-/g,'−');
+  var qtext = qRaw ? String(qRaw) : '';
+  var posOnly = false;
+  var mNum = ans.match(/[−-]?\d+(\.\d+)?/);
+  if(mNum){
+    var base0 = parseFloat(mNum[0].replace('−','-'));
+    if(base0 > 0 && !/[−]/.test(qtext) && !/負|低於|以下|賠|損失/.test(qtext)) posOnly = true;
+  }
   if(!ans || ans==='—' || ans.indexOf('題庫還在做')>-1) return null;
+  if(/[（(]/.test(ans) && !/^[（(]/.test(ans)){
+    var mBr = ans.match(/^(.+?)\s*[（(]/);
+    var head = mBr ? mBr[1].trim() : '';
+    if(head && /[\u4e00-\u9fa5]/.test(head)) ans = head;
+    else if(/x/.test(ans) && /\d/.test(ans)){ /* 代數式：照數字變體處理 */ }
+    else return null;
+  }
   var cands = [], seen = {};
   var mq = ans.match(/^第([一二三四])象限$/);
   /* 標準分解式：只動指數與質數底，避免出現 2³ × 4 這種非質數 */
@@ -5360,12 +5443,16 @@ function mkGenOpts(ansRaw){
     var unit = /元|隻|年後|年前|杯|個|人|歲|公分|公尺|公斤|公克|次|枝|顆|倍|%|°|度/.test(ans);
     nums.forEach(function(nk){
       var tok = nk.t, num = parseFloat(tok.replace('−','-'));
+      var prev = nk.i > 0 ? ans.charAt(nk.i-1) : '';
+      var isDenom = (prev === '/');
+      if(isDenom) return;
       if(!isFinite(num)) return;
       var isInt = Math.abs(num-Math.round(num)) < 1e-9;
       var variants = isInt ? [num*2, num+1, num-1, num+2, num-2, -num] : [num+0.5, num-0.5, num*2, -num];
       variants.forEach(function(nv){
         if(!isFinite(nv) || Math.abs(nv-num) < 1e-9) return;
         if(unit && nv < 0) return;
+        if(posOnly && nv < 0) return;
         if(num < 0 && nv > 0 && unit) return;
         var str = isInt ? String(Math.round(nv)) : String(Math.round(nv*100)/100);
         if(nv < 0) str = '−' + str.replace('-','');
@@ -5378,11 +5465,41 @@ function mkGenOpts(ansRaw){
       var opp = {'右邊':'左邊','左邊':'右邊','正比':'反比','反比':'正比','增加':'減少','減少':'增加',
                  '往上':'往下','往下':'往上','正的':'負的','負的':'正的','變大':'變小','變小':'變大'};
       Object.keys(opp).forEach(function(k2){ if(ans.indexOf(k2)>-1){ cands.push(ans.replace(k2, opp[k2])); } });
+      var fams = [
+        ['x 軸','y 軸'], ['實心','空心'], ['長方形','正方形','平行四邊形','梯形'],
+        ['無限多條','1 條','2 條','4 條'], ['不一定','一定','不可能'],
+        ['扇形','三角形','圓形','長方形'], ['垂直線','水平線'],
+        ['折線圖','長條圖','圓餅圖','直方圖'], ['中位數','平均數','眾數'],
+        ['第一象限','第二象限','第三象限','第四象限'], ['內心','外心','重心'],
+        ['質數','合數','都不是'], ['正數','負數','都不是'], ['互質','倍數','相等'],
+        ['可以','不可以'], ['x 負、y 正','x 正、y 正','x 負、y 負','x 正、y 負'],
+        ['連續的數量資料','分類的類別資料','隨時間變化的資料']
+      ];
+      fams.forEach(function(g){
+        for(var gi=0;gi<g.length;gi++){
+          if(ans.indexOf(g[gi]) > -1){
+            g.forEach(function(t){ if(t !== g[gi]) cands.push(ans.replace(g[gi], t)); });
+            break;
+          }
+        }
+      });
     }
   }
   for(var j=cands.length-1;j>0;j--){ var t2=Math.floor(Math.random()*(j+1)); var tmp=cands[j]; cands[j]=cands[t2]; cands[t2]=tmp; }
-  var opts = cands.slice(0, Math.min(2, cands.length)).concat([ans]);
-  if(opts.length < 2){ opts = ['以上皆非', ans]; }
+  function tidy(t){
+    return String(t).replace(/-/g,'−').replace(/−\s*−/g,'− ').replace(/\+\s*−/g,'− ').replace(/\+\s*-/g,'− ')
+                    .replace(/\s+/g,' ').trim();
+  }
+  var clean = [], cseen = {};
+  cseen[ans] = 1;
+  cands.forEach(function(c){
+    var t = tidy(c);
+    if(!t || t === ans || cseen[t]) return;
+    if(/[−-]\s*[−-]/.test(t)) return;
+    cseen[t] = 1; clean.push(t);
+  });
+  if(!clean.length) return null;
+  var opts = (clean.length === 1 ? [clean[0], '以上皆非'] : clean.slice(0, 3)).concat([ans]);
   for(var k=opts.length-1;k>0;k--){ var t3=Math.floor(Math.random()*(k+1)); var tm=opts[k]; opts[k]=opts[t3]; opts[t3]=tm; }
   return {list:opts, idx:opts.indexOf(ans)};
 }
@@ -5425,7 +5542,7 @@ window.newExam = function(id){
   }
   if(!qs.length){ box.innerHTML = '<p class="dragnote">這一節的隨機題庫還在補。</p>'; return; }
   box.innerHTML = qs.map(function(q,qi){
-    var g = mkGenOpts(q.a), body = '';
+    var g = mkGenOpts(q.a, q.q), body = '';
     if(g){
       body = '<div class="genopts" data-oa="'+g.idx+'">'+g.list.map(function(o,oi){
         return '<button class="opt" type="button" onclick="genPick(this,'+oi+')">'+o+'</button>';
@@ -6918,6 +7035,7 @@ function fillPoolSel(ids){
   for(i=0;i<ids.length;i++) keep[ids[i]] = 1;
   ALL.forEach(function(x){
     var L = LESSONS[x.id]; if(!L || !keep[x.id]) return;
+    var startN = items.length;
     if(L['do']) out.push({kind:'fill', id:x.id, q:L['do'].q, a:[].concat(L['do'].a), nm:L.name});
     if(L.exam && L.exam.bank && L.exam.bank.length){
       L.exam.bank.forEach(function(b){
@@ -6939,21 +7057,103 @@ window.startExam = function(scope, chid){
   }
   examStart(ids, chid ? '單章' : (scope ? ('第 '+scope+' 冊') : '六冊混合'));
 };
-function examStart(ids, label){
-  var mcAll = shuffle(quizPoolSel(ids));
-  var nonAll = shuffle(fillPoolSel(ids));
-  var needMC = EXCN.mc|0, needFill = EXCN.fill|0, needCalc = EXCN.calc|0;
-  var wantMC = Math.min(needMC, mcAll.length);
-  var wantFill = Math.min(needFill, nonAll.length);
-  var wantCalc = Math.min(needCalc, Math.max(0, nonAll.length - wantFill));
-  var short = (needMC-wantMC) + (needFill-wantFill) + (needCalc-wantCalc);
-  if(short > 0) wantMC = Math.min(mcAll.length, wantMC + short);
-  var list = mcAll.slice(0, wantMC), k;
-  var pick = nonAll.slice(0, wantFill + wantCalc);
-  for(k=0;k<pick.length;k++){
-    list.push({kind:(k < wantFill ? 'fill' : 'calc'), id:pick[k].id, q:pick[k].q, a:pick[k].a, nm:pick[k].nm});
+function examItems(ids){
+  var keep = {}, items = [], seen = {}, i;
+  for(i=0;i<ids.length;i++) keep[ids[i]] = 1;
+  function push(it){
+    it.q = String(it.q).replace(/\?/g,'？');
+    var k = qPlain(it.q);
+    if(seen[k]) return;
+    seen[k] = 1; items.push(it);
   }
-  if(list.length < 3){ alert('這個範圍的題目還不夠，換個範圍或多一點題數試試。'); return; }
+  ALL.forEach(function(x){
+    var L = LESSONS[x.id]; if(!L || !keep[x.id]) return;
+    var startN = items.length;
+    (L.quiz || []).forEach(function(qq){
+      var opts = qq.o || []; if(!opts.length || qq.a === undefined) return;
+      var f = fourOpts(qq, opts);
+      f.o = f.o.map(function(t){ return String(t).replace(/-/g,'−'); });
+      push({id:x.id, nm:L.name, q:qq.q, o:f.o, a:f.a, fillA:[qPlain(opts[qq.a]).replace(/-/g,'−')]});
+    });
+    if(L['do']){
+      var dd = L['do'];
+      push({id:x.id, nm:L.name, q:dd.q, fillA:[].concat(dd.a), mc:mkGenOpts(dd.a, dd.q)});
+    }
+    var bank = ((L.exam && L.exam.bank) || []);
+    bank.forEach(function(bk){
+      if(!bk || !bk.q || bk.a === undefined) return;
+      push({id:x.id, nm:L.name, q:bk.q, fillA:[].concat(bk.a), mc:mkGenOpts(bk.a, bk.q)});
+    });
+    var haveN = items.length - startN;
+    if(L.exam && L.exam.type && typeof genQ === 'function' && haveN < 20){
+      var got = 0, guard = 0;
+      while(got < (20 - haveN) && guard < 140){
+        guard++;
+        var g = genQ(L.exam.type);
+        if(!g || !g.q || String(g.q).indexOf('題庫還在做') > -1 || g.a === undefined) break;
+        var before = items.length;
+        push({id:x.id, nm:L.name, q:g.q, fillA:[].concat(g.a), mc:mkGenOpts(g.a, g.q)});
+        if(items.length > before) got++;
+      }
+    }
+  });
+  return items;
+}
+function examStart(ids, label){
+  var pool = shuffle(examItems(ids));
+  var needMC = EXCN.mc|0, needFill = EXCN.fill|0, needCalc = EXCN.calc|0, want = needMC + needFill + needCalc;
+  var list = [], used = {}, i;
+  var extN = 0;
+  if(pool.length < want){
+    var have = {};
+    pool.forEach(function(it){ have[qPlain(it.q)] = 1; });
+    var chapKey = {};
+    ids.forEach(function(id){ var L = LESSONS[id]; if(L) chapKey[L.book+'|'+L.ch] = 1; });
+    var near = [];
+    ALL.forEach(function(x){
+      if(ids.indexOf(x.id) > -1) return;
+      var L = LESSONS[x.id];
+      if(L && chapKey[L.book+'|'+L.ch]) near.push(x.id);
+    });
+    var extra = shuffle(examItems(near)).filter(function(it){ return !have[qPlain(it.q)]; });
+    extra.forEach(function(it){ it.ext = 1; });
+    pool = pool.concat(extra);
+    extN = extra.length;
+    if(pool.length < want){
+      pool.forEach(function(it){ have[qPlain(it.q)] = 1; });
+      var bookKey = {};
+      ids.forEach(function(id){ var L = LESSONS[id]; if(L) bookKey[L.book] = 1; });
+      var sameBook = [];
+      ALL.forEach(function(x){
+        if(ids.indexOf(x.id) > -1) return;
+        var L = LESSONS[x.id];
+        if(L && bookKey[L.book]) sameBook.push(x.id);
+      });
+      var extra2 = shuffle(examItems(sameBook)).filter(function(it){ return !have[qPlain(it.q)]; });
+      extra2.forEach(function(it){ it.ext = 1; });
+      pool = pool.concat(extra2);
+      extN += extra2.length;
+    }
+  }
+  for(i=0;i<pool.length && list.length<needMC;i++){
+    var it = pool[i], o = null, ai = -1;
+    if(it.o && it.a !== undefined){ o = it.o; ai = it.a; }
+    else if(it.mc){ o = it.mc.list; ai = it.mc.idx; }
+    if(!o || o.length < 3 || ai < 0 || ai >= o.length) continue;
+    list.push({kind:'mc', id:it.id, nm:it.nm, q:it.q, o:o, a:ai, ext:it.ext?1:0});
+    used[i] = 1;
+  }
+  var rest = [];
+  for(i=0;i<pool.length;i++){ if(!used[i] && pool[i].fillA && pool[i].fillA.length) rest.push(pool[i]); }
+  rest.sort(function(a,b){ return String(b.q).length - String(a.q).length; });
+  var k = 0;
+  for(;k<rest.length && list.length < needMC + needCalc;k++){
+    list.push({kind:'calc', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
+  }
+  for(;k<rest.length && list.length < want;k++){
+    list.push({kind:'fill', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
+  }
+  if(list.length < 3){ alert('這個範圍的題目還不夠，換個範圍或多勾幾節試試。'); return; }
   var sec = list.length * 60;
   document.body.classList.add('examing');
   EXAM.list = list;
@@ -6962,6 +7162,8 @@ function examStart(ids, label){
   EXAM.pick = list.map(function(it){ return it.kind === 'mc' ? null : ''; });
   EXAM.left = sec; EXAM.ids = ids.slice(); EXAM.lbl = label || '';
   EXAM.scope = (ids.length === ALL.length) ? 0 : 1;
+  EXAM.want = want; EXAM.short = Math.max(0, want - list.length);
+  EXAM.extN = list.filter(function(it){ return it.ext; }).length;
   if(EXAM.timer) clearInterval(EXAM.timer);
   paintExam();
   EXAM.timer = setInterval(function(){
@@ -6975,14 +7177,15 @@ function paintExam(){
   var html = EXAM.list.map(function(it,i){
     if(it.kind === 'calc'){
       return '<div class="exm-q" id="eq'+i+'"><div class="qh">'+(i+1)+'. '+it.q+'<span class="ex-tag calc">計算</span></div>'+
+        '<div class="calc-hint">把完整算式寫在下面，最後把答案填在「答」。</div>'+
         '<div class="ex-work"><textarea class="exm-work" rows="3" placeholder="算式寫在這裡（不計分，方便檢查）"></textarea></div>'+
-        '<div class="ex-fill"><input class="exm-in" type="text" data-i="'+i+'" placeholder="填最後答案" autocomplete="off" oninput="markFill()">'+
-        '<span class="ex-tag">答案</span></div></div>';
+        '<div class="ex-fill"><input class="exm-in" type="text" data-i="'+i+'" placeholder="填最後答案，例：√2、3/2、x²" autocomplete="off" oninput="markFill()">'+
+        '<span class="ex-tag">答案</span></div>'+ mkeys(i) +'</div>';
     }
     if(it.kind === 'fill'){
       return '<div class="exm-q" id="eq'+i+'"><div class="qh">'+(i+1)+'. '+it.q+'<span class="ex-tag calc">填空</span></div>'+
-        '<div class="ex-fill"><input class="exm-in" type="text" data-i="'+i+'" placeholder="打答案，例：-4 或 3/2" autocomplete="off" oninput="markFill()">'+
-        '<span class="ex-tag">答案</span></div></div>';
+        '<div class="ex-fill"><input class="exm-in" type="text" data-i="'+i+'" placeholder="打答案，例：√2、3/2、x²" autocomplete="off" oninput="markFill()">'+
+        '<span class="ex-tag">答案</span></div>'+ mkeys(i) +'</div>';
     }
     var opts = it.o.map(function(o,oi){
       return '<button class="opt" type="button" onclick="pickOpt('+i+','+oi+')">'+o+'</button>';
@@ -6991,12 +7194,50 @@ function paintExam(){
   }).join('');
   document.getElementById('app').innerHTML =
     '<div class="wrap"><div class="ex-timer">⏳ 剩 <span id="exleft">'+fmtT(EXAM.left)+'</span>'+
-    '<span class="dtag">'+(DCFG[EXAM.diff]||DCFG.normal).lb+(EXAM.lbl? '・'+esc(EXAM.lbl):'')+'</span>'+
+    '<span class="dtag">'+(DCFG[EXAM.diff]||DCFG.normal).lb+'</span>'+
     '<span style="margin-left:auto;font-size:.72rem;color:var(--faint)">已答 <span id="exdone">0</span>/'+EXAM.list.length+'</span></div>'+
+    examPaperHead(false)+
+    (EXAM.short? '<div class="ex-short">這個範圍的題庫只夠 '+EXAM.list.length+' 題（原本要 '+EXAM.want+' 題），多勾幾節就會滿。</div>':'')+
+    (EXAM.extN? '<div class="ex-short">你勾的節題目只有 '+(EXAM.list.length-EXAM.extN)+' 題，已從同章或同冊其他節補 '+EXAM.extN+' 題湊滿。</div>':'')+
     html+'<button class="bigbtn" type="button" onclick="submitExam(false)">交卷批改</button>'+
+    '<button class="bigbtn gray" type="button" onclick="exPrint()">下載考卷 PDF</button>'+
     '<button class="bigbtn gray" type="button" onclick="quitExam()">不考了，回選單</button></div>';
   window.scrollTo(0,0);
 }
+function mkeys(i){
+  var ks = ['√','²','³','/','(',')','−','π','°','⌫'];
+  return '<div class="mkeys">'+ks.map(function(k){
+    return '<button type="button" onclick="insMath('+i+',\''+k+'\')">'+k+'</button>';
+  }).join('')+'</div>';
+}
+window.insMath = function(i, ch){
+  var el = document.querySelector('[data-i="'+i+'"]');
+  if(!el) return;
+  var ss = (el.selectionStart == null ? el.value.length : el.selectionStart);
+  var ee = (el.selectionEnd == null ? ss : el.selectionEnd);
+  if(ch === '⌫'){
+    if(ss === ee && ss > 0){ ss = ss - 1; }
+    el.value = el.value.slice(0, ss) + el.value.slice(ee);
+  } else {
+    el.value = el.value.slice(0, ss) + ch + el.value.slice(ee);
+    ss = ss + ch.length; ee = ss;
+  }
+  el.focus();
+  try{ el.setSelectionRange(ss, ee); }catch(e){}
+  markFill();
+  sfx('pop');
+};
+function examPaperHead(withAns){
+  var d = new Date(), y = d.getFullYear(), m = d.getMonth()+1, dd = d.getDate();
+  var tag = (DCFG[EXAM.diff]||DCFG.normal).lb + (EXAM.lbl ? '・'+EXAM.lbl : '');
+  return '<div class="paperhead"><div class="ph-t">王元數學大冒險　'+(withAns? '考卷解答' : '考卷')+'</div>'+
+    '<div class="ph-m">範圍：'+esc(EXAM.lbl||'六冊混合')+'　・　難度：'+esc((DCFG[EXAM.diff]||DCFG.normal).lb)+'　・　共 '+EXAM.list.length+' 題</div>'+
+    '<div class="ph-m">姓名：____________　班級：____________　日期：'+y+'/'+String(m).padStart(2,'0')+'/'+String(dd).padStart(2,'0')+'　得分：________</div></div>';
+}
+window.exPrint = function(){
+  sfx('pop');
+  setTimeout(function(){ window.print(); }, 60);
+};
 window.markFill = function(){
   var done = 0;
   EXAM.list.forEach(function(it,i){
@@ -7036,7 +7277,7 @@ window.submitExam = function(auto){
       var inp = document.querySelector('[data-i="'+i+'"]');
       var u = normAns(inp ? inp.value : '');
       var pool = [].concat(it.a);
-      ok = !!u && pool.map(normAns).indexOf(u) >= 0;
+      ok = !!u && pool.some(function(pp){ return ansEq(u, pp); });
       mine = (inp && inp.value.trim()) ? inp.value.trim() : '（空白）';
       if(inp) inp.classList.add(ok ? 'ok' : 'no');
       logAns(it.id, ok, it.q, pool.join(' 或 '));
@@ -7069,8 +7310,9 @@ window.submitExam = function(auto){
     '<div style="font-size:2.2rem;font-weight:900;color:'+(score>=80?'#3ba36e':score>=60?'#b98a2e':'#d4607a')+'">'+score+' 分</div>'+
     '<div style="font-size:.82rem;font-weight:800;color:var(--soft);margin-top:.2rem">答對 '+right+' / '+EXAM.list.length+(auto?'　（時間到自動交卷）':'')+'</div>'+
     '<div style="font-size:.74rem;font-weight:800;color:var(--faint);margin-top:.15rem">難度：'+(DCFG[EXAM.diff]||DCFG.normal).lb+'</div></div>'+
-    '<div class="pgh" style="font-size:.95rem">逐題檢討</div>'+rows.join('')+
+    '<div class="pgh" style="font-size:.95rem">逐題檢討</div>'+examPaperHead(true)+rows.join('')+
     '<button class="bigbtn" type="button" onclick="exRetry()">再考一次</button>'+
+    '<button class="bigbtn gray" type="button" onclick="exPrint()">下載 PDF（題目＋答案）</button>'+
     '<button class="bigbtn gray" type="button" onclick="goExamMenu()">回考試選單</button></div>';
   window.scrollTo(0,0);
 };

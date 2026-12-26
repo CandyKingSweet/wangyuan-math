@@ -1,0 +1,16 @@
+--- a/index.html
++++ b/index.html
+@@ -6188,11 +6188,11 @@
+     '<label class="ac-lb">標題<input id="hwTitle" class="ac-in" maxlength="40" value="'+esc(f.title||'')+'" placeholder="例如：2-1 乘法公式 練習"></label>'+
+     '<div class="hw-two">'+
+       '<label class="ac-lb">哪一冊'+bookSel+'</label>'+
+-      '<label class="ac-lb">每節要答對幾題<input id="hwQc" class="ac-in" type="number" min="1" max="20" value="'+esc(f.qc||'3')+'"></label>'+
++      '<label class="ac-lb">每節題數<input id="hwQc" class="ac-in" type="number" min="1" max="20" inputmode="numeric" value="'+esc(f.qc||'3')+'"></label>'+
+     '</div>'+
+     '<label class="ac-lb">截止日<input id="hwDue" class="ac-in" type="date" value="'+def+'"></label>'+
+     '<div class="ac-lb">難度<div class="hw-diff" id="hwDiffRow">'+diffBtns+'</div>'+
+-      '<div class="t-sub" style="margin-top:.35rem">題數 × 勾選的節數 = 這份作業的總題數</div></div>'+
++      '<div class="t-sub" style="margin-top:.35rem">每節 1～20 題，答對才算完成；題數 × 勾選節數 = 總題數</div></div>'+
+     '<div class="ac-lb">勾選單元<div class="hw-lsbox">'+lessonBoxes+'</div></div>'+
+     '<div class="ac-lb">發給哪些班<div class="hw-lsbox">'+clsBoxes+'</div></div>'+
+     '<button class="ac-go" type="button" onclick="tAddHw()">發作業</button>'+
