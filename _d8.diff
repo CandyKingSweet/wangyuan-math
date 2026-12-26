@@ -1,0 +1,20 @@
+--- a/index.html
++++ b/index.html
+@@ -7120,7 +7120,16 @@
+   }
+   var rest = [];
+   for(i=0;i<pool.length;i++){ if(!used[i] && pool[i].fillA && pool[i].fillA.length) rest.push(pool[i]); }
+-  rest.sort(function(a,b){ return String(b.q).length - String(a.q).length; });
++  var isYesNo = function(it){
++    var a = String((it.fillA && it.fillA[0]) || '').trim();
++    if(/[0-9]/.test(a)) return false;
++    return a.length <= 4;
++  };
++  rest.sort(function(a,b){
++    var sa = isYesNo(a)?1:0, sb = isYesNo(b)?1:0;
++    if(sa !== sb) return sa - sb;
++    return String(b.q).length - String(a.q).length;
++  });
+   for(k=0;k<rest.length && calcL.length<needCalc;k++){
+     if(usedR[k] || !ok(rest[k].q)) continue;
+     calcL.push({kind:'calc', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
