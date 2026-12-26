@@ -7103,12 +7103,44 @@ function examItems(ids){
   });
   return items;
 }
+function qSig(q){ return String(q).replace(/[0-9]+/g,'#').replace(/\s/g,''); }
+function buildExamList(pool, needMC, needFill, needCalc, cap){
+  var sig = {}, used = {}, usedR = {}, mcL = [], fillL = [], calcL = [], i, k, it, o, ai;
+  var ok = function(q){ var kk = qSig(q); return (sig[kk]||0) < cap; };
+  var take = function(q){ var kk = qSig(q); sig[kk] = (sig[kk]||0)+1; };
+  for(i=0;i<pool.length && mcL.length<needMC;i++){
+    it = pool[i];
+    if(!ok(it.q)) continue;
+    o = null; ai = -1;
+    if(it.o && it.a !== undefined){ o = it.o; ai = it.a; }
+    else if(it.mc){ o = it.mc.list; ai = it.mc.idx; }
+    if(!o || o.length < 3 || ai < 0 || ai >= o.length) continue;
+    mcL.push({kind:'mc', id:it.id, nm:it.nm, q:it.q, o:o, a:ai, ext:it.ext?1:0});
+    take(it.q); used[i] = 1;
+  }
+  var rest = [];
+  for(i=0;i<pool.length;i++){ if(!used[i] && pool[i].fillA && pool[i].fillA.length) rest.push(pool[i]); }
+  rest.sort(function(a,b){ return String(b.q).length - String(a.q).length; });
+  for(k=0;k<rest.length && calcL.length<needCalc;k++){
+    if(usedR[k] || !ok(rest[k].q)) continue;
+    calcL.push({kind:'calc', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
+    take(rest[k].q); usedR[k] = 1;
+  }
+  for(k=0;k<rest.length && fillL.length<needFill;k++){
+    if(usedR[k] || !ok(rest[k].q)) continue;
+    fillL.push({kind:'fill', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
+    take(rest[k].q); usedR[k] = 1;
+  }
+  return mcL.concat(fillL).concat(calcL);
+}
 function examStart(ids, label){
   var pool = shuffle(examItems(ids));
   var needMC = EXCN.mc|0, needFill = EXCN.fill|0, needCalc = EXCN.calc|0, want = needMC + needFill + needCalc;
-  var list = [], used = {}, i;
+  var list, i;
   var extN = 0;
-  if(pool.length < want){
+  var caps = (ids.length <= 2) ? [2,3,4] : [2];
+  for(var ci=0; ci<caps.length && (!list || list.length < want); ci++) list = buildExamList(pool, needMC, needFill, needCalc, caps[ci]);
+  if(list.length < want){
     var have = {};
     pool.forEach(function(it){ have[qPlain(it.q)] = 1; });
     var chapKey = {};
@@ -7123,7 +7155,8 @@ function examStart(ids, label){
     extra.forEach(function(it){ it.ext = 1; });
     pool = pool.concat(extra);
     extN = extra.length;
-    if(pool.length < want){
+    list = buildExamList(pool, needMC, needFill, needCalc, 3);
+    if(list.length < want){
       pool.forEach(function(it){ have[qPlain(it.q)] = 1; });
       var bookKey = {};
       ids.forEach(function(id){ var L = LESSONS[id]; if(L) bookKey[L.book] = 1; });
@@ -7137,28 +7170,10 @@ function examStart(ids, label){
       extra2.forEach(function(it){ it.ext = 1; });
       pool = pool.concat(extra2);
       extN += extra2.length;
+      list = buildExamList(pool, needMC, needFill, needCalc, 3);
     }
   }
-  var mcL = [], fillL = [], calcL = [];
-  for(i=0;i<pool.length && mcL.length<needMC;i++){
-    var it = pool[i], o = null, ai = -1;
-    if(it.o && it.a !== undefined){ o = it.o; ai = it.a; }
-    else if(it.mc){ o = it.mc.list; ai = it.mc.idx; }
-    if(!o || o.length < 3 || ai < 0 || ai >= o.length) continue;
-    mcL.push({kind:'mc', id:it.id, nm:it.nm, q:it.q, o:o, a:ai, ext:it.ext?1:0});
-    used[i] = 1;
-  }
-  var rest = [];
-  for(i=0;i<pool.length;i++){ if(!used[i] && pool[i].fillA && pool[i].fillA.length) rest.push(pool[i]); }
-  rest.sort(function(a,b){ return String(b.q).length - String(a.q).length; });
-  var k = 0;
-  for(;k<rest.length && calcL.length < needCalc;k++){
-    calcL.push({kind:'calc', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
-  }
-  for(;k<rest.length && fillL.length < needFill;k++){
-    fillL.push({kind:'fill', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
-  }
-  list = mcL.concat(fillL).concat(calcL);
+  if(list.length < want) list = buildExamList(pool, needMC, needFill, needCalc, 99);
   if(list.length < 3){ alert('這個範圍的題目還不夠，換個範圍或多勾幾節試試。'); return; }
   var sec = list.length * 60;
   document.body.classList.add('examing');
