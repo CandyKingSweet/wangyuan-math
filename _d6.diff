@@ -1,33 +1,73 @@
 --- a/index.html
 +++ b/index.html
-@@ -5722,7 +5722,7 @@
- if(ACC && !ACC.sid) ACC = null;
- var HWLIST = [], _hwPulling = false;
- var TSH = {tab:'class', cls:null, hw:null, classes:[], hws:[], stu:[], det:[], busy:0, err:'',
--  form:{title:'', qc:'3', due:'', book:1, lessons:{}, codes:[], newName:''}};
-+  form:{title:'', qc:'20', due:'', book:1, lessons:{}, codes:[], newName:''}};
- 
- function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
- function supa(fn, body){
-@@ -6236,6 +6236,11 @@
-     if(box) box.hidden = (i !== bi);
+@@ -1272,9 +1272,13 @@
+ .paperhead{margin:0 0 .75rem;background:#FFFDF6;border:1.5px solid #E6D5B6;border-radius:14px;padding:.7rem .85rem}
+ .ph-t{font-size:.98rem;font-weight:900;color:#33291F;margin-bottom:.32rem}
+ .ph-m{font-size:.76rem;font-weight:800;color:#6B5844;line-height:1.75}
+-.mkeys{display:flex;flex-wrap:wrap;gap:.34rem;margin-top:.45rem}
+-.mkeys button{font-family:inherit;font-size:.82rem;font-weight:900;color:#3A6B38;background:#F4F8F2;border:1.5px solid #CBE0C4;border-radius:10px;padding:.28rem .55rem;min-width:2.1rem;cursor:pointer;line-height:1.2}
++.mkeys{display:grid;grid-template-columns:repeat(5,1fr);gap:.32rem;margin-top:.45rem}
++.mkeys button{font-family:inherit;font-size:.86rem;font-weight:900;color:#3A6B38;background:#F4F8F2;border:1.5px solid #CBE0C4;border-radius:10px;padding:.34rem .2rem;cursor:pointer;line-height:1.2}
+ .mkeys button:active{transform:scale(.95)}
++.mkeys .nkey{background:#EAF3E6;border-color:#B9D6B0}
++.msup{display:none;margin-top:.35rem;padding-top:.35rem;border-top:1px dashed #D8E6D2}
++.msup.on{display:grid;grid-template-columns:repeat(4,1fr)}
++@media(min-width:768px){.mkeys{grid-template-columns:repeat(10,1fr);max-width:680px}.msup.on{grid-template-columns:repeat(8,1fr)}}
+ .calc-hint{font-size:.72rem;font-weight:800;color:#8A7A62;margin:.15rem 0 .4rem;line-height:1.6}
+ .ex-short{margin:.1rem 0 .5rem;background:#FFF6E0;border:1.5px solid #F0DDB4;border-radius:12px;padding:.5rem .65rem;font-size:.76rem;font-weight:800;color:#8A5C10;line-height:1.6}
+ @media print{
+@@ -7135,24 +7139,26 @@
+       extN += extra2.length;
+     }
    }
- };
-+window.hwDueHint = function(){
-+  var v=((document.getElementById('hwDue')||{}).value)||'';
-+  var el=document.getElementById('hwDueTxt');
-+  if(el) el.textContent = v ? '截止日：'+v.replace(/-/g,'/') : '沒有截止日';
+-  for(i=0;i<pool.length && list.length<needMC;i++){
++  var mcL = [], fillL = [], calcL = [];
++  for(i=0;i<pool.length && mcL.length<needMC;i++){
+     var it = pool[i], o = null, ai = -1;
+     if(it.o && it.a !== undefined){ o = it.o; ai = it.a; }
+     else if(it.mc){ o = it.mc.list; ai = it.mc.idx; }
+     if(!o || o.length < 3 || ai < 0 || ai >= o.length) continue;
+-    list.push({kind:'mc', id:it.id, nm:it.nm, q:it.q, o:o, a:ai, ext:it.ext?1:0});
++    mcL.push({kind:'mc', id:it.id, nm:it.nm, q:it.q, o:o, a:ai, ext:it.ext?1:0});
+     used[i] = 1;
+   }
+   var rest = [];
+   for(i=0;i<pool.length;i++){ if(!used[i] && pool[i].fillA && pool[i].fillA.length) rest.push(pool[i]); }
+   rest.sort(function(a,b){ return String(b.q).length - String(a.q).length; });
+   var k = 0;
+-  for(;k<rest.length && list.length < needMC + needCalc;k++){
+-    list.push({kind:'calc', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
++  for(;k<rest.length && calcL.length < needCalc;k++){
++    calcL.push({kind:'calc', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
+   }
+-  for(;k<rest.length && list.length < want;k++){
+-    list.push({kind:'fill', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
++  for(;k<rest.length && fillL.length < needFill;k++){
++    fillL.push({kind:'fill', id:rest[k].id, nm:rest[k].nm, q:rest[k].q, a:rest[k].fillA, ext:rest[k].ext?1:0});
+   }
++  list = mcL.concat(fillL).concat(calcL);
+   if(list.length < 3){ alert('這個範圍的題目還不夠，換個範圍或多勾幾節試試。'); return; }
+   var sec = list.length * 60;
+   document.body.classList.add('examing');
+@@ -7205,11 +7211,20 @@
+   window.scrollTo(0,0);
+ }
+ function mkeys(i){
+-  var ks = ['√','²','³','/','(',')','−','π','°','⌫'];
++  var ks = ['√','²','³','ⁿ','/','(',')','−','π','⌫'];
++  var sup = ['⁴','⁵','⁶','⁷','⁸','⁹','⁰','¹'];
+   return '<div class="mkeys">'+ks.map(function(k){
++    if(k === 'ⁿ') return '<button type="button" class="nkey" onclick="toggleSup('+i+')" title="更多次方">xⁿ</button>';
+     return '<button type="button" onclick="insMath('+i+',\''+k+'\')">'+k+'</button>';
++  }).join('')+'</div>'+
++  '<div class="mkeys msup" id="msup'+i+'">'+sup.map(function(s){
++    return '<button type="button" onclick="insMath('+i+',\''+s+'\')">'+s+'</button>';
+   }).join('')+'</div>';
+ }
++window.toggleSup = function(i){
++  var el = document.getElementById('msup'+i);
++  if(el) el.classList.toggle('on');
 +};
- window.tAddHw = function(){
-   var title = (document.getElementById('hwTitle')||{}).value || '';
-   var sel = document.getElementById('hwBook');
-@@ -6341,7 +6346,8 @@
-       '<label class="ac-lb">哪一冊'+bookSel+'</label>'+
-       '<label class="ac-lb">總題數<input id="hwQc" class="ac-in" type="number" min="1" max="120" inputmode="numeric" placeholder="例如 20" value="'+esc(f.qc||'20')+'"></label>'+
-     '</div>'+
--    '<label class="ac-lb">截止日<input id="hwDue" class="ac-in" type="date" value="'+def+'"></label>'+
-+    '<label class="ac-lb">截止日<input id="hwDue" class="ac-in" type="date" value="'+def+'" onchange="hwDueHint()"></label>'+
-+    '<div class="t-sub" id="hwDueTxt" style="margin:-.2rem 0 .3rem">截止日：'+def.replace(/-/g,'/')+'</div>'+
-     '<div class="ac-lb">難度<div class="hw-diff" id="hwDiffRow">'+diffBtns+'</div>'+
-       '<div class="t-sub" style="margin-top:.35rem">填總題數就好，系統會自己平均分散到勾選的每一節（每節最多 6 題），答對才算完成。</div></div>'+
-     '<div class="ac-lb">勾選單元<div class="hw-lsbox">'+lessonBoxes+'</div></div>'+
+ window.insMath = function(i, ch){
+   var el = document.querySelector('[data-i="'+i+'"]');
+   if(!el) return;
