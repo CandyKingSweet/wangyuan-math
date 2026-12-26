@@ -1174,6 +1174,22 @@ body.tview .wrap{padding-bottom:1.6rem}
 /* 標題卡角落那團光暈直接收掉，看起來像污漬 */
 .lv:after{display:none !important}
 </style>
+<style id="DESKTYPE">
+/* ===== 桌機字級放大（手機完全不動） ===== */
+@media (min-width:768px){
+  html{font-size:17.6px}
+  body{font-size:1rem}
+  .wrap,.tb-in{max-width:980px}
+}
+@media (min-width:1200px){
+  html{font-size:20px}
+  .wrap,.tb-in{max-width:1080px}
+}
+@media (min-width:1600px){
+  html{font-size:21px}
+  .wrap,.tb-in{max-width:1160px}
+}
+</style>
 </head>
 <body>
 
