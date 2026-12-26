@@ -1274,13 +1274,13 @@ body.tview .wrap{padding-bottom:1.6rem}
 .paperhead{margin:0 0 .75rem;background:#FFFDF6;border:1.5px solid #E6D5B6;border-radius:14px;padding:.7rem .85rem}
 .ph-t{font-size:.98rem;font-weight:900;color:#33291F;margin-bottom:.32rem}
 .ph-m{font-size:.76rem;font-weight:800;color:#6B5844;line-height:1.75}
-.mkeys{display:grid;grid-template-columns:repeat(5,1fr);gap:.32rem;margin-top:.45rem}
+.mkeys{display:grid;grid-template-columns:repeat(6,1fr);gap:.32rem;margin-top:.45rem}
 .mkeys button{font-family:'SupFix',inherit;font-size:.86rem;font-weight:900;color:#3A6B38;background:#F4F8F2;border:1.5px solid #CBE0C4;border-radius:10px;padding:.34rem .2rem;cursor:pointer;line-height:1.2}
 .mkeys button:active{transform:scale(.95)}
 .mkeys .nkey{background:#EAF3E6;border-color:#B9D6B0}
 .msup{display:none;margin-top:.35rem;padding-top:.35rem;border-top:1px dashed #D8E6D2}
-.msup.on{display:grid;grid-template-columns:repeat(5,1fr)}
-@media(min-width:768px){.mkeys{grid-template-columns:repeat(10,1fr);max-width:680px}.msup.on{grid-template-columns:repeat(10,1fr)}}
+.msup.on{display:grid;grid-template-columns:repeat(6,1fr)}
+@media(min-width:768px){.mkeys{grid-template-columns:repeat(12,1fr);max-width:720px}.msup.on{grid-template-columns:repeat(12,1fr)}}
 .calc-hint{font-size:.72rem;font-weight:800;color:#8A7A62;margin:.15rem 0 .4rem;line-height:1.6}
 .ex-short{margin:.1rem 0 .5rem;background:#FFF6E0;border:1.5px solid #F0DDB4;border-radius:12px;padding:.5rem .65rem;font-size:.76rem;font-weight:800;color:#8A5C10;line-height:1.6}
 @media print{
@@ -7237,7 +7237,7 @@ function paintExam(){
   window.scrollTo(0,0);
 }
 function mkeys(i){
-  var ks = ['√','²','³','ⁿ','/','(',')','−','π','⌫'];
+  var ks = ['√','²','³','ⁿ','(',')','+','−','×','/','π','⌫'];
   var sup = [['1','¹'],['2','²'],['3','³'],['4','⁴'],['5','⁵'],['6','⁶'],['7','⁷'],['8','⁸'],['9','⁹'],['0','⁰']];
   return '<div class="mkeys">'+ks.map(function(k){
     if(k === 'ⁿ') return '<button type="button" class="nkey" onclick="toggleSup('+i+')" title="更多次方">xⁿ</button>';
