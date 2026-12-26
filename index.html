@@ -1235,6 +1235,30 @@ body.tview .wrap{padding-bottom:1.6rem}
   .exsc{padding:.9rem 1rem 1rem}
 }
 </style>
+<style id="EXPPICK">
+.exbk2.on{border-color:#3A6B38;background:#FFF5E0;box-shadow:0 0 0 2px rgba(76,135,72,.18)}
+.expick{margin-top:.6rem;border:2px solid #DCC9AC;border-radius:16px;background:#FFFDF6;padding:.6rem .65rem .7rem}
+.expk-h{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;padding-bottom:.5rem;border-bottom:1px dashed #EFE0C6}
+.expk-h b{font-size:.86rem;font-weight:900;color:var(--ink)}
+.expk-mini{margin-left:auto;font-family:inherit;font-size:.72rem;font-weight:900;color:#3A6B38;background:#EAF6E7;border:1.5px solid #B7DDB1;border-radius:999px;padding:.22rem .5rem;cursor:pointer}
+.expk-mini.ghost{color:#8B7B62;background:#fff;border-color:#E6D5B6;margin-left:0}
+.expk-ch{padding:.5rem 0 .2rem;border-top:1px dashed #F3E7D2}
+.expk-ch:first-of-type{border-top:none}
+.expk-chb{display:flex;align-items:center;gap:.4rem;width:100%;text-align:left;background:none;border:none;padding:.15rem 0;font-family:inherit;cursor:pointer}
+.expk-chb b{font-size:.82rem;font-weight:900;color:var(--ink)}
+.expk-chb em{margin-left:auto;font-style:normal;font-size:.68rem;font-weight:800;color:var(--faint)}
+.expk-chb.on b{color:var(--grape-deep)}
+.expk-chb.on em{color:#3A6B38}
+.expk-secs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem}
+.expk-sec{font-family:inherit;font-size:.76rem;font-weight:800;color:var(--soft);background:#fff;border:1.5px solid #E6D5B6;border-radius:999px;padding:.35rem .6rem;cursor:pointer;line-height:1.2}
+.expk-sec.on{color:#fff;background:linear-gradient(135deg,#4C8748,#3A6B38);border-color:#3A6B38}
+.expk-sec:active{transform:scale(.98)}
+.expk-foot{display:flex;align-items:center;gap:.5rem;margin-top:.65rem;padding-top:.6rem;border-top:1px dashed #EFE0C6}
+.expk-foot span{font-size:.72rem;font-weight:800;color:var(--faint)}
+.exgo2{margin-left:auto;font-family:inherit;font-size:.85rem;font-weight:900;color:#fff;background:linear-gradient(135deg,#4C8748,#3A6B38);border:none;border-radius:12px;padding:.55rem .9rem;cursor:pointer;box-shadow:0 3px 0 #2F5730}
+.exgo2:active{transform:translateY(2px);box-shadow:none}
+@media(min-width:768px){.exgo2{padding:.6rem 1.2rem;font-size:.9rem}}
+</style>
 </head>
 <body>
 
@@ -6770,6 +6794,75 @@ window.exStep = function(k, dv){
   var hd = document.getElementById('exHdEm'); if(hd) hd.textContent = '約 ' + exTotal() + ' 分鐘';
   sfx('pop');
 };
+/* ---- 考試範圍：冊 → 章 → 小節 ---- */
+var EXSEL = {book:0, ids:{}};
+function exSelN(){ var n=0,k; for(k in EXSEL.ids){ if(EXSEL.ids[k]) n++; } return n; }
+function exSecLabel(id){
+  return id + '　' + (LESSONS[id] ? LESSONS[id].name : '');
+}
+function exPickHTML(){
+  if(!EXSEL.book) return '<div id="exPick"></div>';
+  var b = BOOKS[EXSEL.book-1];
+  var chs = b.chs.map(function(c,ci){
+    var secs = c.secs.filter(function(x){ return LESSONS[x.id]; });
+    if(!secs.length) return '';
+    var on = 0;
+    secs.forEach(function(x){ if(EXSEL.ids[x.id]) on++; });
+    var allOn = on === secs.length;
+    return '<div class="expk-ch"><button class="expk-chb'+(allOn?' on':'')+'" type="button" onclick="exPickCh(\''+c.id+'\')">'+
+      '<b>第 '+(ci+1)+' 章　'+esc(c.name)+'</b><em>'+(allOn? '整章 ✓' : (on? on+'/'+secs.length+' 節' : '整章'))+'</em></button>'+
+      '<div class="expk-secs">'+secs.map(function(x){
+        return '<button class="expk-sec'+(EXSEL.ids[x.id]?' on':'')+'" type="button" onclick="exToggle(\''+x.id+'\')">'+esc(exSecLabel(x.id))+'</button>';
+      }).join('')+'</div></div>';
+  }).join('');
+  return '<div id="exPick" class="expick">'+
+    '<div class="expk-h"><b>第 '+EXSEL.book+' 冊　'+esc(b.grade)+'</b>'+
+      '<button class="expk-mini" type="button" onclick="exPickAll(1)">全冊全選</button>'+
+      '<button class="expk-mini ghost" type="button" onclick="exPickAll(0)">清空</button></div>'+
+    chs+
+    '<div class="expk-foot"><span id="exSelN">'+(exSelN()? ('已選 '+exSelN()+' 節') : '還沒勾，先點章或小節')+'</span>'+
+      '<button class="exgo2" type="button" onclick="exStartSel()">開始測驗</button></div></div>';
+}
+function exRepaint(){
+  var el = document.getElementById('exPick');
+  if(el) el.outerHTML = exPickHTML();
+}
+window.exOpenBook = function(bi){
+  if(EXSEL.book !== bi){ EXSEL.book = bi; EXSEL.ids = {}; }
+  route();
+  var el = document.getElementById('exPick');
+  if(el && el.children.length) el.scrollIntoView({block:'center'});
+};
+window.exToggle = function(id){
+  if(EXSEL.ids[id]) delete EXSEL.ids[id]; else EXSEL.ids[id] = 1;
+  exRepaint();
+};
+window.exPickCh = function(cid){
+  var secs = [];
+  BOOKS[EXSEL.book-1].chs.forEach(function(c){
+    if(c.id !== cid) return;
+    c.secs.forEach(function(x){ if(LESSONS[x.id]) secs.push(x.id); });
+  });
+  var allOn = secs.length > 0;
+  secs.forEach(function(i){ if(!EXSEL.ids[i]) allOn = false; });
+  secs.forEach(function(i){ if(allOn) delete EXSEL.ids[i]; else EXSEL.ids[i] = 1; });
+  exRepaint();
+};
+window.exPickAll = function(on){
+  EXSEL.ids = {};
+  if(on && EXSEL.book){
+    BOOKS[EXSEL.book-1].chs.forEach(function(c){
+      c.secs.forEach(function(x){ if(LESSONS[x.id]) EXSEL.ids[x.id] = 1; });
+    });
+  }
+  exRepaint();
+};
+window.exStartSel = function(){
+  var ids = [], k;
+  for(k in EXSEL.ids){ if(EXSEL.ids[k]) ids.push(k); }
+  if(!ids.length){ alert('先勾要考的章或小節'); return; }
+  examStart(ids, '第 '+EXSEL.book+' 冊・'+ids.length+' 節');
+};
 function renderExamMode(){
   var tot = exTotal();
   var stepRow = function(k, lb, sub){
@@ -6779,14 +6872,8 @@ function renderExamMode(){
       '<button type="button" aria-label="增加" onclick="exStep(\''+k+'\',1)">＋</button></div></div>';
   };
   var books = BOOKS.map(function(b,i){
-    return '<button class="exbk2" type="button" onclick="startExam('+(i+1)+')"><b>第 '+(i+1)+' 冊</b><span>'+b.grade+'</span></button>';
-  }).join('');
-  var chs = BOOKS.map(function(b){
-    return '<details class="exch-s"><summary>'+b.name+'<em>'+b.chs.length+' 章</em></summary><div class="exch-b">'+
-      b.chs.map(function(c){
-        var n = ALL.filter(function(x){ return x.ch.id===c.id; }).length;
-        return '<button class="exch-i" type="button" onclick="startExam(0,\''+c.id+'\')">'+c.name+'<em>'+n+' 節</em></button>';
-      }).join('')+'</div></details>';
+    return '<button class="exbk2'+(EXSEL.book===i+1?' on':'')+'" type="button" onclick="exOpenBook('+(i+1)+')">'+
+      '<b>第 '+(i+1)+' 冊</b><span>'+b.grade+'</span></button>';
   }).join('');
   var drow = DORDER.map(function(k){
     return '<button class="diffb'+(DIFF===k?' on':'')+'" type="button" onclick="setDiff(\''+k+'\')">'+
@@ -6801,17 +6888,60 @@ function renderExamMode(){
       stepRow('calc','非選・計算','留計算區，最後填答案')+
     '</div>'+
     '<div class="exsc"><div class="exsc-h">難度</div><div class="diffrow exdiff">'+drow+'</div></div>'+
-    '<div class="exsc"><div class="exsc-h">範圍<span class="exsum">選一個開始</span></div>'+
+    '<div class="exsc"><div class="exsc-h">範圍<span class="exsum">點冊別挑章節</span></div>'+
       '<div class="exscope">'+books+'</div>'+
+      exPickHTML()+
       '<button class="exmix" type="button" onclick="startExam(0)">'+ic('dice')+' 六冊混合出題</button>'+
-      '<details class="exch"><summary>'+ic('book')+' 只考某一章</summary>'+chs+'</details>'+
     '</div>'+
     '</div>';
 }
 
+function quizPoolSel(ids){
+  var keep = {}, i;
+  for(i=0;i<ids.length;i++) keep[ids[i]] = 1;
+  var pool = [], ext = [], extL = {};
+  ALL.forEach(function(x){
+    var L = LESSONS[x.id]; if(!L || !L.quiz || !keep[x.id]) return;
+    extL[x.id] = [];
+    L.quiz.forEach(function(q){
+      pool.push({q:q, id:x.id, nm:L.name});
+      q.o.forEach(function(t){ ext.push(String(t)); extL[x.id].push(String(t)); });
+    });
+  });
+  return pool.map(function(it){
+    var f = fourOpts(it.q, (extL[it.id] && extL[it.id].length) ? extL[it.id] : ext);
+    return {kind:'mc', id:it.id, q:it.q.q, o:f.o, a:f.a, nm:it.nm};
+  });
+}
+function fillPoolSel(ids){
+  var keep = {}, i, out = [];
+  for(i=0;i<ids.length;i++) keep[ids[i]] = 1;
+  ALL.forEach(function(x){
+    var L = LESSONS[x.id]; if(!L || !keep[x.id]) return;
+    if(L['do']) out.push({kind:'fill', id:x.id, q:L['do'].q, a:[].concat(L['do'].a), nm:L.name});
+    if(L.exam && L.exam.bank && L.exam.bank.length){
+      L.exam.bank.forEach(function(b){
+        if(!b || !b.q || b.a === undefined) return;
+        out.push({kind:'fill', id:x.id, q:b.q, a:[].concat(b.a), nm:L.name});
+      });
+    }
+  });
+  return out;
+}
 window.startExam = function(scope, chid){
-  var mcAll = shuffle((chid ? quizPoolCh(chid) : quizPool(scope||0)).slice());
-  var nonAll = shuffle(fillPool(scope||0, chid).slice());
+  var ids = [];
+  if(chid){
+    ALL.forEach(function(x){ if(x.ch.id === chid && LESSONS[x.id]) ids.push(x.id); });
+  } else if(scope){
+    BOOKS[scope-1].chs.forEach(function(c){ c.secs.forEach(function(s2){ if(LESSONS[s2.id]) ids.push(s2.id); }); });
+  } else {
+    ALL.forEach(function(x){ if(LESSONS[x.id]) ids.push(x.id); });
+  }
+  examStart(ids, chid ? '單章' : (scope ? ('第 '+scope+' 冊') : '六冊混合'));
+};
+function examStart(ids, label){
+  var mcAll = shuffle(quizPoolSel(ids));
+  var nonAll = shuffle(fillPoolSel(ids));
   var needMC = EXCN.mc|0, needFill = EXCN.fill|0, needCalc = EXCN.calc|0;
   var wantMC = Math.min(needMC, mcAll.length);
   var wantFill = Math.min(needFill, nonAll.length);
@@ -6828,9 +6958,10 @@ window.startExam = function(scope, chid){
   document.body.classList.add('examing');
   EXAM.list = list;
   EXAM.diff = DIFF;
-  EXAM.ch = chid || null;
+  EXAM.ch = null;
   EXAM.pick = list.map(function(it){ return it.kind === 'mc' ? null : ''; });
-  EXAM.left = sec; EXAM.scope = scope||0;
+  EXAM.left = sec; EXAM.ids = ids.slice(); EXAM.lbl = label || '';
+  EXAM.scope = (ids.length === ALL.length) ? 0 : 1;
   if(EXAM.timer) clearInterval(EXAM.timer);
   paintExam();
   EXAM.timer = setInterval(function(){
@@ -6860,7 +6991,7 @@ function paintExam(){
   }).join('');
   document.getElementById('app').innerHTML =
     '<div class="wrap"><div class="ex-timer">⏳ 剩 <span id="exleft">'+fmtT(EXAM.left)+'</span>'+
-    '<span class="dtag">'+(DCFG[EXAM.diff]||DCFG.normal).lb+'</span>'+
+    '<span class="dtag">'+(DCFG[EXAM.diff]||DCFG.normal).lb+(EXAM.lbl? '・'+esc(EXAM.lbl):'')+'</span>'+
     '<span style="margin-left:auto;font-size:.72rem;color:var(--faint)">已答 <span id="exdone">0</span>/'+EXAM.list.length+'</span></div>'+
     html+'<button class="bigbtn" type="button" onclick="submitExam(false)">交卷批改</button>'+
     '<button class="bigbtn gray" type="button" onclick="quitExam()">不考了，回選單</button></div>';
@@ -6939,9 +7070,13 @@ window.submitExam = function(auto){
     '<div style="font-size:.82rem;font-weight:800;color:var(--soft);margin-top:.2rem">答對 '+right+' / '+EXAM.list.length+(auto?'　（時間到自動交卷）':'')+'</div>'+
     '<div style="font-size:.74rem;font-weight:800;color:var(--faint);margin-top:.15rem">難度：'+(DCFG[EXAM.diff]||DCFG.normal).lb+'</div></div>'+
     '<div class="pgh" style="font-size:.95rem">逐題檢討</div>'+rows.join('')+
-    '<button class="bigbtn" type="button" onclick="startExam('+EXAM.scope+')">再考一次</button>'+
+    '<button class="bigbtn" type="button" onclick="exRetry()">再考一次</button>'+
     '<button class="bigbtn gray" type="button" onclick="goExamMenu()">回考試選單</button></div>';
   window.scrollTo(0,0);
+};
+window.exRetry = function(){
+  if(EXAM.ids && EXAM.ids.length) examStart(EXAM.ids, EXAM.lbl);
+  else startExam(EXAM.scope || 0);
 };
 window.goExamMenu = function(){
   document.body.classList.remove('examing');
