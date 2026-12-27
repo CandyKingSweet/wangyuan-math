@@ -894,6 +894,42 @@ select.ac-in{appearance:none;-webkit-appearance:none;padding-right:2.1rem;
 .hw-l input{accent-color:#4C8748}
 .hw-l.dis{opacity:.45;cursor:not-allowed}
 
+/* ===== 教師備課專區 ===== */
+.t-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.75rem 0 .15rem}
+.t-tab{border:2px solid #E2D4BC;background:#FFFCF5;border-radius:14px;padding:.62rem .5rem;
+  font:inherit;font-size:.84rem;font-weight:900;color:#8A7A62;cursor:pointer}
+.t-tab.on{border-color:#33291F;background:#FFF1D2;color:#3A6B38;box-shadow:0 3px 0 rgba(51,41,31,.82)}
+.prep-pick{display:grid;grid-template-columns:1fr;gap:.55rem}
+@media(min-width:720px){.prep-pick.two{grid-template-columns:1fr 2fr}}
+.prep-meta{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.prep-meta .full{grid-column:1/-1}
+@media(max-width:520px){.prep-meta{grid-template-columns:1fr}}
+.prep-saved{font-size:.68rem;font-weight:900;color:#7A8A6A;margin-left:auto}
+.prep-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}
+.prep-actions .t-btn{padding:.48rem .72rem;font-size:.76rem}
+.prep-counts{display:flex;gap:.35rem;flex-wrap:wrap;margin:.55rem 0 0}
+.prep-counts span{font-size:.68rem;font-weight:900;color:#4A6B38;background:#EDF6E6;border-radius:999px;padding:.16rem .5rem}
+.prep-note{margin-top:.65rem}
+.prep-note label{display:block;font-size:.76rem;font-weight:900;color:#4A3A28;margin-bottom:.25rem;line-height:1.5}
+.prep-note label small{display:block;font-weight:700;color:#9A8A72;margin-top:.08rem}
+.prep-note textarea{width:100%;min-height:76px;border:2px solid #E6D5B6;border-radius:12px;background:#FFFDF8;
+  padding:.58rem .65rem;font:inherit;font-size:.84rem;font-weight:700;line-height:1.65;color:#33291F;resize:vertical}
+.prep-note textarea:focus{outline:none;border-color:#9CCB8F;box-shadow:0 0 0 3px rgba(76,135,72,.1)}
+.prep-src{border:1.5px solid #EFE3CE;border-radius:13px;background:#FFFEFA;padding:.62rem .72rem;margin:.55rem 0}
+.prep-src>summary{cursor:pointer;font-size:.84rem;font-weight:900;color:#3A6B38;outline:none}
+.prep-src[open]>summary{margin-bottom:.5rem}
+.prep-src .ps-item{border-top:1px dashed #E8DCC8;padding:.52rem 0}
+.prep-src .ps-item:first-of-type{border-top:0;padding-top:.15rem}
+.prep-src b{display:block;font-size:.8rem;color:#33291F;line-height:1.55}
+.prep-src .ps-s{font-size:.78rem;font-weight:700;color:#6B5844;line-height:1.7;margin-top:.18rem}
+.prep-calc{white-space:pre-line;background:#F7F1E6;border-radius:9px;padding:.45rem .55rem;margin-top:.35rem;
+  font-size:.82rem;font-weight:800;line-height:1.7;color:#33291F}
+.prep-warn{background:#FFF1EC;border:1.5px solid #FFC7B4;border-radius:10px;padding:.45rem .55rem;
+  font-size:.76rem;font-weight:800;color:#A6452E;line-height:1.65;margin-top:.35rem}
+.prep-tip{font-size:.74rem;font-weight:800;color:#7A6A55;line-height:1.7;background:#FFF8E8;
+  border-left:3px solid #E8C56D;border-radius:8px;padding:.45rem .58rem;margin:.5rem 0}
+.prep-empty{font-size:.78rem;font-weight:800;color:#9A8A72;line-height:1.7}
+
 </style>
 <style id="SKIN2026">
 /* ============ 2026 新皮：紙感闖關風 ============ */
@@ -23972,7 +24008,11 @@ try{ ACC = JSON.parse(localStorage.getItem(ACCKEY) || 'null'); }catch(e){ ACC = 
 if(ACC && !ACC.sid) ACC = null;
 var HWLIST = [], _hwPulling = false;
 var TSH = {tab:'class', cls:null, hw:null, classes:[], hws:[], stu:[], det:[], busy:0, err:'',
+  prep:{book:1, id:'1-1-1'},
   form:{title:'', qc:'20', due:'', book:1, lessons:{}, codes:[], newName:''}};
+var PREPKEY = 'wangyuan-teacher-prep-v1';
+var PREPN = {};
+try{ PREPN = JSON.parse(localStorage.getItem(PREPKEY) || '{}') || {}; }catch(e){ PREPN = {}; }
 
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function supa(fn, body){
@@ -24618,10 +24658,209 @@ function tHwListHtml(){
       '<button class="t-btn ghost" type="button" onclick="tDelHw(\''+h.id+'\',\''+esc(h.title).replace(/'/g,'')+'\')">刪</button></div>';
   }).join('');
 }
+/* ---- 教師備課專區 ---- */
+function tTab(tab){
+  TSH.tab = tab === 'prep' ? 'prep' : 'class';
+  if(TSH.tab === 'class' && tkeyGet() && !TSH.classes.length) tRefresh(true);
+  route();
+}
+function tPrepCur(){
+  var id = TSH.prep && TSH.prep.id;
+  var x = null;
+  ALL.forEach(function(a){ if(a.id === id) x = a; });
+  if(!x){
+    x = ALL[0];
+    TSH.prep = TSH.prep || {book:1, id:x.id};
+    TSH.prep.id = x.id;
+    TSH.prep.book = parseInt(x.id,10) || 1;
+  }
+  return x;
+}
+function tPrepVal(id, f){
+  var n = PREPN[id] || {};
+  return n[f] || '';
+}
+function tPrepText(s){
+  return esc(s == null ? '' : s).replace(/\n/g, '<br>');
+}
+window.tPrepBook = function(v){
+  var bi = parseInt(v,10) || 1;
+  TSH.prep.book = bi;
+  var first = '';
+  BOOKS[bi-1].chs.forEach(function(c){ if(!first && c.secs.length) first = c.secs[0].id; });
+  TSH.prep.id = first;
+  route();
+};
+window.tPrepLesson = function(id){
+  TSH.prep.id = id;
+  TSH.prep.book = parseInt(id,10) || TSH.prep.book || 1;
+  route();
+};
+window.tPrepSave = function(el){
+  var id = el.dataset.id, f = el.dataset.f;
+  if(!id || !f) return;
+  PREPN[id] = PREPN[id] || {};
+  PREPN[id][f] = el.value;
+  try{ localStorage.setItem(PREPKEY, JSON.stringify(PREPN)); }catch(e){}
+  var hint = document.getElementById('prepSaved');
+  if(hint){
+    var d = new Date();
+    hint.textContent = '已存 ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + '（這台瀏覽器）';
+  }
+};
+window.tPrepToHw = function(id){
+  TSH.tab = 'class';
+  TSH.cls = null;
+  TSH.hw = null;
+  var bi = parseInt(id,10) || 1;
+  TSH.form.book = bi;
+  TSH.form.lessons[bi] = [id];
+  route();
+  ytoast('已帶入這節，補作業標題、題數和班級即可');
+};
+window.tPrepCopy = function(id){
+  var x = tPrepCur(), L = LESSONS[id] || {}, n = PREPN[id] || {};
+  function v(k){ return (n[k] || '').trim() || '未填'; }
+  var txt = [
+    '【教材定位】',
+    x.book.name + '／' + x.ch.name + '／' + x.sec.name + '（' + x.sec.id + '）',
+    '講義版本：' + v('ver'),
+    '印刷頁碼：' + v('print'),
+    'PDF 頁碼：' + v('pdf'),
+    '對應範例題號：' + v('examples'),
+    '',
+    '【我的備課】',
+    '開場提問：' + v('opening'),
+    '板書順序：' + v('board'),
+    '學生可能卡關：' + v('pit'),
+    '回家練習：' + v('homework'),
+    '師訓可能追問：' + v('qa'),
+    '',
+    '【網站既有素材】',
+    '先算算看：' + ((L.try && L.try.q) || '無'),
+    '重點數：' + ((L.key||[]).length) + ' 條；例題：' + ((L.ex||[]).length) +
+      ' 題；易錯：' + ((L.err||[]).length) + ' 項；選擇題：' + ((L.quiz||[]).length) +
+      ' 題；題庫填充：' + (((L.exam && L.exam.bank)||[]).length) + ' 題'
+  ].join('\n');
+  function fallback(){ window.prompt('複製備課摘要：', txt); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ ytoast('備課摘要已複製'); }).catch(fallback);
+  }else fallback();
+};
+function tPrepDetails(title, open, inner, badge){
+  return '<details class="prep-src"'+(open?' open':'')+'>'+
+    '<summary>'+esc(title)+(badge?' <span class="prep-counts"><span>'+esc(badge)+'</span></span>':'')+'</summary>'+
+    inner+'</details>';
+}
+function tPrepHtml(){
+  var x = tPrepCur(), id = x.id, L = LESSONS[id] || {};
+  var bi = TSH.prep.book || parseInt(id,10) || 1;
+  var bookOpts = BOOKS.map(function(b,i){
+    return '<option value="'+(i+1)+'"'+(bi===i+1?' selected':'')+'>'+esc(b.name+'・'+b.grade)+'</option>';
+  }).join('');
+  var lessonOpts = '';
+  BOOKS[bi-1].chs.forEach(function(c){
+    lessonOpts += '<optgroup label="'+esc(c.name)+'">';
+    c.secs.forEach(function(s){
+      lessonOpts += '<option value="'+s.id+'"'+(s.id===id?' selected':'')+'>'+esc(s.id+' '+s.name)+'</option>';
+    });
+    lessonOpts += '</optgroup>';
+  });
+  var metaFields = [
+    ['ver','講義版本','例如：翰林；未指定就留空'],
+    ['print','印刷頁碼','查不到不要猜'],
+    ['pdf','PDF 頁碼','查不到不要猜'],
+    ['examples','對應範例題號','例如：例 3、例 4']
+  ];
+  var noteFields = [
+    ['opening','開場提問／怎麼引入','先給例子或問題，不要一上來破題'],
+    ['board','板書順序','條列要寫出來的順序，例如：例子→算式→命名'],
+    ['pit','學生最可能卡的點','可參考下方易錯區，再寫你自己的觀察'],
+    ['homework','回家練什麼','指定題數、頁碼或網站任務'],
+    ['qa','師訓可能被追問','公式怎麼來、為什麼能這樣解、學生哪一步會錯']
+  ];
+  var metaHtml = metaFields.map(function(f){
+    return '<label class="ac-lb'+(f[0]==='ver'?' full':'')+'">'+f[1]+
+      '<input class="ac-in" data-id="'+id+'" data-f="'+f[0]+'" value="'+esc(tPrepVal(id,f[0]))+
+      '" placeholder="'+esc(f[2])+'" oninput="tPrepSave(this)"></label>';
+  }).join('');
+  var notesHtml = noteFields.map(function(f){
+    return '<div class="prep-note"><label>'+f[1]+'<small>'+esc(f[2])+'</small></label>'+
+      '<textarea data-id="'+id+'" data-f="'+f[0]+'" placeholder="'+esc(f[2])+
+      '" oninput="tPrepSave(this)">'+esc(tPrepVal(id,f[0]))+'</textarea></div>';
+  }).join('');
+
+  var tryHtml = L.try ? '<div class="ps-item"><b>'+tPrepText(L.try.q)+'</b>'+
+      '<div class="ps-s">答案：'+tPrepText(L.try.a)+'</div>'+
+      (L.try.note ? '<div class="ps-s">'+tPrepText(L.try.note)+'</div>' : '')+'</div>' : '<div class="prep-empty">這節沒有先算算看素材。</div>';
+  var keyHtml = (L.key||[]).length ? L.key.map(function(k){
+      return '<div class="ps-item"><b>'+tPrepText(k.t)+'</b><div class="ps-s">'+tPrepText(k.s)+'</div></div>';
+    }).join('') : '<div class="prep-empty">沒有重點卡。</div>';
+  var proofHtml = L.proof ? '<div class="ps-item"><b>'+tPrepText(L.proof.h)+'</b>'+
+      (L.proof.p||[]).map(function(p){ return '<div class="ps-s">'+tPrepText(p)+'</div>'; }).join('')+
+      (L.proof.f ? '<div class="prep-calc">'+tPrepText(L.proof.f)+'</div>' : '')+
+      (L.proof.ps ? '<div class="prep-warn">'+tPrepText(L.proof.ps)+'</div>' : '')+'</div>' : '<div class="prep-empty">沒有證明或直覺說明。</div>';
+  var exHtml = (L.ex||[]).length ? L.ex.map(function(e){
+      return '<div class="ps-item"><b>'+esc(e.h||'例題')+'　'+tPrepText(e.q)+'</b>'+
+        (e.calc ? '<div class="prep-calc">'+tPrepText(e.calc)+'</div>' : '')+
+        (e.note ? '<div class="ps-s">'+tPrepText(e.note)+'</div>' : '')+'</div>';
+    }).join('') : '<div class="prep-empty">沒有例題。</div>';
+  var errHtml = (L.err||[]).length ? L.err.map(function(e){
+      return '<div class="ps-item"><div class="prep-warn">常見錯：'+tPrepText(e.x)+'</div>'+
+        '<div class="ps-s">正確：'+tPrepText(e.o)+'</div>'+
+        (e.m ? '<div class="ps-s">提醒：'+tPrepText(e.m)+'</div>' : '')+'</div>';
+    }).join('') : '<div class="prep-empty">沒有建置錯題。</div>';
+  var teaHtml = (L.tea||[]).length ? L.tea.map(function(e){
+      return '<div class="ps-item"><b>'+esc(e.k)+'</b><div class="ps-s">'+tPrepText(e.v)+'</div></div>';
+    }).join('') : '<div class="prep-empty">沒有教師本職學能備註。</div>';
+
+  var quizN = (L.quiz||[]).length;
+  var bankN = ((L.exam && L.exam.bank)||[]).length;
+  return '<div class="tch-card">'+
+      '<div class="tch-h">選擇備課單元<span class="prep-saved" id="prepSaved">筆記只存這台瀏覽器</span></div>'+
+      '<div class="prep-pick two">'+
+        '<select class="ac-in" onchange="tPrepBook(this.value)">'+bookOpts+'</select>'+
+        '<select class="ac-in" onchange="tPrepLesson(this.value)">'+lessonOpts+'</select>'+
+      '</div>'+
+      '<div class="prep-counts">'+
+        '<span>'+esc(x.ch.id+' '+x.ch.name)+'</span><span>選擇題 '+quizN+'</span><span>填充題庫 '+bankN+'</span>'+
+        '<span>例題 '+(L.ex||[]).length+'</span><span>易錯 '+(L.err||[]).length+'</span>'+
+      '</div>'+
+      '<div class="prep-tip">建議節奏：例子／提問 → 學生先說 → 收斂觀念 → 板書 → 例題 → 當場練。不要一上課就先破題。</div>'+
+      '<div class="prep-actions">'+
+        '<a class="t-btn" href="#/L/'+encodeURIComponent(id)+'">開啟學生頁</a>'+
+        '<button class="t-btn" type="button" onclick="tPrepToHw(\''+id+'\')">用這節出作業</button>'+
+        '<button class="t-btn ghost" type="button" onclick="tPrepCopy(\''+id+'\')">複製備課摘要</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="tch-card"><div class="tch-h">教材定位</div>'+
+      '<div class="prep-meta">'+metaHtml+'</div>'+
+      '<div class="prep-tip">版本、頁碼、題號一定要查得到再填；沒查到就留空，不要用舊課本或其他版本的頁數硬湊。</div>'+
+    '</div>'+
+    '<div class="tch-card"><div class="tch-h">我的備課筆記</div>'+notesHtml+'</div>'+
+    '<div class="tch-card"><div class="tch-h">網站現有教學素材</div>'+
+      tPrepDetails('① 先讓學生算', true, tryHtml)+
+      tPrepDetails('② 重點記法', true, keyHtml)+
+      tPrepDetails('③ 證明／直覺說明', false, proofHtml)+
+      tPrepDetails('④ 例題與計算過程', true, exHtml)+
+      tPrepDetails('⑤ 常見錯誤與訂正', true, errHtml)+
+      tPrepDetails('⑥ 教師本職學能', false, teaHtml)+
+    '</div>';
+}
+function tTabsHtml(){
+  return '<div class="t-tabs">'+
+    '<button class="t-tab'+(TSH.tab!=='prep'?' on':'')+'" type="button" onclick="tTab(\'class\')">班級／作業</button>'+
+    '<button class="t-tab'+(TSH.tab==='prep'?' on':'')+'" type="button" onclick="tTab(\'prep\')">備課專區</button>'+
+  '</div>';
+}
+
 function renderT(){
   if(!tkeyGet()) return tGate();
   var body = '';
-  if(TSH.cls){
+  var topLevel = !TSH.cls && !TSH.hw;
+  if(topLevel && TSH.tab === 'prep'){
+    body = tTabsHtml() + tPrepHtml();
+  } else if(TSH.cls){
     var c = null; TSH.classes.forEach(function(x){ if(x.id===TSH.cls) c = x; });
     var rows = TSH.stu.length ? TSH.stu.map(function(s){
       return '<div class="tch-row"><div class="t-main"><b>'+esc(s.name)+'</b>'+
@@ -24644,7 +24883,7 @@ function renderT(){
     body = '<a class="tch-back" href="#/t">← 回列表</a>'+
       '<div class="tch-card"><div class="tch-h">'+esc(hh?hh.title:'作業')+'</div>'+drows+'</div>';
   } else {
-    body =
+    body = tTabsHtml() +
       '<div class="tch-card"><div class="tch-h">我的班級<button class="t-btn ghost" type="button" onclick="tLogout()">登出後台</button></div>'+
         tClassesHtml()+
         '<div class="tch-add"><input id="tNewSchool" class="ac-in" maxlength="20" value="'+esc(TSH.form.newSchool||'')+'" placeholder="補習班名稱（選填）">'+
@@ -24657,9 +24896,15 @@ function renderT(){
       tHwForm()+
       '<div class="tch-card"><div class="tch-h">已出的作業</div>'+tHwListHtml()+'</div>';
   }
-  return '<div class="wrap"><div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ 班級管理</div>'+
-    '<div class="lv"><span class="no">老師後台</span><h1>班級與作業</h1>'+
-    '<p>建立班級（選年級、可填補習班）→ 學生登入時直接從下拉選你的班，不用打班級碼 → 你在這裡看進度、出作業。</p></div>'+
+  var isPrep = topLevel && TSH.tab === 'prep';
+  var crumb = isPrep ? '備課專區' : '班級管理';
+  var h1 = isPrep ? '備課專區' : '班級與作業';
+  var desc = isPrep
+    ? '選節次後集中看教材定位、上課素材、例題、易錯與題庫；備課筆記先存在這台瀏覽器，頁碼和題號查不到就留空。'
+    : '建立班級（選年級、可填補習班）→ 學生登入時直接從下拉選你的班，不用打班級碼 → 你在這裡看進度、出作業。';
+  return '<div class="wrap"><div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ '+crumb+'</div>'+
+    '<div class="lv"><span class="no">老師後台</span><h1>'+h1+'</h1>'+
+    '<p>'+desc+'</p></div>'+
     body+'</div>';
 }
 
