@@ -1425,6 +1425,34 @@ body.tview .wrap{padding-bottom:1.6rem}
 .tk-why b{font-size:.68rem;font-weight:900;color:#8A5C10;margin-right:.3rem}
 .tk-warn{font-size:.77rem;font-weight:800;color:#A0522D;line-height:1.7;margin-top:.2rem}
 .tk-warn b{font-size:.68rem;font-weight:900;color:#A0522D;margin-right:.3rem}
+
+/* ===== 工具卡隨堂練習 ===== */
+.tp-btn{margin-top:.7rem;width:100%;border:0;border-radius:12px;padding:.66rem .8rem;
+  background:#33291F;color:#FFF6DF;font-size:.86rem;font-weight:900;letter-spacing:.02em;
+  box-shadow:0 3px 0 rgba(51,41,31,.25);cursor:pointer}
+.tp-btn:active{transform:translateY(2px);box-shadow:none}
+.tp-btn[aria-expanded="true"]{background:#6B5138}
+.tp{display:none;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed #DCC9A8}
+.tp.on{display:block}
+.tp-h{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+  font-size:.86rem;font-weight:900;color:#3A6B38;margin-bottom:.25rem}
+.tp-h small{font-size:.68rem;font-weight:800;color:#9A8A72}
+.tp .q{background:#FFFDF8;border:1.5px solid #EFE3CE;border-radius:12px;padding:.62rem .68rem;margin-top:.55rem}
+.tp .q .qh{font-size:.84rem;line-height:1.6}
+.tp-src{display:block;margin:.35rem 0 0;font-size:.68rem;font-weight:800;color:#9A8A72;text-decoration:none}
+.tp-src:active{color:#3A6B38}
+.tp-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+.tp-mini{border:1.5px solid #D8C39D;background:#FFF8E8;color:#7A5A15;border-radius:999px;
+  padding:.38rem .72rem;font-size:.76rem;font-weight:900;cursor:pointer}
+.tp-res{display:none;margin-top:.65rem;border-radius:12px;padding:.68rem .75rem;text-align:center;
+  background:#F1F9EC;border:1.5px solid #CFE6C4}
+.tp-res.show{display:block}
+.tp-res.bad{background:#FFF1EC;border-color:#FFC4B0}
+.tp-res b{display:block;font-size:.92rem;color:#2F5A2C}
+.tp-res.bad b{color:#B4472F}
+.tp-res span{display:block;margin-top:.15rem;font-size:.74rem;font-weight:800;color:#6B7A68;line-height:1.55}
+.tp-empty{font-size:.78rem;font-weight:800;color:#8A5A2B;line-height:1.6;background:#FFF8E8;
+  border-radius:10px;padding:.55rem .65rem}
 </style>
 </head>
 <body>
@@ -22713,7 +22741,8 @@ function proofsList(){
         '<div class="pfh-t"><b>'+esc(p[0])+'</b><s>'+esc(p[2])+'</s></div>'+
         '<span class="pfg">'+esc(p[1])+'</span></div>'+
       (PWHEN[p[0]] ? '<div class="pfwhen"><b>什麼時候用</b>'+esc(PWHEN[p[0]])+'</div>' : '')+
-      '<div class="pfb">'+p[3]+'</div><div class="pfhint">點圖放大看</div></div>';
+      '<div class="pfb">'+p[3]+'</div><div class="pfhint">點圖放大看</div>'+
+      toolPracticeHtml('proof', p[0])+'</div>';
   });
   if(!n) return '<div class="emptyh">這個範圍還沒有圖，換個關鍵字或按「全部」。</div>';
   return out;
@@ -23055,6 +23084,178 @@ var TRICKS_SORTED = (function(){
   return r;
 })();
 
+/* ===== 工具卡：立刻練 3 題（從既有題庫選題） ===== */
+function tpNorm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+var TOOL_PRAC = {
+  proof: {
+    '面積比＝底邊比': {chs:['5-1','4-3'], kw:['面積','底','高','比例']},
+    'a字型': {ids:['5-1-2','5-1-4'], chs:['5-1'], kw:['平行','比例','相似']},
+    '8字型': {ids:['5-1-2','5-1-4'], chs:['5-1'], kw:['平行','比例','相似']},
+    '中線倍長': {ids:['4-3-3','4-3-4'], chs:['4-3'], kw:['中線','全等','邊']},
+    '等腰作高': {ids:['4-3-3','3-2-3'], chs:['4-3','3-2'], kw:['等腰','高','畢氏']},
+    '角平分線＋平行線': {ids:['4-3-4','4-4-1'], chs:['4-3','4-4'], kw:['角平分','平行','等腰']},
+    '將軍飲馬': {ids:['2-6-1','2-2-2'], chs:['2-6','2-2'], kw:['對稱','距離','最短']},
+    '母子相似': {ids:['5-1-4'], chs:['5-1'], kw:['相似','斜邊','高']},
+    '射影定理': {ids:['5-1-4'], chs:['5-1'], kw:['相似','斜邊','高']},
+    '一線三等角': {ids:['5-1-4'], chs:['5-1'], kw:['相似','角','比例']},
+    '圓周角': {ids:['5-2-2'], chs:['5-2'], kw:['圓周角','圓心角']},
+    '圓內接四邊形': {ids:['5-2-2'], chs:['5-2'], kw:['內接','對角','四邊形']},
+    '弦切角': {ids:['5-2-1','5-2-2'], chs:['5-2'], kw:['切線','弦','圓周角']},
+    '內冪定理': {ids:['5-2-1'], chs:['5-2'], kw:['弦','交點','乘']},
+    '切線長': {ids:['5-2-1'], chs:['5-2'], kw:['切線','半徑','等長']},
+    '鉛垂線法': {ids:['6-1-3','6-1-1'], chs:['6-1','4-3'], kw:['面積','二次函數','高']},
+    '海龍公式': {ids:['3-2-3','4-3-3'], chs:['3-2','4-3'], kw:['面積','三邊','畢氏']}
+  },
+  trick: {
+    '×5、×25、×125': {ids:['1-1-3','3-1-3'], chs:['1-1','3-1'], kw:['25','125','乘']},
+    '湊整好朋友': {ids:['1-1-3','3-1-3'], chs:['1-1','3-1'], kw:['交換','結合','乘']},
+    '尾數5的平方': {ids:['3-1-1'], chs:['3-1'], kw:['平方','乘法公式','展開']},
+    '拆成整百整十再乘': {ids:['3-1-1'], chs:['3-1'], kw:['乘法公式','分配','展開']},
+    '頭同尾合十': {ids:['3-1-1'], chs:['3-1'], kw:['乘法公式','平方','乘']},
+    '平方差速算': {ids:['3-1-1'], chs:['3-1'], kw:['平方差','乘法公式','乘']},
+    '(100－a)²': {ids:['3-1-1'], chs:['3-1'], kw:['平方','乘法公式','展開']},
+    '先減後補（借位變形）': {ids:['1-1-2','3-1-1'], chs:['1-1','3-1'], kw:['加','減','乘']},
+    '三位數平方（以100為基準）': {ids:['3-1-1'], chs:['3-1'], kw:['平方','乘法公式']},
+    '速開平方（估算）': {ids:['3-2-1'], chs:['3-2'], kw:['平方根','介於','整數']},
+    '同號先抱團': {ids:['1-1-2','1-1-3','1-3-1'], chs:['1-1','1-3'], kw:['正數','負數','加','減']},
+    '×11': {ids:['1-1-3','3-1-3'], chs:['1-1','3-1'], kw:['乘','位數']}
+  },
+  kill: {
+    '座標法': {ids:['2-2-1','2-2-2','3-2-3'], chs:['2-2','3-2'], kw:['坐標','距離','面積']},
+    '設k': {ids:['2-3-1','5-1-1','5-1-2'], chs:['2-3','5-1'], kw:['比例','比值','連比']},
+    '等面積法': {ids:['3-2-3','4-3-1'], chs:['3-2','4-3'], kw:['面積','高','底']},
+    '多畫一條線': {ids:['4-4-2','5-1-2','5-1-3'], chs:['4-4','5-1'], kw:['平行','相似','比例']},
+    '正方形內一點': {ids:['3-2-3','4-4-3'], chs:['3-2','4-4'], kw:['正方形','畢氏','距離']},
+    '特殊角三邊比': {ids:['3-2-3','5-1-4'], chs:['3-2','5-1'], kw:['30','45','60','直角','三角']},
+    '圓的乘積': {ids:['5-2-1'], chs:['5-2'], kw:['切線','弦','交']},
+    '配方找最大': {ids:['3-4-2','6-1-2','6-1-3'], chs:['3-4','6-1'], kw:['最大','最小','配方','頂點']},
+    '托勒密': {ids:['5-2-2','5-3-1'], chs:['5-2','5-3'], kw:['圓內接','四邊形','對角線']},
+    '孟氏定理': {ids:['5-1-2','5-3-1'], chs:['5-1','5-3'], kw:['比例','直線','相似']}
+  }
+};
+function tpCfg(kind, name){
+  var group = TOOL_PRAC[kind] || {};
+  return group[tpNorm(name)] || {chs:[], kw:[]};
+}
+function tpShuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function tpPick(kind, name){
+  var cfg = tpCfg(kind, name), ids = {}, chs = {}, seen = {};
+  (cfg.ids||[]).forEach(function(id){ ids[id] = 1; });
+  (cfg.chs||[]).forEach(function(id){ chs[id] = 1; });
+  var hit = [], rest = [];
+  ALL.forEach(function(x){
+    if(!ids[x.id] && !chs[x.ch.id]) return;
+    var L = LESSONS[x.id];
+    if(!L || !L.quiz) return;
+    L.quiz.forEach(function(q, qi){
+      if(!q || !q.q || !q.o || typeof q.a !== 'number' || q.a < 0 || q.a >= q.o.length) return;
+      var uid = x.id + '|' + qi + '|' + q.q;
+      if(seen[uid]) return;
+      seen[uid] = 1;
+      var item = {id:x.id, q:q.q, o:q.o, a:q.a, sec:x.sec.name};
+      var blob = q.q + ' ' + q.o.join(' ');
+      var matched = (cfg.kw||[]).some(function(k){ return blob.indexOf(k) >= 0; });
+      if(matched) hit.push(item); else rest.push(item);
+    });
+  });
+  var hitGood = tpShuffle(hit.filter(function(q,i){ return i < 999; }));
+  var out = hitGood.slice(0,3);
+  if(out.length < 3) out = out.concat(tpShuffle(rest)).slice(0,3);
+  if(out.length < 3 && hit.length > out.length) out = out.concat(tpShuffle(hit.slice(out.length))).slice(0,3);
+  return out;
+}
+function toolPracticeHtml(kind, name){
+  return '<button type="button" class="tp-btn" data-tp-open="1" data-tp-kind="'+esc(kind)+'" data-tp-name="'+esc(name)+'" aria-expanded="false">練這招 3 題</button>'+
+    '<div class="tp" data-tp-body="1" data-tp-kind="'+esc(kind)+'" data-tp-name="'+esc(name)+'"></div>';
+}
+function tpRender(body, kind, name){
+  var qs = tpPick(kind, name);
+  body.dataset.kind = kind;
+  body.dataset.name = name;
+  if(!qs.length){
+    body.innerHTML = '<div class="tp-empty">這個工具對應的題庫還沒有選擇題，先點上方卡片對應單元回去看觀念。</div>';
+    return;
+  }
+  body._qs = qs; body._right = 0; body._done = 0;
+  body.innerHTML = '<div class="tp-h"><span>立刻練 3 題</span><small>從對應單元隨機選，答錯會進錯題本</small></div>' +
+    qs.map(function(x, i){
+      return '<div class="q" data-tpq="'+i+'">'+
+        '<div class="qh">'+(i+1)+'. '+esc(x.q)+'</div>'+
+        x.o.map(function(o, oi){
+          return '<button type="button" class="opt" data-oi="'+oi+'">'+esc(o)+'</button>';
+        }).join('')+
+        '<a class="tp-src" href="#/L/'+encodeURIComponent(x.id)+'">來源：'+esc(x.sec)+'（點我回去看）</a>'+
+      '</div>';
+    }).join('') +
+    '<div class="tp-actions"><button type="button" class="tp-mini" data-tp-again="1">換一組</button></div>'+
+    '<div class="tp-res" data-tp-res="1"></div>';
+}
+if(!window._tpBound){
+  window._tpBound = 1;
+  document.addEventListener('click', function(e){
+    var open = e.target.closest ? e.target.closest('[data-tp-open]') : null;
+    if(open){
+      var card = open.closest('.pfcard,.tk,.kl');
+      var body = card ? card.querySelector('[data-tp-body]') : null;
+      if(!body) return;
+      var willOpen = !body.classList.contains('on');
+      body.classList.toggle('on', willOpen);
+      open.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      open.textContent = willOpen ? '收起練習題' : '練這招 3 題';
+      if(willOpen && !body._qs) tpRender(body, open.dataset.tpKind, open.dataset.tpName);
+      if(willOpen) setTimeout(function(){ body.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 30);
+      return;
+    }
+    var again = e.target.closest ? e.target.closest('[data-tp-again]') : null;
+    if(again){
+      var b0 = again.closest('[data-tp-body]');
+      if(b0){ tpRender(b0, b0.dataset.kind, b0.dataset.name); sfx('tap'); }
+      return;
+    }
+    var opt = e.target.closest ? e.target.closest('.tp .opt') : null;
+    if(!opt) return;
+    var qEl = opt.closest('[data-tpq]');
+    var body = opt.closest('[data-tp-body]');
+    if(!qEl || !body || qEl.classList.contains('qdone') || !body._qs) return;
+    var x = body._qs[parseInt(qEl.dataset.tpq,10)];
+    if(!x) return;
+    var chosen = parseInt(opt.dataset.oi,10);
+    var btns = [].slice.call(qEl.querySelectorAll('.opt'));
+    qEl.classList.add('qdone');
+    if(chosen === x.a){
+      opt.classList.add('ok');
+      body._right++;
+      sfx('ok');
+      logAns(x.id, true);
+    }else{
+      opt.classList.add('no');
+      if(btns[x.a]) btns[x.a].classList.add('ok');
+      sfx('no');
+      logAns(x.id, false, x.q, x.o[x.a]);
+    }
+    body._done++;
+    if(body._done >= body._qs.length){
+      var res = body.querySelector('[data-tp-res]');
+      if(res){
+        var r = body._right, title, sub;
+        if(r === 3){ title = '3 題全對，這招有出來。'; sub = '過兩天再換一組，確認不是只記得這一題。'; sfx('win'); }
+        else if(r === 2){ title = '對 2 題，再補一個觀念。'; sub = '看錯題下方的來源連結，回去讀該節的例子。'; }
+        else { title = '先別硬背招式。'; sub = '點題目下方來源連結，把基本觀念與例題看完再換一組。'; }
+        res.innerHTML = '<b>'+title+'</b><span>'+sub+'</span>';
+        res.classList.add('show');
+        res.classList.toggle('bad', r < 2);
+      }
+    }
+  });
+}
+
 function tricksList(){
   var q = FILT.tricks.q, sel = FILT.tricks.sel, out = '', n = 0, lastV = '';
   var vdesc = {'must':'段考、會考真的會用到的 8 招，先把這些練熟',
@@ -23080,7 +23281,8 @@ function tricksList(){
           return '<div class="tk-xl'+(k===0?' first':'')+'">'+esc(x)+'</div>';
         }).join('')+'</div>'+
       '<div class="tk-why"><b>為什麼有效</b>'+esc(t.why)+'</div>'+
-      '<div class="tk-warn"><b>別用</b>'+esc(t.warn)+'</div></div>';
+      '<div class="tk-warn"><b>別用</b>'+esc(t.warn)+'</div>'+
+      toolPracticeHtml('trick', t.n)+'</div>';
   });
   if(!n) return '<div class="emptyh">找不到這一招，換個關鍵字試試。</div>';
   return out;
@@ -23124,7 +23326,8 @@ function killsList(){
           return '<div class="tk-xl' + (k === 0 ? ' first' : '') + '">' + esc(x) + '</div>';
         }).join('') + '</div>' +
       '<div class="kl-one">' + esc(t.one) + '</div>' +
-      '<div class="kl-warn">小心：' + esc(t.warn) + '</div></div>';
+      '<div class="kl-warn">小心：' + esc(t.warn) + '</div>' +
+      toolPracticeHtml('kill', t.n) + '</div>';
   });
   if(!n) return '<div class="emptyh">找不到這一招，換個關鍵字試試。</div>';
   return out;
