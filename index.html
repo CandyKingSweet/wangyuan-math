@@ -929,6 +929,20 @@ select.ac-in{appearance:none;-webkit-appearance:none;padding-right:2.1rem;
 .prep-tip{font-size:.74rem;font-weight:800;color:#7A6A55;line-height:1.7;background:#FFF8E8;
   border-left:3px solid #E8C56D;border-radius:8px;padding:.45rem .58rem;margin:.5rem 0}
 .prep-empty{font-size:.78rem;font-weight:800;color:#9A8A72;line-height:1.7}
+.prep-tools{display:grid;gap:.45rem;margin-top:.45rem}
+.prep-tool{border:1.5px solid #E7D8BD;border-radius:12px;background:#FFFCF6;padding:.55rem .65rem}
+.prep-tool b{display:block;font-size:.8rem;color:#33291F}
+.prep-tool .pt-kind{display:inline-block;font-size:.66rem;font-weight:900;color:#3A6B38;background:#EDF6E6;
+  border-radius:999px;padding:.08rem .42rem;margin-right:.35rem;vertical-align:middle}
+.prep-tool .pt-body{font-size:.76rem;font-weight:700;color:#6B5844;line-height:1.65;margin-top:.25rem}
+.prep-links a{display:block;color:#2F6B43;font-size:.78rem;font-weight:900;text-decoration:none;
+  border:1.5px solid #D8E8CF;background:#F6FCF2;border-radius:10px;padding:.5rem .6rem;margin:.4rem 0}
+.prep-links small{display:block;color:#8A7A62;font-weight:700;line-height:1.6;margin-top:.18rem}
+@media print{
+  body *{visibility:hidden}
+  #prepPrintArea,#prepPrintArea *{visibility:visible}
+  #prepPrintArea{position:absolute;left:0;top:0;width:100%;display:block !important}
+}
 
 </style>
 <style id="SKIN2026">
@@ -24013,6 +24027,12 @@ var TSH = {tab:'class', cls:null, hw:null, classes:[], hws:[], stu:[], det:[], b
 var PREPKEY = 'wangyuan-teacher-prep-v1';
 var PREPN = {};
 try{ PREPN = JSON.parse(localStorage.getItem(PREPKEY) || '{}') || {}; }catch(e){ PREPN = {}; }
+/* 逐節外部教案／影片／課綱來源庫：只放已查證來源，不直接搬運未授權講義。
+   結構預留：'lesson-id': {angles:[], must:[], extra:[], links:[{t,u,src,note,status}]} */
+var PREP_RES = {};
+var PREP_OFFICIAL = [
+  {t:'108 課綱數學領域課程手冊（國家教育研究院）', u:'https://www.naer.edu.tw/upload/1/16/doc/2021/%E6%95%B8%E5%AD%B8%E9%A0%98%E5%9F%9F%E8%AA%B2%E7%A8%8B%E6%89%8B%E5%86%8A%EF%BC%88113%E5%B9%B43%E6%9C%88%E6%9B%B4%E6%96%B0%E7%89%88%EF%BC%89_2.pdf', note:'課綱學習內容、學習表現與教學案例的官方來源。'}
+];
 
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function supa(fn, body){
@@ -24747,6 +24767,149 @@ window.tPrepCopy = function(id){
     navigator.clipboard.writeText(txt).then(function(){ ytoast('備課摘要已複製'); }).catch(fallback);
   }else fallback();
 };
+function prepRelatedTools(id){
+  var x = null;
+  ALL.forEach(function(a){ if(a.id === id) x = a; });
+  if(!x) return [];
+  var ch = x.ch.id, out = [];
+  function hit(kind, name){
+    var cfg = tpCfg(kind, name);
+    return (cfg.ids || []).indexOf(id) >= 0 || (cfg.chs || []).indexOf(ch) >= 0;
+  }
+  (PROOFS || []).forEach(function(p){
+    if(p && p[0] && hit('proof', p[0])) out.push({kind:'模型', name:p[0], body:p[2] || ''});
+  });
+  (TRICKS || []).forEach(function(t){
+    if(t && t.n && hit('trick', t.n)) out.push({kind:'速算', name:t.n, body:t.when || ''});
+  });
+  (KILLS || []).forEach(function(k){
+    if(k && k.n && hit('kill', k.n)) out.push({kind:'殺招', name:k.n, body:k.look || ''});
+  });
+  return out.slice(0, 10);
+}
+function prepRelatedForms(ch){
+  return (FORMS || []).filter(function(f){ return f && f.c === ch; }).slice(0, 8);
+}
+function tPrepToolsCard(id){
+  var x = tPrepCur(), tools = prepRelatedTools(id), forms = prepRelatedForms(x.ch.id);
+  var toolHtml = tools.length ? '<div class="prep-tools">'+tools.map(function(t){
+      return '<div class="prep-tool"><b><span class="pt-kind">'+esc(t.kind)+'</span>'+esc(t.name)+'</b>'+
+        (t.body ? '<div class="pt-body">'+tPrepText(t.body)+'</div>' : '')+'</div>';
+    }).join('')+'</div>' : '<div class="prep-empty">這節沒有自動對應的命名模型／速算／殺招。沒有合適工具就不硬塞，先把基本觀念與例題跑順。</div>';
+  var formHtml = forms.length ? '<div class="prep-tools">'+forms.map(function(f){
+      return '<div class="prep-tool"><b>'+esc(f.n)+'</b><div class="pt-body">'+tPrepText(f.f)+'</div></div>';
+    }).join('')+'</div>' : '';
+  return '<div class="tch-card"><div class="tch-h">可補充的模型／速算／公式</div>'+toolHtml+
+    (formHtml ? '<div class="tch-h" style="margin-top:.8rem">本章公式</div>'+formHtml : '')+'</div>';
+}
+window.tPrepExport = function(){
+  var payload = {app:'wangyuan-math', type:'teacher-prep-notes', version:1,
+    exportedAt:new Date().toISOString(), notes:PREPN};
+  var blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '王元數學-備課筆記-' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  ytoast('備課筆記 JSON 已匯出');
+};
+window.tPrepImportFile = function(input){
+  var file = input.files && input.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(String(reader.result || '{}'));
+      var obj = data && data.notes ? data.notes : data;
+      if(!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('bad format');
+      if(!confirm('匯入會覆蓋相同單元的同欄位，其他單元保留。確定繼續？')) return;
+      Object.keys(obj).forEach(function(id){
+        if(!PREPN[id] || typeof PREPN[id] !== 'object') PREPN[id] = {};
+        Object.keys(obj[id] || {}).forEach(function(f){ PREPN[id][f] = String(obj[id][f] == null ? '' : obj[id][f]); });
+      });
+      localStorage.setItem(PREPKEY, JSON.stringify(PREPN));
+      route();
+      ytoast('備課筆記已匯入');
+    }catch(e){ alert('匯入失敗：請選擇本系統匯出的 JSON 備份檔。'); }
+    finally{ input.value = ''; }
+  };
+  reader.readAsText(file, 'utf-8');
+};
+window.tPrepPrint = function(id){
+  var x = null;
+  ALL.forEach(function(a){ if(a.id === id) x = a; });
+  if(!x) return;
+  var L = LESSONS[id] || {}, n = PREPN[id] || {};
+  function val(f){ return (n[f] || '').trim(); }
+  function prepText(s){ return tPrepText(s); }
+  function pv(f){ var s = val(f); return s ? prepText(s) : '<span class="miss">未填／需查證</span>'; }
+  function list(arr, fn, empty){
+    if(!arr || !arr.length) return '<p class="muted">'+esc(empty || '網站尚未建置此區。')+'</p>';
+    return arr.map(fn).join('');
+  }
+  var tools = prepRelatedTools(id);
+  var forms = prepRelatedForms(x.ch.id);
+  var keyRows = list(L.key, function(k){
+    return '<tr><td><b>'+prepText(k.t)+'</b><br>'+prepText(k.s)+'</td><td class="say"></td></tr>';
+  }, '沒有重點卡。');
+  var html = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>'+esc(id+' '+x.sec.name)+' 備課稿</title>'+
+    '<style>'+
+    '@page{margin:14mm}body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#2b2118;line-height:1.65;font-size:13px;margin:0}'+
+    'h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid #d8c7a8}'+
+    '.sub{color:#75644e;font-weight:700;margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}'+
+    '.box{border:1.5px solid #d8c7a8;border-radius:8px;padding:8px 10px;margin:8px 0}.miss{color:#b34a32;font-weight:800}'+
+    '.muted{color:#8a7a62}.warn{background:#fff1ec;border-left:4px solid #e36b4f;padding:7px 10px;border-radius:6px}'+
+    'table{width:100%;border-collapse:collapse;margin:6px 0}th,td{border:1px solid #d8c7a8;padding:7px;vertical-align:top;text-align:left}'+
+    'th{background:#f7efdf}.say{height:58px;width:42%}.calc{white-space:pre-line;background:#f7f1e6;border-radius:6px;padding:7px;margin:5px 0}'+
+    'ul{margin:5px 0 5px 18px;padding:0}li{margin:4px 0}.meta-note{font-size:11px;color:#8a7a62}'+
+    '@media print{.no-print{display:none}}.no-print{margin:10px 0}button{font:inherit;font-weight:900;border:0;border-radius:8px;padding:8px 14px;background:#3a6b38;color:#fff;cursor:pointer}'+
+    '</style></head><body>'+
+    '<div class="no-print"><button onclick="window.print()">列印／另存 PDF</button></div>'+
+    '<h1>'+esc(x.sec.name)+'</h1><div class="sub">'+esc(x.book.name+'｜'+x.ch.id+' '+x.ch.name+'｜'+id)+'</div>'+
+    '<div class="grid">'+
+      '<div><b>講義版本：</b>'+pv('ver')+'</div><div><b>印刷頁碼：</b>'+pv('print')+'</div>'+
+      '<div><b>PDF 頁碼：</b>'+pv('pdf')+'</div><div><b>範例題號：</b>'+pv('examples')+'</div>'+
+    '</div>'+
+    '<p class="warn">頁碼、題號與版本差異未查證前保留空白；本稿不會自動猜測。若要對應實體講義，請補上版本與頁碼。</p>'+
+
+    '<h2>一、教材定位與五類知識</h2>'+
+    '<table><tr><th style="width:22%">類別</th><th>內容</th></tr>'+
+    '<tr><td>已學／先備喚醒</td><td>'+(L.try ? '<b>'+prepText(L.try.q)+'</b><br>答案：'+prepText(L.try.a)+(L.try.note?'<br>'+prepText(L.try.note):'') : '用舊經驗短句提問，不重寫完整定義。')+'</td></tr>'+
+    '<tr><td>本次新知</td><td>'+list(L.key,function(k){return '<div><b>'+prepText(k.t)+'</b>：'+prepText(k.s)+'</div>';})+'</td></tr>'+
+    '<tr><td>例題與解題</td><td>'+list(L.ex,function(e){return '<div class="box"><b>'+esc(e.h||'例題')+'</b>　'+prepText(e.q)+(e.calc?'<div class="calc">'+prepText(e.calc)+'</div>':'')+(e.note?'<div>'+prepText(e.note)+'</div>':'')+'</div>';})+'</td></tr>'+
+    '<tr><td>常見錯誤</td><td>'+list(L.err,function(e){return '<div><span class="miss">錯：</span>'+prepText(e.x)+'<br><b>導正：</b>'+prepText(e.o)+(e.m?'<br>'+prepText(e.m):'')+'</div>';})+'</td></tr>'+
+    '<tr><td>教師專屬</td><td>'+list(L.tea,function(e){return '<div><b>'+esc(e.k)+'</b>：'+prepText(e.v)+'</div>';})+'</td></tr>'+
+    '<tr><td>尚未學習邊界</td><td class="warn">需依所選版本與 108 課綱確認；不得為了快解，提前使用後冊公式、頂點、判別式或其他未學知識。</td></tr>'+
+    '</table>'+
+
+    '<h2>二、課堂節奏（20 分鐘為主，最長 30 分鐘）</h2>'+
+    '<table><tr><th>循環</th><th>素材</th></tr>'+
+    '<tr><td>例子／提問</td><td>'+(L.try?prepText(L.try.q):'自備具體數字或生活情境')+'</td></tr>'+
+    '<tr><td>收斂與命名</td><td>'+((L.key||[]).length?esc(L.key[0].t):'先讓學生做，再命名')+'</td></tr>'+
+    '<tr><td>例題示範</td><td>'+((L.ex||[]).length?('內建 '+(L.ex||[]).length+' 題，依學生狀況選講，不必全講'):'自備例題')+'</td></tr>'+
+    '<tr><td>當場練習</td><td>選擇題 '+(L.quiz||[]).length+' 題；填充題庫 '+(((L.exam&&L.exam.bank)||[]).length)+' 題。</td></tr>'+
+    '<tr><td>錯誤收斂</td><td>'+((L.err||[]).length?('優先處理：'+esc(L.err[0].x)):'巡堂記錄學生實際錯誤')+'</td></tr></table>'+
+
+    '<h2>三、講義說法 → 我的說法</h2><table><tr><th>網站／講義素材</th><th>我上課要講的話（手寫或事後補）</th></tr>'+keyRows+'</table>'+
+
+    '<h2>四、板書順序</h2><div class="box">'+(val('board')?prepText(val('board')):'<span class="miss">未填板書順序。建議依「例子／算式 → 關鍵結構 → 命名公式」由左而右長出，不先畫固定裝飾版面。</span>')+'</div>'+
+    '<div class="calc">'+list(L.key,function(k){return prepText(k.t)+'\n'+prepText(k.s);},'')+'</div>'+
+
+    '<h2>五、我的備課筆記</h2>'+
+    '<p><b>開場提問：</b>'+pv('opening')+'</p>'+
+    '<p><b>學生可能卡關：</b>'+pv('pit')+'</p>'+
+    '<p><b>回家練習：</b>'+pv('homework')+'</p>'+
+    '<p><b>師訓可能追問：</b>'+pv('qa')+'</p>'+
+
+    '<h2>六、可補充工具</h2>'+(tools.length?'<ul>'+tools.map(function(t){return '<li><b>['+esc(t.kind)+'] '+esc(t.name)+'</b>：'+prepText(t.body)+'</li>';}).join('')+'</ul>':'<p class="muted">本節沒有自動對應的命名工具。</p>')+
+    (forms.length?'<h2>七、本章公式</h2><ul>'+forms.map(function(f){return '<li><b>'+esc(f.n)+'</b>：'+prepText(f.f)+'</li>';}).join('')+'</ul>':'')+
+    '<p class="meta-note">產生時間：'+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'。學生頁：https://wangyuan-math.pages.dev/#/L/'+encodeURIComponent(id)+'</p>'+
+    '</body></html>';
+  var w = window.open('', '_blank');
+  if(!w){ ytoast('瀏覽器擋住彈出視窗，請允許彈出後再試'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+  setTimeout(function(){ try{ w.focus(); w.print(); }catch(e){} }, 700);
+};
 function tPrepDetails(title, open, inner, badge){
   return '<details class="prep-src"'+(open?' open':'')+'>'+
     '<summary>'+esc(title)+(badge?' <span class="prep-counts"><span>'+esc(badge)+'</span></span>':'')+'</summary>'+
@@ -24830,9 +24993,18 @@ function tPrepHtml(){
       '<div class="prep-actions">'+
         '<a class="t-btn" href="#/L/'+encodeURIComponent(id)+'">開啟學生頁</a>'+
         '<button class="t-btn" type="button" onclick="tPrepToHw(\''+id+'\')">用這節出作業</button>'+
-        '<button class="t-btn ghost" type="button" onclick="tPrepCopy(\''+id+'\')">複製備課摘要</button>'+
+        '<button class="t-btn" type="button" onclick="tPrepPrint(\''+id+'\')">產教案稿／PDF</button>'+
+        '<button class="t-btn ghost" type="button" onclick="tPrepCopy(\''+id+'\')">複製摘要</button>'+
+        '<button class="t-btn ghost" type="button" onclick="tPrepExport()">匯出備份</button>'+
+        '<button class="t-btn ghost" type="button" onclick="document.getElementById(\'prepImportFile\').click()">匯入備份</button>'+
+        '<input id="prepImportFile" type="file" accept="application/json,.json" hidden onchange="tPrepImportFile(this)">'+
       '</div>'+
     '</div>'+
+    tPrepToolsCard(id)+
+    '<div class="tch-card"><div class="tch-h">課綱與外部來源</div><div class="prep-links">'+
+      PREP_OFFICIAL.map(function(l){ return '<a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+esc(l.t)+'<small>'+esc(l.note)+'</small></a>'; }).join('')+
+      '<div class="prep-tip">各節老師教案、影片與版本頁碼會逐節查證後放進這裡；未查證前不硬塞，也不把大陸課綱或舊課綱內容當成台灣 108。</div>'+
+    '</div></div>'+
     '<div class="tch-card"><div class="tch-h">教材定位</div>'+
       '<div class="prep-meta">'+metaHtml+'</div>'+
       '<div class="prep-tip">版本、頁碼、題號一定要查得到再填；沒查到就留空，不要用舊課本或其他版本的頁數硬湊。</div>'+
