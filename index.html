@@ -1240,7 +1240,9 @@ body.tview .wrap{padding-bottom:1.6rem}
 .ex-work textarea:focus{outline:none;border-color:#A6DA9D;background:#fff}
 .ex-tag.calc{color:#3A6B38;background:#EAF6E7;margin-left:.35rem}
 .exm-q .qh{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+.exm-q .qh{position:relative;padding-right:3.6rem}
 .exm-q .qh .ex-tag{vertical-align:middle;align-self:center}
+.exm-q .qh .ex-tag.calc{position:absolute;right:0;top:0;margin-left:0}
 @media(min-width:768px){
   .exscope{grid-template-columns:repeat(3,minmax(0,1fr))}
   .exsc{padding:.9rem 1rem 1rem}
@@ -1278,9 +1280,10 @@ body.tview .wrap{padding-bottom:1.6rem}
 .mkeys button{font-family:'SupFix',inherit;font-size:.86rem;font-weight:900;color:#3A6B38;background:#F4F8F2;border:1.5px solid #CBE0C4;border-radius:10px;padding:.34rem .2rem;cursor:pointer;line-height:1.2}
 .mkeys button:active{transform:scale(.95)}
 .mkeys .nkey{background:#EAF3E6;border-color:#B9D6B0}
-.msup{display:none;margin-top:.35rem;padding-top:.35rem;border-top:1px dashed #D8E6D2}
+.msup{display:grid;grid-template-columns:repeat(6,1fr);margin-top:.35rem;padding-top:.35rem;border-top:1px dashed #D8E6D2}
 .msup.on{display:grid;grid-template-columns:repeat(6,1fr)}
-@media(min-width:768px){.mkeys{grid-template-columns:repeat(12,1fr);max-width:720px}.msup.on{grid-template-columns:repeat(12,1fr)}}
+.mkeys .msup button{font-family:inherit;font-size:.9rem}
+@media(min-width:768px){.mkeys{grid-template-columns:repeat(12,1fr);max-width:720px}.msup,.msup.on{grid-template-columns:repeat(12,1fr)}}
 .calc-hint{font-size:.72rem;font-weight:800;color:#8A7A62;margin:.15rem 0 .4rem;line-height:1.6}
 .ex-short{margin:.1rem 0 .5rem;background:#FFF6E0;border:1.5px solid #F0DDB4;border-radius:12px;padding:.5rem .65rem;font-size:.76rem;font-weight:800;color:#8A5C10;line-height:1.6}
 @media print{
@@ -22129,8 +22132,9 @@ function renderQuiz(L,id){
   var _qs = quizPick(id, _lv, 3);
   if(!_qs.length) _qs = L.quiz.slice(0,3);
   var qs = _qs.map(function(q,qi){
-    var opts = q.o.map(function(o,oi){
-      return '<button class="opt" type="button" data-i="'+oi+'">'+o+'</button>';
+    var _ord = q.o.map(function(_,k){ return k; }); shuffle(_ord);
+    var opts = _ord.map(function(oi){
+      return '<button class="opt" type="button" data-i="'+oi+'">'+q.o[oi]+'</button>';
     }).join('');
     return '<div class="q" data-a="'+q.a+'"><div class="qh">Q'+(qi+1)+'　'+q.q+'</div>'+opts+
       '<div class="hintwrap"><button class="hintbtn" type="button" data-lv="0">不會？給我一層提示</button>'+
@@ -24325,11 +24329,16 @@ function buildExamList(pool, needMC, needFill, needCalc, cap){
     if(it.o && it.a !== undefined){ o = it.o; ai = it.a; }
     else if(it.mc){ o = it.mc.list; ai = it.mc.idx; }
     if(!o || o.length < 3 || ai < 0 || ai >= o.length) continue;
-    mcL.push({kind:'mc', id:it.id, nm:it.nm, q:it.q, o:o, a:ai, ext:it.ext?1:0});
+    var _od = o.map(function(_,k){ return k; }); shuffle(_od);
+    mcL.push({kind:'mc', id:it.id, nm:it.nm, q:it.q, o:_od.map(function(k){ return o[k]; }), a:_od.indexOf(ai), ext:it.ext?1:0});
     take(it.q); used[i] = 1;
   }
   var rest = [];
-  for(i=0;i<pool.length;i++){ if(!used[i] && pool[i].fillA && pool[i].fillA.length) rest.push(pool[i]); }
+  var badFill = function(qq){
+    if(/哪(一)?個\s*(比較大|比較小|較大|較小)|何者\s*(最大|最小|較大|較小)/.test(String(qq))) return true;
+    return false;
+  };
+  for(i=0;i<pool.length;i++){ if(!used[i] && pool[i].fillA && pool[i].fillA.length && !badFill(pool[i].q)) rest.push(pool[i]); }
   var isYesNo = function(it){
     var a = String((it.fillA && it.fillA[0]) || '').trim();
     if(/[0-9]/.test(a)) return false;
@@ -24366,7 +24375,7 @@ function examStart(ids, label){
   var needMC = EXCN.mc|0, needFill = EXCN.fill|0, needCalc = EXCN.calc|0, want = needMC + needFill + needCalc;
   var list, i;
   var extN = 0;
-  var caps = (ids.length <= 2) ? [2,3,4] : [2];
+  var caps = (ids.length <= 2) ? [1,2,3] : [1,2];
   for(var ci=0; ci<caps.length && (!list || list.length < want); ci++) list = buildExamList(pool, needMC, needFill, needCalc, caps[ci]);
   if(list.length < want){
     var have = {};
