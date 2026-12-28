@@ -1569,6 +1569,44 @@ html{
   .fdisc{grid-template-columns:1fr}
   .feq{justify-content:flex-start}
 }
+
+<style id="BATCH31_TASK_SHELL">
+.taskwrap{margin:.65rem 0 0}
+.tasktabs{display:flex;gap:.45rem;overflow-x:auto;padding:.12rem .04rem .62rem;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.tasktab{flex:0 0 auto;min-height:44px;border:2px solid #E6D5B6;background:#FFFDF6;color:#7A5A15;
+  border-radius:999px;padding:.52rem .82rem;font-size:.82rem;font-weight:900;line-height:1.25;
+  white-space:nowrap;cursor:pointer}
+.tasktab.active{background:#4C8748;border-color:#3A6B38;color:#fff;
+  box-shadow:0 5px 13px rgba(58,107,56,.22)}
+.taskgoal{border:1.5px solid #D8E8CF;background:#F3FAEF;border-radius:15px;padding:.68rem .78rem;
+  margin:.08rem 0 .75rem;color:#315C2F;font-size:.82rem;font-weight:800;line-height:1.65}
+.taskgoal b{color:#244D22}
+.tpanel{display:none}
+.tpanel.active{display:block;animation:taskFade .18s ease-out}
+@keyframes taskFade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tcard{background:linear-gradient(180deg,#fffdf6,#fff);border:2px solid #E6D5B6;border-radius:18px;
+  padding:.86rem .9rem;margin:.82rem 0;box-shadow:0 5px 16px rgba(122,90,21,.09)}
+.tcard-h{font-weight:900;color:#8A5C10;font-size:.94rem;margin-bottom:.45rem;line-height:1.45}
+.tcard p{font-size:.82rem;line-height:1.75;color:#6B5844;margin:.38rem 0}
+.tcard .eq{display:block;background:#FFF8E8;border:1.5px dashed #D8B873;border-radius:13px;
+  padding:.62rem .7rem;margin:.55rem 0;color:#2F2A22;font-weight:900;font-size:.92rem;
+  line-height:1.7;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tcard .compare{display:grid;grid-template-columns:1fr;gap:.55rem;margin:.55rem 0}
+.tcard .side{border-radius:14px;padding:.62rem .68rem;border:1.5px solid}
+.tcard .side.expr{background:#F4F8FF;border-color:#B9CBF3}
+.tcard .side.eqside{background:#F3FAEF;border-color:#A9D69B}
+.tcard .side b{display:block;margin-bottom:.25rem;font-size:.84rem}
+.tcard .side span{display:block;font-size:.78rem;line-height:1.65;color:#5E5142}
+.tcard .note{background:#FFF1E8;border:1.5px solid #FFC4A8;color:#8A3F22;border-radius:13px;
+  padding:.62rem .7rem;font-weight:900}
+@media(min-width:760px){.tcard .compare{grid-template-columns:1fr 1fr}}
+@media(max-width:899px){
+  .tasktab{font-size:clamp(.78rem,3.7vw,.86rem);padding:.5rem .72rem}
+  .taskgoal,.tcard p{font-size:clamp(.78rem,3.85vw,.86rem)}
+  .tcard .eq{font-size:clamp(.84rem,4.1vw,.94rem)}
+}
+</style>
 </style>
 </head>
 <body>
@@ -11615,14 +11653,31 @@ D['3-4-1'] = {
 D['3-4-2'] = {
   book:'第 3 冊', ch:'第 4 章 一元二次方程式',
   name:'配方法與公式解', sub:'分解不出來，就把它配成完全平方',
+  tasks:[
+    {id:'square',label:'1 配方怎麼配',goal:'先處理 x² 係數為 1 的方程式：移常數、中間砍半平方、兩邊同加，再開根號。',blocks:[
+      {b:'key',task:'square'},'try','slide','steps',{b:'err',pick:[0]}
+    ]},
+    {id:'inverse',label:'2 根與方程式逆推',goal:'不是每題都要配方。已知根就代回求係數；已知兩根就寫回因式。',blocks:[
+      {b:'key',task:'inverse'},{b:'card',card:'inverse'},{b:'ex',pick:[2]}
+    ]},
+    {id:'poly',label:'3 式子與方程式配方',goal:'分清「代數式加減同一項」和「等式兩邊同加」；x² 係數不是 1 時先處理係數。',blocks:[
+      {b:'card',card:'polyCompare'},'proof',{b:'err',pick:[1]}
+    ]},
+    {id:'formula',label:'4 公式解與判別式',goal:'配方配不動時，整理成標準式，把 a、b、c 連同正負號代進公式，並用 D 判斷根的狀況。',blocks:[
+      {b:'key',task:'formula'},'formula',{b:'ex',pick:[0,1,3]},{b:'err',pick:[2]},'do'
+    ]},
+    {id:'practice',label:'闖關混合練習',goal:'四個主題學完後，在這裡做隨機選擇題與出考題；老師補充只會在教師模式出現。',blocks:[
+      'quiz','exam','tea'
+    ]}
+  ],
   try:{q:'用配方法解 x² + 6x − 7 = 0', btn:'我算完了，看規律 →', a:'x = 1 或 −7', note:'x² + 6x = 7，兩邊加 9：(x + 3)² = 16，x + 3 = ±4，得 x = 1 或 −7。'},
   key:[
-    {t:'配方法在幹嘛：把 x² + 6x 補成一塊正方形', s:'x² 是一塊邊長 x 的正方形，6x 是旁邊兩條 3x 的長條，缺的角剛好 3×3 = 9。'},
-    {t:'補了 9 就多給了 9，要當場扣回來', s:'x² + 6x = (x+3)² − 9。加 9 是為了湊成正方形，減 9 才跟原本一樣大。'},
-    {t:'砍完要平方，不是乘以 2', s:'6 砍半是 3，再 3² = 9；換成 8x 就補 4² = 16。但這個動作要在 x² 係數是 1 時才能直接用。'},
-    {t:'公式解：x = (−b ± √(b²−4ac)) / 2a', s:'背不起來就先配方，答案一樣。'},
-    {t:'已知根時，先代回；已知兩根時，可寫回括號', s:'不要看到方程式就只會配方。根的任務是讓等號成立，所以可以代回求係數，也可以由兩根重建方程式。'},
-    {t:'根與係數：兩根 r₁、r₂ 的和與積可直接寫回', s:'r₁+r₂ = −b/a、r₁r₂ = c/a；首項係數為 1 時，x² − (r₁+r₂)x + r₁r₂ = 0，本質和 (x−r₁)(x−r₂)=0 一樣。'}
+    {task:'square',t:'配方法在幹嘛：把 x² + 6x 補成一塊正方形', s:'x² 是一塊邊長 x 的正方形，6x 是旁邊兩條 3x 的長條，缺的角剛好 3×3 = 9。'},
+    {task:'square',t:'補了 9 就多給了 9，要當場扣回來', s:'x² + 6x = (x+3)² − 9。加 9 是為了湊成正方形，減 9 才跟原本一樣大。'},
+    {task:'square',t:'砍完要平方，不是乘以 2', s:'6 砍半是 3，再 3² = 9；換成 8x 就補 4² = 16。但這個動作要在 x² 係數是 1 時才能直接用。'},
+    {task:'formula',t:'公式解：x = (−b ± √(b²−4ac)) / 2a', s:'配方配不動時，整理成標準式再代公式；a、b、c 要連同正負號一起代入。'},
+    {task:'inverse',t:'已知根時，先代回；已知兩根時，可寫回括號', s:'根的任務是讓等號成立，所以可以代回求係數，也可以由兩根重建方程式。'},
+    {task:'inverse',t:'根與係數：兩根 r₁、r₂ 的和與積可直接寫回', s:'r₁+r₂ = −b/a、r₁r₂ = c/a；首項係數為 1 時，x² − (r₁+r₂)x + r₁r₂ = 0，本質和 (x−r₁)(x−r₂)=0 一樣。'}
   ],
   formula:{
     title:'公式解：配方配不動時，直接代公式',
@@ -11635,6 +11690,26 @@ D['3-4-2'] = {
       {s:'D = b²−4ac < 0', t:'沒有實數解'}
     ],
     warn:'「一次項係數砍半再平方」只適用 x² 係數為 1。若 x² 係數不是 1，先把方程式兩邊同除以那個係數；例如 2x²+6x−8=0 先除以 2。'
+  },
+  cards:{
+    inverse:{
+      h:'已知根就代回，已知兩根就寫回括號',
+      ps:[
+        '題目說某個數是根，意思就是它代進去會讓等號成立。',
+        '例如 x=2 是 x²+kx−6=0 的根，就把 2 代進 x，再解 k。',
+        '已知兩根 r₁、r₂ 時，可以直接寫成 (x−r₁)(x−r₂)=0；若要整係數，再把整個方程式同乘適當的數。'
+      ],
+      eq:'x=2 ⇒ 2²+2k−6=0 ⇒ 4+2k−6=0 ⇒ k=1'
+    },
+    polyCompare:{
+      h:'多項式配方 vs 方程式配方',
+      compare:[
+        {h:'多項式：加 9 就要減 9', s:'x²+6x−7 沒有等號。配方是恆等變形，不能只加一個常數，要加同一項再扣回來。', eq:'x²+6x−7 = (x+3)²−16'},
+        {h:'方程式：兩邊可以同加 9', s:'x²+6x−7=0 有等號。為了維持平衡，兩邊一起加 9，左邊才會變成完全平方。', eq:'x²+6x−7=0 ⇒ (x+3)²=16'}
+      ],
+      note:'x² 係數不是 1 時，方程式先把兩邊除以係數；若是沒有等號的多項式，則把係數提出來，括號外補的常數要乘回該係數。',
+      eq2:'2x²+4x−6=0 ⇒ x²+2x−3=0 ⇒ (x+1)²=4'
+    }
   },
   steps:{title:'配方解 x² + 6x − 7 = 0',
     list:['移常數：x² + 6x = 7','加 (6/2)² = 9：x² + 6x + 9 = 16',
@@ -22828,13 +22903,15 @@ var SG={
   '6-3-3':'想要的除以全部'
 };
 Object.keys(SG).forEach(function(k){ if(D[k]) D[k].slogan=SG[k]; });
-function renderKey(L){
+function renderKey(L,taskId){
   if(!L.key) return '';
-  var rows = L.key.map(function(k){
+  var keyList = L.key.filter(function(k){ return !taskId || k.task === taskId; });
+  if(!keyList.length) return '';
+  var rows = keyList.map(function(k){
     return '<li><span class="t">'+k.t+'</span>'+(k.s?'<span class="s">'+k.s+'</span>':'')+'</li>';
   }).join('');
-  var sg = L.slogan ? '<div class="sg">'+L.slogan+'</div>' : '';
-  var tip = L.slogan ? '這句先背起來，下面小字是解釋，忘了再往下看' : '口訣先看，下面每一段都會用到它';
+  var sg = (!taskId && L.slogan) ? '<div class="sg">'+L.slogan+'</div>' : '';
+  var tip = (!taskId && L.slogan) ? '這句先背起來，下面小字是解釋，忘了再往下看' : '這一小段先掌握這個重點，忘了再往下看';
   return '<div class="key"><div class="key-h">'+ic('key')+'記法</div>'+sg+
     '<div class="key-tip">'+tip+'</div><ul class="kc">'+rows+'</ul></div>';
 }
@@ -22929,22 +23006,26 @@ function renderProof(L){
   if(p.ps) inner += '<p class="small">'+p.ps+'</p>';
   return renderMis(ICO.ruler, p.h, inner, true);
 }
-function renderEx(L){
-  if(!L.ex) return '';
-  var body = L.ex.map(function(e){
+function renderEx(L,pick){
+  var allEx = L.ex || [];
+  var list = pick ? pick.map(function(i){ return allEx[i]; }).filter(Boolean) : allEx;
+  if(!list.length) return '';
+  var body = list.map(function(e){
     return '<div class="ex"><div class="ex-h"><b>'+e.h+'</b><span>'+e.q+'</span></div>'+
       (e.calc?'<pre class="calc">'+e.calc+'</pre>':'')+
       (e.note?'<p class="step">'+e.note+'</p>':'')+'</div>';
   }).join('');
-  return renderMis(ICO.pen,'例題：'+L.ex.length+' 題就夠', body, true);
+  return renderMis(ICO.pen,'例題：'+list.length+' 題就夠', body, true);
 }
-function renderErr(L){
-  if(!L.err) return '';
-  var body = L.err.map(function(e){
+function renderErr(L,pick){
+  var allErr = L.err || [];
+  var list = pick ? pick.map(function(i){ return allErr[i]; }).filter(Boolean) : allErr;
+  if(!list.length) return '';
+  var body = list.map(function(e){
     return '<div class="err"><div class="x"><b>✕</b><span>'+e.x+'</span></div>'+
       '<div class="o"><b>✓</b><span>'+e.o+'</span></div><div class="m">'+e.m+'</div></div>';
   }).join('');
-  return renderMis(ICO.alert,'易錯：'+L.err.length+' 個你一定會犯', body);
+  return renderMis(ICO.alert,'易錯：'+list.length+' 個你一定會犯', body);
 }
 function renderConcept(L){
   if(!L.key || !L.key.length) return '';
@@ -24165,6 +24246,66 @@ function renderBook(bi){
 }
 
 function bookIdx(name){ for(var i=0;i<BOOKS.length;i++) if(BOOKS[i].name===name) return i+1; return 1; }
+
+function renderTaskCard(card){
+  if(!card) return '';
+  var html = '<section class="tcard"><div class="tcard-h">'+card.h+'</div>';
+  (card.ps||[]).forEach(function(p){ html += '<p>'+p+'</p>'; });
+  if(card.compare){
+    html += '<div class="compare">';
+    card.compare.forEach(function(c){
+      html += '<div class="side '+(c.side||(c.h.indexOf('方程式')>=0?'eqside':'expr'))+'">'+
+        '<b>'+c.h+'</b><span>'+c.s+'</span>'+(c.eq?'<span class="eq">'+c.eq+'</span>':'')+'</div>';
+    });
+    html += '</div>';
+  }
+  if(card.eq) html += '<span class="eq">'+card.eq+'</span>';
+  if(card.note) html += '<p class="note">'+card.note+'</p>';
+  if(card.eq2) html += '<span class="eq">'+card.eq2+'</span>';
+  return html + '</section>';
+}
+function renderTaskBlock(id,L,b){
+  if(typeof b === 'string'){
+    var map = {
+      try:renderTry, slide:renderSlide, formula:renderFormula, numline:renderNumline,
+      drag:renderDrag, proof:renderProof, steps:renderSteps, concept:renderConcept,
+      tea:renderTea, do:renderDo, quiz:renderQuiz, exam:renderExam
+    };
+    return map[b] ? map[b](L,id) : '';
+  }
+  if(!b || !b.b) return '';
+  if(b.b === 'key') return renderKey(L,b.task);
+  if(b.b === 'ex') return renderEx(L,b.pick);
+  if(b.b === 'err') return renderErr(L,b.pick);
+  if(b.b === 'card') return renderTaskCard((L.cards||{})[b.card]);
+  return '';
+}
+function renderTaskShell(id,L){
+  if(!L.tasks || !L.tasks.length) return '';
+  var tabs = L.tasks.map(function(t,i){
+    return '<button class="tasktab'+(i===0?' active':'')+'" type="button" data-task-tab="'+t.id+'" '+
+      'onclick="switchLessonTask(this,\''+id+'\','+i+')">'+t.label+'</button>';
+  }).join('');
+  var panels = L.tasks.map(function(t,i){
+    var body = (t.blocks||[]).map(function(b){ return renderTaskBlock(id,L,b); }).join('');
+    return '<section class="tpanel'+(i===0?' active':'')+'" data-task-panel="'+t.id+'">'+
+      (t.goal?'<div class="taskgoal"><b>這一小節只學：</b>'+t.goal+'</div>':'')+body+'</section>';
+  }).join('');
+  return '<div class="taskwrap"><div class="tasktabs" role="tablist" aria-label="學習任務">'+tabs+'</div>'+panels+'</div>';
+}
+window.switchLessonTask = function(btn,id,idx){
+  var root = document.querySelector('[data-lesson="'+id+'"]');
+  if(!root) return;
+  var tabs = root.querySelectorAll('[data-task-tab]');
+  var panels = root.querySelectorAll('[data-task-panel]');
+  tabs.forEach(function(x){ x.classList.remove('active'); });
+  panels.forEach(function(x){ x.classList.remove('active'); });
+  btn.classList.add('active');
+  var panel = root.querySelector('[data-task-panel="'+btn.dataset.taskTab+'"]');
+  if(panel) panel.classList.add('active');
+  window.dispatchEvent(new Event('resize'));
+};
+
 function renderLesson(id){
   var L = LESSONS[id];
   if(!L){
@@ -24183,15 +24324,17 @@ function renderLesson(id){
     '<a class="right" href="#'+(next?'/L/'+next.id:'/home')+'">'+(next?'下一關 →':'回地圖 →')+
     '<small>'+(next?next.sec.name:'地圖')+'</small></a></div>';
 
-  return '<div class="wrap" data-b="'+bookIdx(L.book)+'" data-lesson="'+id+'">'+
-    '<div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ '+
-      '<a href="#/b/'+bookIdx(L.book)+'">'+L.book+'</a> ／ '+L.ch+'</div>'+
-    '<div class="lv"><span class="no">'+L.book+' ・ '+L.ch+'</span>'+
+  var crumb = '<div class="crumb"><a href="#/home">'+ic('map')+'總覽</a> ／ '+
+      '<a href="#/b/'+bookIdx(L.book)+'">'+L.book+'</a> ／ '+L.ch+'</div>';
+  var hero = '<div class="lv"><span class="no">'+L.book+' ・ '+L.ch+'</span>'+
       '<h1>'+L.name+'</h1><p>'+L.sub+'</p>'+
-      '<div class="st"><span class="sv">'+starStr(stars[id]||0)+'</span>　過關拿星</div></div>'+
+      '<div class="st"><span class="sv">'+starStr(stars[id]||0)+'</span>　過關拿星</div></div>';
+  var body = L.tasks ? renderTaskShell(id,L) :
     renderKey(L)+renderTry(L,id)+renderSlide(L,id)+renderFormula(L)+renderNumline(L,id)+renderDrag(L,id)+
     renderProof(L)+renderSteps(L,id)+renderConcept(L)+
-    renderEx(L)+renderErr(L)+renderTea(L)+renderDo(L,id)+renderQuiz(L,id)+renderExam(L,id)+pager+'</div>';
+    renderEx(L)+renderErr(L)+renderTea(L)+renderDo(L,id)+renderQuiz(L,id)+renderExam(L,id);
+  return '<div class="wrap" data-b="'+bookIdx(L.book)+'" data-lesson="'+id+'">'+
+    crumb+hero+body+pager+'</div>';
 }
 
 /* ---------- 互動 ---------- */
@@ -25784,8 +25927,8 @@ function _route(){
     app.innerHTML = renderLesson(id);
     var root = app.querySelector('[data-lesson]');
     if(root){
-      var quiz = root.querySelector('[data-quiz]');
-      if(quiz) bindQuiz(quiz, id);
+      var quizzes = root.querySelectorAll('[data-quiz]');
+      quizzes.forEach(function(quiz){ bindQuiz(quiz, id); });
       bindSlide(id);
       if(document.querySelector('[data-nla]')) bindNumline(root, id);
       if(document.querySelector('[data-drag]')) bindDrag(root, id);
