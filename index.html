@@ -1537,6 +1537,39 @@ html{
   .wrap table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 </style>
+<style id="BATCH30_FORMULA_DOCK_FIX">
+:root{--dock-h:76px;}
+.fcard{background:linear-gradient(180deg,#fffdf6,#fff);border:2px solid #E6D5B6;border-radius:18px;
+  padding:.9rem .9rem .95rem;margin:.85rem 0;box-shadow:0 5px 16px rgba(122,90,21,.10)}
+.fcard-h{font-size:.95rem;font-weight:900;color:#2F5A2C;line-height:1.5;margin-bottom:.35rem}
+.fcard p{font-size:.82rem;line-height:1.75;color:#6B5844;margin:.35rem 0}
+.feq{display:flex;justify-content:center;align-items:center;padding:.72rem .45rem;margin:.55rem 0;
+  background:#F4FBF1;border:1.5px dashed #9ED391;border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.feq .frac{display:inline-flex;flex-direction:column;align-items:center;min-width:max-content;
+  font-weight:900;color:#244D22;font-size:clamp(1.02rem,4.8vw,1.28rem);line-height:1.35}
+.feq .num{padding:0 .55rem .22rem;white-space:nowrap}
+.feq .den{border-top:2.4px solid #244D22;padding:.22rem .7rem 0;white-space:nowrap}
+.fdisc{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:.45rem;margin:.55rem 0}
+.fd{border:1.5px solid #DCC9AC;background:#FFF9EA;border-radius:13px;padding:.55rem .62rem;min-width:0}
+.fd b{display:block;color:#8A5C10;font-size:.92rem;line-height:1.45}
+.fd span{display:block;margin-top:.12rem;color:#6B5844;font-size:.76rem;font-weight:800;line-height:1.55}
+.fwarn{margin-top:.55rem;border-radius:13px;padding:.62rem .7rem;background:#FFF1E8;border:1.5px solid #FFC4A8;
+  color:#8A3F22;font-size:.8rem;font-weight:900;line-height:1.7}
+.fwarn small{display:block;margin-top:.18rem;color:#9A6A55;font-weight:800}
+@media(max-width:899px){
+  body:not(.examing):not(.tview) .wrap{
+    padding-bottom:calc(var(--dock-h,76px) + 30px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  .slidebox{padding:.72rem .68rem}
+  .slidebox .sb-out{font-size:clamp(.84rem,4.05vw,.96rem)}
+  .slidebox .sb-tip{font-size:clamp(.74rem,3.65vw,.82rem)}
+  .fcard{padding:.78rem .72rem .84rem}
+  .fcard-h{font-size:clamp(.9rem,4.35vw,.98rem)}
+  .fcard p{font-size:clamp(.78rem,3.85vw,.86rem)}
+  .fdisc{grid-template-columns:1fr}
+  .feq{justify-content:flex-start}
+}
+</style>
 </head>
 <body>
 
@@ -1548,6 +1581,21 @@ html{
 
 <main id="app"></main>
 <nav class="tabbar"><div class="tabbar-in" id="tabbar"></div></nav>
+<script>
+(function(){
+  var bar=document.querySelector('.tabbar');
+  function syncDock(){
+    if(!bar) return;
+    var h=bar.offsetHeight||76;
+    document.documentElement.style.setProperty('--dock-h',h+'px');
+  }
+  window.addEventListener('resize',syncDock);
+  window.addEventListener('orientationchange',function(){setTimeout(syncDock,250);});
+  window.addEventListener('load',function(){syncDock();setTimeout(syncDock,300);});
+  if(window.ResizeObserver&&bar){new ResizeObserver(syncDock).observe(bar);}
+  setTimeout(syncDock,120);
+})();
+</script>
 
 <script>
 var LGICO = (document.querySelector('.logo .lg-ico')||{}).src || '';
@@ -11571,18 +11619,31 @@ D['3-4-2'] = {
   key:[
     {t:'配方法在幹嘛：把 x² + 6x 補成一塊正方形', s:'x² 是一塊邊長 x 的正方形，6x 是旁邊兩條 3x 的長條，缺的角剛好 3×3 = 9。'},
     {t:'補了 9 就多給了 9，要當場扣回來', s:'x² + 6x = (x+3)² − 9。加 9 是為了湊成正方形，減 9 才跟原本一樣大。'},
-    {t:'砍完要平方，不是乘以 2', s:'6 砍半是 3，再 3² = 9；換成 8x 就補 4² = 16。'},
+    {t:'砍完要平方，不是乘以 2', s:'6 砍半是 3，再 3² = 9；換成 8x 就補 4² = 16。但這個動作要在 x² 係數是 1 時才能直接用。'},
     {t:'公式解：x = (−b ± √(b²−4ac)) / 2a', s:'背不起來就先配方，答案一樣。'},
     {t:'已知根時，先代回；已知兩根時，可寫回括號', s:'不要看到方程式就只會配方。根的任務是讓等號成立，所以可以代回求係數，也可以由兩根重建方程式。'},
     {t:'根與係數：兩根 r₁、r₂ 的和與積可直接寫回', s:'r₁+r₂ = −b/a、r₁r₂ = c/a；首項係數為 1 時，x² − (r₁+r₂)x + r₁r₂ = 0，本質和 (x−r₁)(x−r₂)=0 一樣。'}
   ],
+  formula:{
+    title:'公式解：配方配不動時，直接代公式',
+    intro:'先整理成 ax² + bx + c = 0，而且 a ≠ 0；a、b、c 要連同前面的正負號一起代入。',
+    num:'−b ± √(b²−4ac)',
+    den:'2a',
+    disc:[
+      {s:'D = b²−4ac > 0', t:'兩個相異實根'},
+      {s:'D = b²−4ac = 0', t:'一個重根'},
+      {s:'D = b²−4ac < 0', t:'沒有實數解'}
+    ],
+    warn:'「一次項係數砍半再平方」只適用 x² 係數為 1。若 x² 係數不是 1，先把方程式兩邊同除以那個係數；例如 2x²+6x−8=0 先除以 2。'
+  },
   steps:{title:'配方解 x² + 6x − 7 = 0',
     list:['移常數：x² + 6x = 7','加 (6/2)² = 9：x² + 6x + 9 = 16',
           '左邊寫成平方：(x+3)² = 16','兩邊開根號：x + 3 = ±4',
           'x = 1 或 x = −7','驗算：1 + 6 − 7 = 0 ✓']},
   proof:{h:'為什麼加「一半的平方」就變完全平方',
     p:['(x+k)² = x² + 2kx + k²。要讓它對上 x² + bx，就需要 2k = b。',
-       '所以 k = b/2，要補的常數就是 k² = (b/2)²。'],
+       '所以 k = b/2，要補的常數就是 k² = (b/2)²。',
+       '這個 b/2 的配方動作，預設 x² 的係數是 1；若係數不是 1，先把整個方程式除以 x² 的係數。'],
     f:'x² + bx = (x + b/2)² − (b/2)²',
     ps:'口訣：加一半的平方，補完要減回去。'},
   ex:[
@@ -22788,6 +22849,20 @@ function renderTry(L,id){
       '<p class="tryit-a">'+t.a+'</p><p>'+t.note+'</p>'+
     '</div></div></div></div>';
 }
+function renderFormula(L){
+  if(!L.formula) return '';
+  var f=L.formula;
+  var cards=(f.disc||[]).map(function(d){
+    return '<div class="fd"><b>'+d.s+'</b><span>'+d.t+'</span></div>';
+  }).join('');
+  return '<section class="fcard">'+
+    '<div class="fcard-h">'+f.title+'</div>'+
+    '<p>'+f.intro+'</p>'+
+    '<div class="feq"><span class="frac"><span class="num">'+f.num+'</span><span class="den">'+f.den+'</span></span></div>'+
+    '<div class="fdisc">'+cards+'</div>'+
+    '<div class="fwarn">⚠️ '+f.warn+'</div>'+
+  '</section>';
+}
 function renderSteps(L,id){
   if(!L.steps) return '';
   var s = L.steps;
@@ -22938,11 +23013,11 @@ function renderQuiz(L,id){
 /* ---------- 互動滑桿（三節） ---------- */
 function renderSlide(L, id){
   if(id === '3-4-2'){
-    return '<div class="slidebox" data-slide="fill"><h4>'+ic('flask')+'拉滑桿：補角到底多大</h4>'+
+    return '<div class="slidebox" data-slide="fill"><h4>'+ic('flask')+'拉滑桿：補的正方形有多大</h4>'+
       '<svg class="sb-svg" viewBox="0 0 300 200" id="fillSvg"></svg>'+
       '<input type="range" id="fillB" min="2" max="12" step="2" value="6" aria-label="一次項係數">'+
       '<div class="sb-out" id="fillOut"></div>'+
-      '<div class="sb-tip">那個數字砍一半，就是右下角那塊的邊長；補上它才變成完整正方形，補了要記得減回去。</div></div>';
+      '<div class="sb-tip">那個數字砍一半，就是右下角那塊的邊長；補上它才變成完整正方形，補了要記得減回去。注意：x² 係數是 1 才能直接砍半；若是 2x²，先整條除以 2。</div></div>';
   }
   if(id === '6-1-1'){
     return '<div class="slidebox" data-slide="para"><h4>'+ic('flask')+'拉滑桿：a 改變，開口怎麼變</h4>'+
@@ -24114,7 +24189,7 @@ function renderLesson(id){
     '<div class="lv"><span class="no">'+L.book+' ・ '+L.ch+'</span>'+
       '<h1>'+L.name+'</h1><p>'+L.sub+'</p>'+
       '<div class="st"><span class="sv">'+starStr(stars[id]||0)+'</span>　過關拿星</div></div>'+
-    renderKey(L)+renderTry(L,id)+renderSlide(L,id)+renderNumline(L,id)+renderDrag(L,id)+
+    renderKey(L)+renderTry(L,id)+renderSlide(L,id)+renderFormula(L)+renderNumline(L,id)+renderDrag(L,id)+
     renderProof(L)+renderSteps(L,id)+renderConcept(L)+
     renderEx(L)+renderErr(L)+renderTea(L)+renderDo(L,id)+renderQuiz(L,id)+renderExam(L,id)+pager+'</div>';
 }
