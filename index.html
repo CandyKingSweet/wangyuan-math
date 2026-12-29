@@ -25275,7 +25275,7 @@ function bindTaskChecks(root){
         btn.classList.add('bad');
         setTimeout(function(){ btn.classList.remove('bad'); }, 320);
         fb.className = 'tfb no';
-        fb.textContent = '再想一下，先檢查正負號、係數和等號兩邊是不是一起動。';
+        fb.textContent = '再想一下，對照上面的說明與例子，選一個最符合的。';
         if(window.sfx) sfx('no');
       }
     });
@@ -25565,29 +25565,31 @@ function bindQuiz(root, id){
   qs.forEach(function(q){
     var ai = parseInt(q.dataset.a,10);
     var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var correctBtn = q.querySelector('.opt[data-i="'+ai+'"]') || opts[ai];
     var hb = q.querySelector('.hintbtn'), ht = q.querySelector('.hinttxt');
     if(hb) hb.addEventListener('click', function(){
       var lv = Math.min(3, (parseInt(hb.dataset.lv,10)||0) + 1);
       hb.dataset.lv = lv;
-      ht.innerHTML = hintText(L, lv, opts[ai].textContent);
+      ht.innerHTML = hintText(L, lv, correctBtn.textContent);
       ht.classList.add('show');
       if(lv >= 3){ q.dataset.cheat = '1'; hb.textContent = '已看答案，這題不計連續'; }
       else hb.textContent = '再看一層提示（' + lv + '/3）';
       sfx('tap');
     });
-    opts.forEach(function(btn,i){
+    opts.forEach(function(btn){
       btn.addEventListener('click', function(){
         if(q.classList.contains('qdone')) return;
         q.classList.add('qdone');
         var cheated = q.dataset.cheat === '1';
-        if(i === ai){
+        var chosen = parseInt(btn.dataset.i,10);
+        if(chosen === ai){
           btn.classList.add('ok'); right++;
           if(cheated){ sfx('ok'); } else { bumpProg(id, true); sfx('ok'); }
           logAns(id, true);
         } else {
-          btn.classList.add('no'); opts[ai].classList.add('ok'); sfx('no');
+          btn.classList.add('no'); correctBtn.classList.add('ok'); sfx('no');
           bumpProg(id, false);
-          logAns(id, false, (q.querySelector('.qh').textContent||'').replace(/^Q1?[0-9]*\s*/, ''), opts[ai].textContent);
+          logAns(id, false, (q.querySelector('.qh').textContent||'').replace(/^Q1?[0-9]*\s*/, ''), correctBtn.textContent);
         }
         var mz = root.querySelector('.mastery');
         if(mz) mz.outerHTML = masteryHtml(id);
