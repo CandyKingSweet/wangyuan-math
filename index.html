@@ -11699,6 +11699,7 @@ D['3-4-1'] = {
 /* BATCH44_ROOT_RELATION_DRILLS */
 /* BATCH45_DISCRIMINANT_INTEGER_DRILLS */
 /* BATCH46_PROGRESS_ROOT_RELATION_PARAM */
+/* BATCH47_TASK_TAB_PERSIST */
 D['3-4-2'] = {
   book:'第 3 冊', ch:'第 4 章 一元二次方程式',
   name:'配方法與公式解', sub:'分解不出來，就把它配成完全平方',
@@ -24713,15 +24714,34 @@ function renderTaskBlock(id,L,b){
   if(b.b === 'checks') return renderTaskChecks(id,L,b.task);
   return '';
 }
+var TASKTABKEY = 'wangyuan-task-tab-v1';
+var taskTabStore = {};
+try { taskTabStore = JSON.parse(localStorage.getItem(TASKTABKEY) || '{}') || {}; } catch(e){ taskTabStore = {}; }
+function savedTaskIndex(id,L){
+  if(!L || !L.tasks || !L.tasks.length) return 0;
+  var saved = taskTabStore[id];
+  if(saved){
+    for(var i=0;i<L.tasks.length;i++){
+      if(L.tasks[i].id === saved) return i;
+    }
+  }
+  return 0;
+}
+function saveTaskTab(id,taskId){
+  if(!id || !taskId) return;
+  taskTabStore[id] = taskId;
+  try { localStorage.setItem(TASKTABKEY, JSON.stringify(taskTabStore)); } catch(e){}
+}
 function renderTaskShell(id,L){
   if(!L.tasks || !L.tasks.length) return '';
+  var initial = savedTaskIndex(id,L);
   var tabs = L.tasks.map(function(t,i){
-    return '<button class="tasktab'+(i===0?' active':'')+'" type="button" data-task-tab="'+t.id+'" '+
+    return '<button class="tasktab'+(i===initial?' active':'')+'" type="button" data-task-tab="'+t.id+'" '+
       'onclick="switchLessonTask(this,\''+id+'\','+i+')">'+t.label+'</button>';
   }).join('');
   var panels = L.tasks.map(function(t,i){
     var body = (t.blocks||[]).map(function(b){ return renderTaskBlock(id,L,b); }).join('');
-    return '<section class="tpanel'+(i===0?' active':'')+'" data-task-panel="'+t.id+'">'+
+    return '<section class="tpanel'+(i===initial?' active':'')+'" data-task-panel="'+t.id+'">'+
       (t.goal?'<div class="taskgoal"><b>這一小節只學：</b>'+t.goal+'</div>':'')+body+'</section>';
   }).join('');
   return '<div class="taskwrap"><div class="tasktabs" role="tablist" aria-label="學習任務">'+tabs+'</div>'+panels+'</div>';
@@ -24736,6 +24756,7 @@ window.switchLessonTask = function(btn,id,idx){
   btn.classList.add('active');
   var panel = root.querySelector('[data-task-panel="'+btn.dataset.taskTab+'"]');
   if(panel) panel.classList.add('active');
+  saveTaskTab(id, btn.dataset.taskTab);
   window.dispatchEvent(new Event('resize'));
 };
 
