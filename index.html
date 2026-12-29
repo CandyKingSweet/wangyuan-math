@@ -11700,6 +11700,7 @@ D['3-4-1'] = {
 /* BATCH45_DISCRIMINANT_INTEGER_DRILLS */
 /* BATCH46_PROGRESS_ROOT_RELATION_PARAM */
 /* BATCH47_TASK_TAB_PERSIST */
+/* BATCH48_TASK_CHECKS_PERSIST */
 D['3-4-2'] = {
   book:'第 3 冊', ch:'第 4 章 一元二次方程式',
   name:'配方法與公式解', sub:'分解不出來，就把它配成完全平方',
@@ -24715,8 +24716,11 @@ function renderTaskBlock(id,L,b){
   return '';
 }
 var TASKTABKEY = 'wangyuan-task-tab-v1';
+var TASKDONEKEY = 'wangyuan-task-checks-v1';
 var taskTabStore = {};
+var taskDoneStore = {};
 try { taskTabStore = JSON.parse(localStorage.getItem(TASKTABKEY) || '{}') || {}; } catch(e){ taskTabStore = {}; }
+try { taskDoneStore = JSON.parse(localStorage.getItem(TASKDONEKEY) || '{}') || {}; } catch(e){ taskDoneStore = {}; }
 function savedTaskIndex(id,L){
   if(!L || !L.tasks || !L.tasks.length) return 0;
   var saved = taskTabStore[id];
@@ -24731,6 +24735,54 @@ function saveTaskTab(id,taskId){
   if(!id || !taskId) return;
   taskTabStore[id] = taskId;
   try { localStorage.setItem(TASKTABKEY, JSON.stringify(taskTabStore)); } catch(e){}
+}
+function savedTaskCheckMap(id,taskId){
+  var lessonMap = taskDoneStore[id];
+  if(!lessonMap || typeof lessonMap !== 'object') return {};
+  var taskMap = lessonMap[taskId];
+  if(!taskMap || typeof taskMap !== 'object' || Array.isArray(taskMap)) return {};
+  return taskMap;
+}
+function saveTaskCheckDone(id,taskId,qi,answerIndex){
+  if(!id || !taskId || !isFinite(qi) || !isFinite(answerIndex)) return;
+  if(!taskDoneStore[id] || typeof taskDoneStore[id] !== 'object') taskDoneStore[id] = {};
+  if(!taskDoneStore[id][taskId] || typeof taskDoneStore[id][taskId] !== 'object') taskDoneStore[id][taskId] = {};
+  taskDoneStore[id][taskId][qi] = answerIndex;
+  try { localStorage.setItem(TASKDONEKEY, JSON.stringify(taskDoneStore)); } catch(e){}
+}
+function applyTaskQuestionDone(q, withSound){
+  if(!q || q.dataset.done === '1') return;
+  var correct = parseInt(q.dataset.a,10);
+  var why = q.querySelector('.twhy');
+  var fb = q.querySelector('.tfb');
+  q.dataset.done = '1';
+  q.querySelectorAll('.topt').forEach(function(b){
+    b.disabled = true;
+    if(parseInt(b.dataset.i,10) === correct) b.classList.add('ok');
+  });
+  if(fb){
+    fb.className = 'tfb ok';
+    fb.textContent = '對！' + (why ? why.textContent : '');
+  }
+  if(withSound && window.sfx) sfx('ok');
+}
+function restoreTaskChecks(id,L,root){
+  if(!id || !L || !root) return;
+  root.querySelectorAll('[data-task-checks]').forEach(function(box){
+    var taskId = box.dataset.taskChecks;
+    var list = (L.checks || {})[taskId] || [];
+    var saved = savedTaskCheckMap(id,taskId);
+    var qs = box.querySelectorAll('.tq');
+    qs.forEach(function(q,qi){
+      var expected = list[qi] ? list[qi].a : parseInt(q.dataset.a,10);
+      if(Object.prototype.hasOwnProperty.call(saved, qi) && parseInt(saved[qi],10) === expected){
+        applyTaskQuestionDone(q,false);
+      }
+    });
+    if(qs.length && box.querySelectorAll('.tq[data-done="1"]').length === qs.length){
+      box.classList.add('complete');
+    }
+  });
 }
 function renderTaskShell(id,L){
   if(!L.tasks || !L.tasks.length) return '';
@@ -24772,7 +24824,7 @@ function renderTaskChecks(id,L,taskId){
     var opts = ord.map(function(oi){
       return '<button type="button" class="topt" data-i="'+oi+'">'+q.o[oi]+'</button>';
     }).join('');
-    return '<div class="tq" data-a="'+q.a+'" data-done="0">'+
+    return '<div class="tq" data-a="'+q.a+'" data-qi="'+qi+'" data-done="0">'+
       '<div class="tq-q">'+(qi+1)+'. '+q.q+'</div>'+
       '<div class="topts">'+opts+'</div>'+
       '<div class="twhy">'+q.why+'</div>'+
@@ -24780,11 +24832,14 @@ function renderTaskChecks(id,L,taskId){
   }).join('');
   return '<section class="tcheck" data-task-checks="'+taskId+'">'+
     '<div class="tcheck-h">🎯 任務小練習</div>'+
-    '<p class="tcheck-tip">先選答案；答錯可以重選，全部答對後這個任務才算過關。</p>'+
+    '<p class="tcheck-tip">先選答案；答錯可以重選，全部答對後這個任務才算過關。答對的題目會記在這台瀏覽器。</p>'+
     qs + '<div class="tdone">✓ 這一小節的基本動作過關了，可以進下一個分頁。</div></section>';
 }
 function bindTaskChecks(root){
   if(!root) return;
+  var lessonId = root.getAttribute('data-lesson') || '';
+  var lesson = lessonId ? LESSONS[lessonId] : null;
+  restoreTaskChecks(lessonId, lesson, root);
   root.querySelectorAll('[data-task-checks]').forEach(function(box){
     box.addEventListener('click', function(e){
       var btn = e.target.closest ? e.target.closest('.topt') : null;
@@ -24792,18 +24847,11 @@ function bindTaskChecks(root){
       var q = btn.closest('.tq');
       if(!q || q.dataset.done === '1') return;
       var fb = q.querySelector('.tfb');
-      var why = q.querySelector('.twhy');
       var correct = parseInt(q.dataset.a,10);
       var picked = parseInt(btn.dataset.i,10);
       if(picked === correct){
-        q.dataset.done = '1';
-        q.querySelectorAll('.topt').forEach(function(b){
-          b.disabled = true;
-          if(parseInt(b.dataset.i,10) === correct) b.classList.add('ok');
-        });
-        fb.className = 'tfb ok';
-        fb.textContent = '對！' + (why ? why.textContent : '');
-        if(window.sfx) sfx('ok');
+        applyTaskQuestionDone(q,true);
+        saveTaskCheckDone(lessonId, box.dataset.taskChecks, parseInt(q.dataset.qi,10), correct);
         var all = box.querySelectorAll('.tq');
         var done = box.querySelectorAll('.tq[data-done="1"]');
         if(all.length === done.length) box.classList.add('complete');
