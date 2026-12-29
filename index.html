@@ -1576,9 +1576,15 @@ html{
   scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .tasktab{flex:0 0 auto;min-height:44px;border:2px solid #E6D5B6;background:#FFFDF6;color:#7A5A15;
   border-radius:999px;padding:.52rem .82rem;font-size:.82rem;font-weight:900;line-height:1.25;
-  white-space:nowrap;cursor:pointer}
+  white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:.34rem}
 .tasktab.active{background:#4C8748;border-color:#3A6B38;color:#fff;
   box-shadow:0 5px 13px rgba(58,107,56,.22)}
+.tasktab.is-done:not(.active){border-color:#8DBB83;background:#F0FAEA;color:#2F6B2C}
+.tasktab-badge{display:none;min-width:1.42em;padding:.08rem .34rem;border-radius:999px;
+  background:#F1E4C8;color:#7A5A15;font-size:.72em;font-weight:900;line-height:1.35;text-align:center}
+.tasktab-badge.show{display:inline-block}
+.tasktab.is-done .tasktab-badge{background:#3A6B38;color:#fff}
+.tasktab.active .tasktab-badge{background:rgba(255,255,255,.22);color:#fff}
 .taskgoal{border:1.5px solid #D8E8CF;background:#F3FAEF;border-radius:15px;padding:.68rem .78rem;
   margin:.08rem 0 .75rem;color:#315C2F;font-size:.82rem;font-weight:800;line-height:1.65}
 .taskgoal b{color:#244D22}
@@ -11701,6 +11707,7 @@ D['3-4-1'] = {
 /* BATCH46_PROGRESS_ROOT_RELATION_PARAM */
 /* BATCH47_TASK_TAB_PERSIST */
 /* BATCH48_TASK_CHECKS_PERSIST */
+/* BATCH49_TASK_TAB_PROGRESS */
 D['3-4-2'] = {
   book:'第 3 冊', ch:'第 4 章 一元二次方程式',
   name:'配方法與公式解', sub:'分解不出來，就把它配成完全平方',
@@ -24766,6 +24773,27 @@ function applyTaskQuestionDone(q, withSound){
   }
   if(withSound && window.sfx) sfx('ok');
 }
+function updateTaskTabProgress(root,taskId,doneCount,totalCount){
+  if(!root || !taskId) return;
+  var tab = root.querySelector('[data-task-tab="'+String(taskId).replace(/"/g,'\\"')+'"]');
+  if(!tab) return;
+  var badge = tab.querySelector('.tasktab-badge');
+  if(!badge) return;
+  tab.classList.remove('is-done','is-part');
+  badge.classList.remove('show');
+  badge.textContent = '';
+  if(!totalCount || doneCount <= 0) return;
+  badge.classList.add('show');
+  if(doneCount >= totalCount){
+    tab.classList.add('is-done');
+    badge.textContent = '✓';
+    badge.setAttribute('aria-label','任務練習已完成');
+  }else{
+    tab.classList.add('is-part');
+    badge.textContent = doneCount + '/' + totalCount;
+    badge.setAttribute('aria-label','已完成 ' + doneCount + ' 題，共 ' + totalCount + ' 題');
+  }
+}
 function restoreTaskChecks(id,L,root){
   if(!id || !L || !root) return;
   root.querySelectorAll('[data-task-checks]').forEach(function(box){
@@ -24779,9 +24807,11 @@ function restoreTaskChecks(id,L,root){
         applyTaskQuestionDone(q,false);
       }
     });
-    if(qs.length && box.querySelectorAll('.tq[data-done="1"]').length === qs.length){
+    var doneCount = box.querySelectorAll('.tq[data-done="1"]').length;
+    if(qs.length && doneCount === qs.length){
       box.classList.add('complete');
     }
+    updateTaskTabProgress(root,taskId,doneCount,qs.length);
   });
 }
 function renderTaskShell(id,L){
@@ -24789,7 +24819,9 @@ function renderTaskShell(id,L){
   var initial = savedTaskIndex(id,L);
   var tabs = L.tasks.map(function(t,i){
     return '<button class="tasktab'+(i===initial?' active':'')+'" type="button" data-task-tab="'+t.id+'" '+
-      'onclick="switchLessonTask(this,\''+id+'\','+i+')">'+t.label+'</button>';
+      'onclick="switchLessonTask(this,\''+id+'\','+i+')">'+
+      '<span class="tasktab-label">'+t.label+'</span>'+
+      '<span class="tasktab-badge" aria-live="polite"></span></button>';
   }).join('');
   var panels = L.tasks.map(function(t,i){
     var body = (t.blocks||[]).map(function(b){ return renderTaskBlock(id,L,b); }).join('');
@@ -24855,6 +24887,7 @@ function bindTaskChecks(root){
         var all = box.querySelectorAll('.tq');
         var done = box.querySelectorAll('.tq[data-done="1"]');
         if(all.length === done.length) box.classList.add('complete');
+        updateTaskTabProgress(root, box.dataset.taskChecks, done.length, all.length);
       }else{
         btn.classList.add('bad');
         setTimeout(function(){ btn.classList.remove('bad'); }, 320);
