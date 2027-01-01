@@ -29420,6 +29420,7 @@ D['5-3-1'] = {
 /* BATCH116_TASKIZE_5_3_2_REGULAR_POLYGON_CENTERS */
 /* BATCH117_TASKIZE_5_3_2_POLYGON_CIRCUMCIRCLE */
 /* BATCH118_TASKIZE_5_3_2_PERP_MEDIANS */
+/* BATCH119_TASKIZE_5_3_2_MIDLINE_CENTROID */
 D['5-3-2'] = {
   book:'第 5 冊', ch:'第 3 章 推理證明與三角形的心',
   name:'三角形的心', sub:'三條線交一點，就是心',
@@ -30091,9 +30092,46 @@ D['5-3-2'] = {
       ]
     },
     {
+      "id": "midlineCentroidRatios",
+      "label": "19 中點線遇重心",
+      "goal": "看中點連線和中線的交點，分清中點與重心的位置，求 GH:AD 與△EFG 的面積比。",
+      "blocks": [
+        {
+          "b": "key",
+          "task": "midlineCentroidRatios"
+        },
+        {
+          "b": "card",
+          "card": "midlineCentroidRatiosSOP"
+        },
+        {
+          "b": "ex",
+          "pick": [
+            72,
+            73,
+            74,
+            75
+          ]
+        },
+        {
+          "b": "err",
+          "pick": [
+            72,
+            73,
+            74,
+            75
+          ]
+        },
+        {
+          "b": "checks",
+          "task": "midlineCentroidRatios"
+        }
+      ]
+    },
+    {
       "id": "mixed",
-      "label": "19 闖關混合練習",
-      "goal": "外心、內心、重心、正多邊形、多邊形外接圓，以及等腰垂直中線都走過後，在這裡做舊選擇題與出考題；中點連線比例、中線長綜合或直角外切梯形再拆成後續任務。",
+      "label": "20 闖關混合練習",
+      "goal": "外心、內心、重心、正多邊形、多邊形外接圓、等腰垂直中線，以及中點連線重心比例都走過後，在這裡做舊選擇題與出考題；中線長綜合或直角外切梯形再拆成後續任務。",
       "blocks": [
         "quiz",
         "exam",
@@ -30603,6 +30641,34 @@ D['5-3-2'] = {
         "面積用 BC×h÷2；BD、CE 長度用距離公式，底邊中線 AD 長就是 h。"
       ],
       "note": "這裡的 D、E 標示依常見座標推導互換不影響結果；重點是哪一個點是哪一邊的中點，以及中線連到哪個頂點。"
+    },
+    "midlineCentroidRatiosSOP": {
+      "h": "先標兩個點：中點交點 H，重心 G",
+      "ps": [
+        "E、F 是兩邊中點時，EF 是中點連線；它和中線 AD 的交點 H，會把 AD 分成一半。重心 G 則是從 A 走 2/3 條 AD。"
+      ],
+      "compare": [
+        {
+          "h": "H 是中點線交出來的",
+          "s": "EF∥BC，所以在三角形 ABD 或 ACD 中，H 是 AD 中點，AH＝HD＝AD/2。"
+        },
+        {
+          "h": "G 是三條中線交點",
+          "s": "重心把每條中線分成 2:1，所以 AG＝2AD/3、GD＝AD/3。"
+        },
+        {
+          "h": "面積要看 G 到 EF 的高",
+          "s": "EF 在離 A 一半高的位置，G 在離 A 2/3 高的位置；G 到 EF 的距離是總高的 1/6，不是 G 到 BC 的 h/3。"
+        }
+      ],
+      "steps": [
+        "確認 E、F 是中點，所以 EF∥BC 且 EF＝BC/2。",
+        "EF 交 AD 於 H（兆銓記為 P），由平行關係得 H 是 AD 中點。",
+        "寫出 AH＝AD/2、AG＝2AD/3，兩者相減得 GH＝AD/6。",
+        "算△EFG 面積時，以 EF 為底，G 到 EF 的高為 h/2−h/3＝h/6。",
+        "和△ABC 的 BC、h 比較，得到面積比 1:12。"
+      ],
+      "note": "H 和 P 是不同講義對同一個交點的記號；先看圖確認它在 EF 與 AD 上，不要被代號綁住。"
     }
   },
   checks: {
@@ -31361,6 +31427,48 @@ D['5-3-2'] = {
         "a": 0,
         "why": "BD＝CE＝√[(3√2/2)²＋(3√2/2)²]＝3，AD＝h＝3√2，所以總和為 3＋3＋3√2＝6＋3√2。"
       }
+    ],
+    "midlineCentroidRatios": [
+      {
+        "q": "△ABC 中，AD 是中線，E、F 為中點，EF 交 AD 於 H，G 為重心。則 GH:AD 為何？",
+        "o": [
+          "1:6",
+          "1:3",
+          "1:2"
+        ],
+        "a": 0,
+        "why": "AH＝AD/2，AG＝2AD/3，所以 GH＝2AD/3−AD/2＝AD/6。"
+      },
+      {
+        "q": "延續上題，若 AD＝24，則 GH 長多少？",
+        "o": [
+          "4",
+          "8",
+          "12"
+        ],
+        "a": 0,
+        "why": "GH＝AD/6＝24÷6＝4。"
+      },
+      {
+        "q": "G 為重心，E、F 為兩邊中點。△EFG 面積:△ABC 面積為何？",
+        "o": [
+          "1:12",
+          "1:6",
+          "1:4"
+        ],
+        "a": 0,
+        "why": "EF＝BC/2，G 到 EF 的高是 h/6，所以面積比為 (1/2)×(1/2)×(1/6)＝1/12。"
+      },
+      {
+        "q": "若△ABC 面積是 72，則△EFG 面積是多少？",
+        "o": [
+          "6",
+          "12",
+          "18"
+        ],
+        "a": 0,
+        "why": "△EFG 是△ABC 的 1/12，所以 72÷12＝6。"
+      }
     ]
   },
   key: [
@@ -31813,6 +31921,31 @@ D['5-3-2'] = {
       "task": "isoscelesPerpendicularMedians",
       "t": "中線總和是三條全加",
       "s": "BD、CE 各用距離公式，底邊中線 AD＝h；不要只算重心到頂點的長段。"
+    },
+    {
+      "task": "midlineCentroidRatios",
+      "t": "中點連線先平行第三邊",
+      "s": "E、F 是中點時，EF∥BC，而且 EF＝BC/2。"
+    },
+    {
+      "task": "midlineCentroidRatios",
+      "t": "EF 碰到 AD 的地方是 AD 中點",
+      "s": "這個交點在進度班記 H、兆銓記 P；AH＝HD＝AD/2。"
+    },
+    {
+      "task": "midlineCentroidRatios",
+      "t": "重心從頂點算 2/3",
+      "s": "AG:GD＝2:1，所以 AG＝2AD/3、GD＝AD/3。"
+    },
+    {
+      "task": "midlineCentroidRatios",
+      "t": "兩個位置相減才是 GH",
+      "s": "GH＝AG−AH＝2/3−1/2＝1/6 條 AD。"
+    },
+    {
+      "task": "midlineCentroidRatios",
+      "t": "EFG 的高是到 EF 的距離",
+      "s": "EF 在 h/2 高處，G 在 h/3 高處（從 BC 算），兩層距離是 h/6。"
     }
   ],
   try:{q:'重心把中線分成兩段，長的是短的幾倍？', btn:'我算完了 →',
@@ -32255,6 +32388,30 @@ D['5-3-2'] = {
       "q": "延續例 70，求 AD＋BD＋CE，即三中線長的總和。",
       "calc": "底邊中線 AD 就是高：\nAD＝h＝3√2。\nD 是 AC 中點，\nBD 的水平差是 3√2/2，\n鉛直差也是 3√2/2。\nBD\n＝√[(3√2/2)²＋(3√2/2)²]\n＝√(9/2＋9/2)\n＝3。\n等腰對稱，CE＝3。\n所以 AD＋BD＋CE\n＝3√2＋3＋3\n＝6＋3√2。",
       "note": "改寫自兆銓九上 3-2「三心」PDF_PAGE 70、TXT 第 3305～3307 行演練 31(2)；解答見 PDF_PAGE 71、TXT 第 3363 行：6＋3√2。"
+    },
+    {
+      "h": "例 72（自編座標暖身：把 H 和 G 標出來）",
+      "q": "設 A(0,6)、B(−4,0)、C(4,0)，D 是 BC 中點，E、F 分別是 AC、AB 中點，EF 交 AD 於 H，G 是重心。求 H、G 座標與 GH:AD。",
+      "calc": "D＝(0,0)。\nE＝(2,3)、F＝(−2,3)，\n所以 EF 是 y＝3。\nAD 是 x＝0，\n故 H＝(0,3)。\n重心 G 的 y 座標\n＝(6＋0＋0)÷3＝2，\n所以 G＝(0,2)。\nAD＝6，GH＝3−2＝1。\nGH:AD＝1:6。",
+      "note": "本題為本波自編座標暖身，用整數座標先呈現 H 是中點、G 在 H 下方，再進入一般比例證明。"
+    },
+    {
+      "h": "例 73（進度班精采範例 35：GH:AD）",
+      "q": "△ABC 中，AD、BE、CF 三中線交於 G，連接 EF，交 AD 於 H。求 GH:AD。",
+      "calc": "E、F 是中點，\n所以 EF 是中點連線，EF∥BC。\n在△ABD 中，\nF 是 AB 中點，且 FH∥BD，\n所以 H 是 AD 中點，\nAH＝AD/2。\nG 是重心，\nAG:GD＝2:1，\n所以 AG＝2AD/3。\n點在 AD 上的順序是\nA→H→G→D。\nGH＝AG−AH\n＝2AD/3−AD/2\n＝AD/6。\n故 GH:AD＝1:6。",
+      "note": "改寫自國中進度班第五冊 3-4「重心」PDF_PAGE 36、TXT 第 1961～1965 行精采範例 35；TXT 第 1982 行答案為 1:6。"
+    },
+    {
+      "h": "例 74（兆銓演練 32(1)：PG:AD）",
+      "q": "如兆銓講義附圖，△ABC 中 G 為重心，E、F 為中點，EF 交 AD 於 P。求 PG:AD。",
+      "calc": "P 就是中點連線 EF 與中線 AD 的交點。\n由 EF∥BC，\n可得 P 是 AD 中點，\nAP＝AD/2。\n重心 G 滿足 AG＝2AD/3。\n所以 PG＝AG−AP\n＝2AD/3−AD/2\n＝AD/6。\nPG:AD＝1:6。",
+      "note": "改寫自兆銓九上 3-2「三心」PDF_PAGE 71、TXT 第 3320～3322 行演練 32(1)；解答見 TXT 第 3363 行：1:6。兆銓圖中將此交點記為 P。"
+    },
+    {
+      "h": "例 75（兆銓演練 32(2)：△EFG 面積比）",
+      "q": "延續例 74，求△EFG 面積:△ABC 面積。",
+      "calc": "設 BC＝a，A 到 BC 的高為 h。\nEF 是中點連線，\n所以 EF＝a/2，\n且 EF 到 BC 的距離是 h/2。\n重心 G 到 BC 的距離是 h/3，\n所以 G 到 EF 的高\n＝h/2−h/3\n＝h/6。\n△EFG 面積\n＝(1/2)×(a/2)×(h/6)\n＝ah/24。\n△ABC 面積＝ah/2。\n面積比\n＝(ah/24):(ah/2)\n＝1:12。",
+      "note": "改寫自兆銓九上 3-2「三心」PDF_PAGE 71、TXT 第 3320～3322 行演練 32(2)；解答見 TXT 第 3363 行：1:12。"
     }
   ],
   err: [
@@ -32617,6 +32774,26 @@ D['5-3-2'] = {
       "x": "算中線總和時只加 AG、BG、CG，或漏掉底邊中線 AD。",
       "o": "題目問三中線長，要加完整的 AD、BE、CF；重心分段 2:1 是 AG:GD，不能用長段代替整條中線。本題對稱下為 AD＋BD＋CE。",
       "m": "先確認問的是中線全長還是重心到頂點的一段。"
+    },
+    {
+      "x": "把 EF 和 AD 的交點 H（或 P）直接當成重心 G。",
+      "o": "H 是中點連線與中線的交點，位置是 AH＝AD/2；G 是三中線交點，位置是 AG＝2AD/3。兩個點相距 AD/6。",
+      "m": "同一條中線上仍要分開標：中點交點 1/2，重心 2/3。"
+    },
+    {
+      "x": "算 GH 時用 2/3−1/3，或把 GH 當成 AD/3。",
+      "o": "AD/3 是 GD，不是 GH。H 在 AD 一半處，所以 GH＝2/3−1/2＝1/6；G 到 D 才是 1/3。",
+      "m": "先確認兩個端點是 H、G 還是 G、D。"
+    },
+    {
+      "x": "算△EFG 面積時，把 G 到 BC 的 h/3 當成 G 到 EF 的高。",
+      "o": "h/3 是 G 到底邊 BC 的距離；△EFG 的底是 EF，高是 G 到 EF。EF 在 h/2 高處，所以這個高是 h/2−h/3＝h/6。",
+      "m": "三角形的高要對準自己選的底。"
+    },
+    {
+      "x": "以為 EF 和 BC 一樣長，或面積比只乘高度比。",
+      "o": "EF 是中點連線，長度為 BC/2；底縮小為 1/2、高為原高的 1/6，面積比才是 1/2×1/6＝1/12。",
+      "m": "面積比要同時看底和高。"
     }
   ],
   tea: [
@@ -33147,6 +33324,38 @@ D['5-3-2'] = {
     {
       "k": "第一百一十八波教學提醒",
       "v": "課堂應讓學生先畫對稱座標、標中點，再自己算內積；不要直接丟 h＝3b 公式。若學生尚未熟悉向量內積，可用畢氏定理檢查中線相交處的直角，但座標法在這個等腰模型中步驟較短。舊 try/proof/do 與 exam.bank 仍保留但未全數掛載；任務 checks、分頁記憶與徽章目前只存本機瀏覽器，尚未串接帳號、進度碼或教師後台。"
+    },
+    {
+      "k": "第一百一十九波教學定位",
+      "v": "本波是 5-3-2「三角形的心」第十九個分頁、第十八個學習任務，任務 ID 為 midlineCentroidRatios，接在 isoscelesPerpendicularMedians 之後。只處理中點連線與中線交點、重心位置差，以及△EFG 對△ABC 的面積比；不把等腰中線垂直、中線長總和或直角外切梯形混入同一任務。"
+    },
+    {
+      "k": "第一百一十九波兆銓教材依據",
+      "v": "兆銓九上 3-2「三心」PDF_PAGE 71、TXT 第 3320～3322 行演練 32 為 G 為重心，求 (1)PG:AD、(2)△EFG 面積:△ABC 面積；PDF_PAGE 71、TXT 第 3363 行解答為 32.(1)1:6、(2)1:12。原圖中 E、F 為兩邊中點，P 為 EF 與 AD 的交點。"
+    },
+    {
+      "k": "第一百一十九波進度班教材依據",
+      "v": "國中進度班第五冊 3-4「重心」PDF_PAGE 36、TXT 第 1961～1965 行精采範例 35 為 AD、BE、CF 三中線交於 G，連接 EF 交 AD 於 H，求 GH:AD；TXT 第 1982 行答案為 1:6。進度班只問線段比，未同題詢問△EFG 面積。"
+    },
+    {
+      "k": "第一百一十九波版本差異",
+      "v": "同一個中點連線交中線模型，兆銓把 EF 與 AD 的交點記為 P，並加問△EFG 面積比；進度班記為 H，只問 GH:AD。本波以兆銓演練 32 的兩小題為完整任務主軸，進度班精采範例 35 作為線段比的同型例題，不混用兩版頁序或代號。"
+    },
+    {
+      "k": "第一百一十九波網站對應",
+      "v": "任務順序更新為 circumcenterBasics、circumcenterAngles、isoscelesRadius、coordinateCircumcenter、incenterAngles、incenterAreaRadius、tangentLengthsRightR、coordinateIncenter、polygonIncircle、centroidBasics、coordinateCentroid、centroidAreaRatios、isoscelesCenterDistances、rightTriangleCentroidDistance、centerAngleSynthesis、regularPolygonCenters、polygonCircumcircle、isoscelesPerpendicularMedians、midlineCentroidRatios、mixed，共 20 個分頁、19 個學習任務。本波新增重點 5 則、卡片 1 張、例題 4 則（全域 ex 索引 72～75）、易錯 4 則（索引 72～75）、checks 4 題，並追加教師列 8 列；前十八波 132 列 tea 全數保留，修改後 tea 共 140 列。mixed 標籤由 19 調整為 20，舊 quiz、exam.bank、try、proof、do 後綴與所有舊資料 ID 均保留。"
+    },
+    {
+      "k": "第一百一十九波數學驗證",
+      "v": "EF 為中點連線，故 EF∥BC 且 EF＝BC/2；EF 與 AD 的交點 H/P 為 AD 中點，AH＝AD/2。重心 AG＝2AD/3，因此 GH＝PG＝2AD/3−AD/2＝AD/6。設△ABC 底 BC＝a、高 h，G 到 EF 的高為 h/2−h/3＝h/6；△EFG 面積為 (1/2)(a/2)(h/6)＝ah/24，△ABC 為 ah/2，比值 1:12。"
+    },
+    {
+      "k": "第一百一十九波未採用題型",
+      "v": "兆銓 PDF_PAGE 70、TXT 第 3272～3273 行演練 28 的等腰中線長 3√17；PDF_PAGE 77 範例 28 的三中線長 9、15、12 與建構三角形；演練 29 的過 A 平行線、平行四邊形與面積比 3:2，以及 2-1 直角外切梯形、等腰梯形挖內切圓題型，仍可另拆。第一百一十二波 centroidAreaRatios 已處理△DEN 面積 1:6，本波是 EF 為中點連線且 G 為重心的△EFG，不重複同一題。"
+    },
+    {
+      "k": "第一百一十九波教學提醒",
+      "v": "課堂應讓學生先在同一條 AD 上畫出 H/P 與 G 的位置，再做分數相減；不要只背 GH:AD＝1:6。面積題要要求學生指出△EFG 的底 EF 和對應高，避免把 G 到 BC 的 h/3 直接套入。舊 try/proof/do 與 exam.bank 仍保留但未全數掛載；任務 checks、分頁記憶與徽章目前只存本機瀏覽器，尚未串接帳號、進度碼或教師後台。"
     }
   ],
   do:{q:'重心把中線分成 2 : 1，比較長的那一段占整條中線的幾分之幾？', a:['2/3'], note:'2 份 / 3 份。'},
